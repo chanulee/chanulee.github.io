@@ -904,7 +904,10 @@
         const variant = ['a', 'b', 'c'].includes(asked) ? asked : (lede.dataset.variant || 'b');
         lede.dataset.variant = variant;
 
+        const root = document.documentElement;
+        const endIntro = () => root.classList.remove('intro');
         if (!phrases.length || reduced.matches) {
+            endIntro();
             typed.classList.add('is-on');
             page.style.setProperty('--lede-h', lede.offsetHeight + 'px');
             return;
@@ -969,6 +972,35 @@
 
         lockHeight();
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockHeight);
+
+        // Intro: the headline starts in the middle of the screen, alone.
+        const intro = root.classList.contains('intro') && 'animate' in Element.prototype;
+        if (intro) {
+            const r = lede.getBoundingClientRect();
+            lede.style.transform = `translateY(${Math.round(window.innerHeight / 2 - r.height / 2 - r.top)}px)`;
+        } else endIntro();
+
+        // ...then rises into place, and everything below appears one line after another.
+        async function rise() {
+            await wait(450);
+            const from = lede.style.transform;
+            lede.style.transform = '';
+            const move = lede.animate([{ transform: from }, { transform: 'translateY(0)' }],
+                { duration: 900, easing: MOVE_EASE, fill: 'backwards' });
+            await wait(380);
+            const rows = new Map();   // one line on screen → the elements on it
+            page.querySelectorAll('.sec :is(.toggle, .label, .rows > li, .body li, .body p)').forEach(el => {
+                if (!el.getClientRects().length) return;
+                const top = Math.round(el.getBoundingClientRect().top / 8);
+                rows.set(top, [...(rows.get(top) || []), el]);
+            });
+            const shows = [...rows.keys()].sort((a, b) => a - b).flatMap((top, i) => rows.get(top).map(el =>
+                play(el, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+                    { duration: 560, delay: i * 70, easing: EASE, fill: 'both' })));
+            await Promise.all([move.finished, ...shows.map(a => a.finished)]).catch(() => {});
+            endIntro();
+            shows.forEach(a => { a.cancel(); live.delete(a); });
+        }
         // Re-measure only when the headline's own width changes (rotation, window
         // resize) — never for the browser's toolbars sliding in and out.
         let lastWidth = Math.round(lede.clientWidth);
@@ -1007,6 +1039,7 @@
         (async () => {
             await wait(350);
             await show([...stemUnits, ...units]);
+            if (intro) await rise();
 
             for (let n = 1; phrases.length > 1; n = (n + 1) % phrases.length) {
                 await wait(HOLD);
