@@ -197,6 +197,17 @@ a:focus-visible {
     pointer-events: none;
 }
 
+/* Intro (first visit, see main.js): everything under the headline waits, and
+   is revealed line by line once the headline has risen into place. */
+html.intro .sec :is(.toggle, .label, .rows > li, .body li, .body p) {
+    opacity: 0;
+}
+
+html.intro .sec,
+html.intro .pager-down {
+    pointer-events: none;
+}
+
 /* With JS, the sentence stays hidden until the typing starts. */
 .js .typed:not(.is-on) {
     visibility: hidden;

@@ -108,7 +108,8 @@
     <link rel="preload" href="fonts/ABCArealSemiMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/ABCArealSemiMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="main.css">
-    <script>document.documentElement.classList.add('js')</script>
+    <!-- "intro": on a plain visit the headline plays alone, mid-screen, then rises and the rest follows line by line (main.js). Skipped for deep links and reduced motion. -->
+    <script>(function(r){r.classList.add('js');if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro')})(document.documentElement)</script>
 </head>
 <body>
     <div class="view" id="home">
