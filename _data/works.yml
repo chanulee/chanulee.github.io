@@ -24,7 +24,7 @@
 #           in resources/works/. The page fills the frame with it and centres it
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
-#   logo    a white SVG logo on black, for a work without a picture
+#   logo    a black (#111) SVG logo, for a work without a picture
 
 - name: "OpenPlayer"
   featured: true

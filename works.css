@@ -175,14 +175,10 @@ header button[aria-pressed="true"] {
     object-fit: contain;
 }
 
-/* A white logo on black, in place of a picture. */
-.pic.logo {
-    background: #111;
-}
-
+/* A logo in place of a picture, on the same grey as an empty one. */
 .pic.logo img {
     box-sizing: border-box;
-    padding: 22% 25%;
+    padding: 29% 34%;
     object-fit: contain;
 }
 
