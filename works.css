@@ -8,18 +8,11 @@
     font-display: swap;
 }
 
-@font-face {
-    font-family: 'ABC Areal Semi Mono';
-    src: url('fonts/ABCArealSemiMono-Medium.woff2') format('woff2');
-    font-weight: 500;
-    font-display: swap;
-}
-
 /* Korean text, as on the landing page. */
 @font-face {
     font-family: 'ABC Favorit Hangul';
-    src: url('fonts/ABCFavoritHangul-Medium.woff2') format('woff2');
-    font-weight: 500;
+    src: url('fonts/ABCFavoritHangul-Regular.woff2') format('woff2');
+    font-weight: 400;
     font-display: swap;
     unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
 }
@@ -37,7 +30,7 @@ html {
 
 body {
     padding: 0.7em 0.7em 4em;
-    font: 500 clamp(12px, 0.83vw, 20px)/1.25 'ABC Areal Semi Mono', 'ABC Favorit Hangul', ui-monospace, 'SF Mono', Menlo, monospace;
+    font: 400 clamp(12px, 0.83vw, 20px)/1.25 'ABC Areal Semi Mono', 'ABC Favorit Hangul', ui-monospace, 'SF Mono', Menlo, monospace;
     color: #111;
     -webkit-font-smoothing: antialiased;
 }
@@ -115,7 +108,7 @@ tr {
 
 th {
     padding-bottom: 0.55em;
-    font-weight: 500;
+    font-weight: 400;
     text-align: left;
 }
 
