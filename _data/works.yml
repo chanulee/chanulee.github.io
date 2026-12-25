@@ -36,6 +36,7 @@
   image: /resources/works/openplayer.avif
 
 - name: "ONSO AI Community Lead"
+  featured: true
   year: "2026"
   with: ["Hyundai Motor CMK Foundation"]
   keywords: [Human-AI Interaction]
@@ -60,6 +61,7 @@
   keywords: [Teaching, Web]
 
 - name: "Microsoft Korea Agenthon"
+  featured: true
   about: "Mentor"
   year: "2026"
   with: ["KOCCA", "Korea National University of Arts", "Microsoft Korea", "Carnegie Institute"]
@@ -88,6 +90,7 @@
   keywords: [Talk]
 
 - name: "Neural Aesthetics"
+  featured: true
   about: "Industry–academia project"
   year: "2026"
   with: ["Hanyang University ERICA College of Design"]
@@ -120,6 +123,7 @@
   keywords: [Human-AI Interaction, Teaching]
 
 - name: "What’s Next in Seoul Design?"
+  featured: true
   url: "https://www.slanted.de/whats-next-in-seoul-design/"
   link: "Essay"
   about: "Essay on design, AI and education in Seoul"
@@ -129,6 +133,7 @@
   image: /resources/works/whats-next-in-seoul-design.avif
 
 - name: "Creative R&D"
+  featured: true
   about: "Talk at Intempestivi. On Being Present"
   year: "2026"
   at: "Milan Design Week"
@@ -136,6 +141,7 @@
   image: /resources/works/creative-rnd.avif
 
 - name: "Open Studio / Prototype"
+  featured: true
   about: "Two-day open studio and work-in-progress show"
   year: "2026"
   with: ["Layer/Ply", "Studio Edul"]
@@ -207,6 +213,7 @@
   image: /resources/works/tact-ring.avif
 
 - name: "Techno Mythicism"
+  featured: true
   about: "AR artwork that treats the algorithm as a modern oracle"
   year: "2025"
   with: ["TaskTask"]
@@ -215,6 +222,7 @@
   image: /resources/works/techno-mythicism.avif
 
 - name: "Designing Beyond Conversational Interfaces"
+  featured: true
   about: "Post-conversational AI interfaces"
   year: "2025"
   with: ["OpenAI", "Imperial College London", "RCA"]
@@ -235,6 +243,7 @@
   keywords: [Human-AI Interaction, Research, XR, Agency]
 
 - name: "Aura"
+  featured: true
   about: "Neural interface built on brain signals and silent speech"
   year: "2024–2025"
   with: ["Voyage", "Imperial College London", "RCA"]
@@ -242,7 +251,6 @@
   image: /resources/works/aura.avif
 
 - name: "Synapse"
-  featured: true
   about: "Research on new mental model for the agentic AI age"
   year: "2025"
   with: ["Imperial College London", "RCA"]
@@ -250,6 +258,7 @@
   image: /resources/works/synapse.avif
 
 - name: "Levels of Digital Doubles"
+  featured: true
   url: "https://www.researchgate.net/publication/390336358_Levels_of_Digital_Doubles_Technological_Capabilities_and_Human_Implications"
   link: "Paper"
   about: "Conference presentation on technological capabilities and human implications"
@@ -285,6 +294,7 @@
   keywords: [Teaching]
 
 - name: "TwelveLabs"
+  featured: true
   url: "https://www.pentagram.com/work/twelvelabs"
   press:
     Creative Boom: https://www.creativeboom.com/news/pentagram-crafts-a-smart-elegant-identity-for-ai-video-pioneer-twelvelabs/
@@ -319,7 +329,6 @@
   keywords: [Human-AI Interaction, Research]
 
 - name: "Sensory Misalignment"
-  featured: true
   url: "https://www.rca.ac.uk/business/case-studies/rca-x-snap-augmented-unrealities/"
   about: "Questioning reality and augmented one - by mismatching multimodality"
   year: "2024"
@@ -343,6 +352,7 @@
   keywords: [Essay, Humanism, Society]
 
 - name: "AI Sphere"
+  featured: true
   about: "Feeling text generation for AI literacy"
   year: "2024"
   with: ["Huawei HMI Lab", "Imperial College London Dyson School of Design Engineering"]
@@ -378,7 +388,6 @@
   image: /resources/works/never-tell-the-trick.avif
 
 - name: "Sunny Day"
-  featured: true
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2023"
   with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
