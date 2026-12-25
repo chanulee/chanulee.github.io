@@ -1,5 +1,4 @@
-/* /works/ only. Sizes are in em of the body text, so the page keeps its
-   proportions as the text grows on wide screens. */
+/* /works/ only. Text is 12px on every screen; other sizes are in em of it. */
 
 @font-face {
     font-family: 'ABC Areal Semi Mono';
@@ -31,7 +30,7 @@ html {
 
 body {
     padding: 1.65em;
-    font: 400 clamp(12px, 0.97vw, 22px)/1.15 'ABC Areal Semi Mono', 'ABC Favorit Hangul', ui-monospace, 'SF Mono', Menlo, monospace;
+    font: 400 12px/1.15 'ABC Areal Semi Mono', 'ABC Favorit Hangul', ui-monospace, 'SF Mono', Menlo, monospace;
     color: #111;
     -webkit-font-smoothing: antialiased;
 }
