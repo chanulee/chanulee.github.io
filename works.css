@@ -63,7 +63,7 @@ li {
 }
 
 li {
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
 }
 
 li[hidden] {
@@ -134,7 +134,7 @@ header button[aria-pressed="true"] {
 .num,
 .text,
 .year,
-.link {
+.links {
     grid-row: 1;
     margin-top: -0.2em;
     text-transform: uppercase;
@@ -142,13 +142,13 @@ header button[aria-pressed="true"] {
 
 .num,
 .year,
-.link {
+.links {
     white-space: nowrap;
 }
 
 .num { grid-column: 1 / span 2; }
 .year { grid-column: 7; }
-.link { grid-column: 8; justify-self: start; align-self: start; }
+.links { grid-column: 8; }
 
 .text {
     grid-column: 3 / span 4;
@@ -158,7 +158,7 @@ header button[aria-pressed="true"] {
 /* Title and names are black, the rest of the text grey. */
 .about,
 .with span,
-.link {
+.links {
     color: #6b7178;
 }
 
@@ -177,14 +177,26 @@ header button[aria-pressed="true"] {
     opacity: 0.45;
 }
 
-.link {
+.links a {
+    display: block;
+    width: fit-content;
+    color: inherit;
     text-decoration: none;
     transition: color 0.4s ease;
 }
 
-.link:hover,
-.link:focus-visible {
+.links a:hover,
+.links a:focus-visible {
     color: #111;
+}
+
+/* Column 8 is too narrow for the links here: they go under the text. */
+@media (max-width: 1199px) {
+    .links {
+        grid-column: 3 / span 4;
+        grid-row: 2;
+        margin-top: 1.2em;
+    }
 }
 
 /* ---------- Phones: six columns, text 1–4, picture 5–6 ---------- */
@@ -202,10 +214,6 @@ header button[aria-pressed="true"] {
     li {
         grid-template-columns: repeat(6, minmax(0, 1fr));
         column-gap: 12px;
-    }
-
-    li {
-        grid-template-rows: auto auto 1fr;
     }
 
     header {
@@ -231,5 +239,5 @@ header button[aria-pressed="true"] {
     .num { margin-bottom: 0.6em; }
     .year { grid-column: 3 / span 2; justify-self: end; }
     .text { grid-column: 1 / span 4; grid-row: 2; }
-    .link { grid-column: 1 / span 4; grid-row: 3; margin-top: 1.2em; }
+    .links { grid-column: 1 / span 4; grid-row: 3; }
 }

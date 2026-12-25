@@ -7,6 +7,7 @@
 # Only "name" is required:
 #   url     makes the name a link (only when there is something to read or see)
 #   link    the word for that link in column 8: Website if left out. Nine letters at most
+#   press   more links under it, one "Name: address" a line
 #   about   one line
 #   year    free text, in quotes
 #   with    partners, one or more names
@@ -69,6 +70,7 @@
   image: /resources/works/lllounge-seoul-human-in-the-making.avif
 
 - name: "Processing Community Day Seoul"
+  url: "https://pcd2026.creative-computing.org/"
   about: "Keynote speaker"
   year: "2026"
   host: ["Creative Computing Group", "Sogang Future Lab"]
@@ -170,11 +172,24 @@
 
 - name: "Cognitive Bloom"
   url: "https://mapprojectoffice.com/work/cognitive-bloom/"
+  press:
+    Dezeen: https://www.dezeen.com/2026/02/09/cognitive-bloom-map-chanwoo-lee/
+    Yanko Design: https://www.yankodesign.com/2026/02/10/ai-device-turns-your-mental-health-data-into-a-living-garden/
+    DesignWanted: https://designwanted.com/mental-wellbeing-design-projects/
+    urdesignmag: https://www.urdesignmag.com/cognitive-bloom-map-project-office-mindful-ai/
   about: "Personal, domestic AI device for a ritual of self-reflection"
   year: "2025"
   with: ["Map Project Office"]
   keywords: [Human-AI Interaction, Ritual, Hardware, Personal AI, Product]
   image: /resources/works/cognitive-bloom.avif
+
+- name: "Design Engineer & Researcher"
+  url: "https://design.co.kr/young-meet/133994/"
+  link: "Interview"
+  about: "Interview on human-centred AI and Lovelace Research"
+  year: "2025"
+  with: ["Monthly DESIGN"]
+  keywords: [Human-AI Interaction, Talk]
 
 - name: "Tact Ring"
   about: "Ring interface for everyday augmented reality"
@@ -226,7 +241,9 @@
   image: /resources/works/synapse.avif
 
 - name: "Levels of Digital Doubles"
-  about: "Conference presentation"
+  url: "https://www.researchgate.net/publication/390336358_Levels_of_Digital_Doubles_Technological_Capabilities_and_Human_Implications"
+  link: "Paper"
+  about: "Conference presentation on technological capabilities and human implications"
   year: "2025"
   at: "University of Cambridge CHIA Early Career Conference"
   keywords: [Futures, Digital Doubles, Research, Talk]
@@ -260,6 +277,10 @@
 
 - name: "TwelveLabs"
   url: "https://www.pentagram.com/work/twelvelabs"
+  press:
+    Creative Boom: https://www.creativeboom.com/news/pentagram-crafts-a-smart-elegant-identity-for-ai-video-pioneer-twelvelabs/
+    Creative Review: https://www.creativereview.co.uk/article/twelvelabs-rebrand/4mv62nnkyqbktskbs8p04rztxs
+    Design Week: https://www.designweek.co.uk/pentagrams-galloping-horse-logo-steers-twelvelabs-rebrand/
   about: "Translating technology into metaphor and visual"
   year: "2024"
   with: ["Pentagram"]
@@ -337,14 +358,14 @@
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2023"
   with: ["Imperial College London", "RCA", "Lifestyle Media Group", "Sogang University", "NRF", "Brian Impact Foundation"]
-  keywords: [Futures, Solarpunk, Research, XR, Media Art]
+  keywords: [Futures, Research, XR, Media Art]
   image: /resources/works/never-tell-the-trick.avif
 
 - name: "Sunny Day"
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2023"
   with: ["Imperial College London", "RCA", "Lifestyle Media Group", "Sogang University", "NRF", "Brian Impact Foundation"]
-  keywords: [Futures, Solarpunk, Research, XR, Media Art]
+  keywords: [Futures, Research, XR, Media Art]
   image: /resources/works/sunny-day.avif
 
 - name: "Virtual Acoustic Datasets"
@@ -357,7 +378,7 @@
 
 - name: "creative.sogang.ac.kr"
   url: "https://creative.sogang.ac.kr"
-  about: "Interactive web and graphic poster"
+  about: "Interactive web"
   year: "2022"
   with: ["Sogang University"]
   keywords: [Web, Creative Coding]
@@ -387,21 +408,20 @@
   about: "Producer"
   year: "2021"
   with: ["Sogang University", "Smilegate", "Ministry of Education"]
-  keywords: [Film]
   image: /resources/works/x-art-technology-10th-anniversary-film.avif
 
 - name: "atc21.space"
-  about: "Virtual venue for art & technology conference"
+  about: "Director of the art & technology conference and its virtual venue"
   year: "2021"
   with: ["Sogang University", "Smilegate", "Ministry of Education"]
   keywords: [Web]
   image: /resources/works/atc21-space.avif
 
 - name: "human.inthe.loop"
-  about: "Game in which visitors do the data labelling behind AI"
+  about: "Media artwork on how AI will change labour and society"
   year: "2020"
   with: ["Art Center Nabi"]
-  keywords: [Human-AI Interaction, Media Art, Game, Data]
+  keywords: [Human-AI Interaction, Media Art, Society, Data]
   image: /resources/works/human-inthe-loop.avif
 
 - name: "CUBE"
@@ -431,7 +451,6 @@
   about: "Interactive game for infoworking information"
   year: "2020"
   with: ["Sogang University"]
-  keywords: [Game]
 
 - name: "Generation-Z"
   about: "Interactive web and graphic poster"
@@ -447,12 +466,16 @@
   keywords: [Futures, Speculative Design, Media Art, Exhibition, Society]
   image: /resources/works/dept-of-web-land-property.avif
 
-- name: "ohgnus brand and website"
+- name: "ohgnus"
+  url: "https://www.instagram.com/ohgnus_official/"
+  link: "Instagram"
+  about: "Brand, packaging and website"
   year: "2019"
   with: ["Studio Offbeat"]
   keywords: [Web, Visual Language]
 
-- name: "MBC DRAMA"
+- name: "When I Was the Most Beautiful"
+  about: "Poster design for the MBC drama"
   year: "2019"
   with: ["MBC", "Studio Offbeat"]
-  keywords: [Web]
+  keywords: [Visual Language]
