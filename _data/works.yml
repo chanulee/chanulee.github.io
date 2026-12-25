@@ -512,3 +512,5 @@
   year: "2019"
   with: ["MBC", "Studio Offbeat"]
   keywords: [Visual Language]
+  image: /resources/works/when-i-was-the-most-beautiful.avif
+  inset: true
