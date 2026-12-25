@@ -6,6 +6,7 @@
 #
 # Only "name" is required:
 #   url     makes the name a link (only when there is something to read or see)
+#   link    the word for that link in column 8: Website if left out. Nine letters at most
 #   about   one line
 #   year    free text, in quotes
 #   with    partners, one or more names
@@ -22,6 +23,7 @@
 
 - name: "OpenPlayer"
   url: "https://github.com/chanulee/openplayer"
+  link: "GitHub"
   about: "Open-source wireless audio streamer with AirPlay 2, Spotify Connect and Bluetooth"
   year: "2026"
   by: "Lovelace Research"
@@ -41,6 +43,7 @@
 
 - name: "AI Event Horizon 2027"
   url: /thoughts/ai-event-horizon-2027/
+  link: "Essay"
   about: "Essay on the social structure to redesign before the singularity"
   year: "2026"
   keywords: [Futures, Human-AI Interaction, Essay, Society]
@@ -84,6 +87,7 @@
 
 - name: "Neural Aesthetics"
   url: /thoughts/neural-aesthetics/
+  link: "Essay"
   about: "Essay on a visual and motion language for neural technology"
   year: "2026"
   by: "Lovelace Research"
@@ -109,6 +113,7 @@
 
 - name: "What’s Next in Seoul Design?"
   url: "https://www.slanted.de/whats-next-in-seoul-design/"
+  link: "Essay"
   about: "Essay on design, AI and education in Seoul"
   year: "2026"
   with: ["Slanted"]
@@ -194,6 +199,7 @@
 
 - name: "Designing for Cognitive Inclusion"
   url: /thoughts/designing-for-cognitive-inclusion/
+  link: "Essay"
   about: "Essay on Synapse and a personal AI the user owns"
   year: "2025"
   with: ["Imperial College London", "RCA"]
@@ -298,6 +304,7 @@
 
 - name: "Digital Renaissance Manifesto"
   url: /thoughts/digital-renaissance-manifesto/
+  link: "Essay"
   about: "Essay on humanism in the information age"
   year: "2024"
   with: ["Imperial College London", "RCA"]
@@ -326,6 +333,7 @@
 
 - name: "Never Tell the Trick"
   url: "https://arxiv.org/abs/2403.01594"
+  link: "Paper"
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2023"
   with: ["Imperial College London", "RCA", "Lifestyle Media Group", "Sogang University", "NRF", "Brian Impact Foundation"]
@@ -341,6 +349,7 @@
 
 - name: "Virtual Acoustic Datasets"
   url: "https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&dataSetSn=71354"
+  link: "Dataset"
   about: "R&D for virtual acoustic datasets"
   year: "2022"
   with: ["NIA", "Sogang University MALer Lab", "KAIST"]
@@ -404,6 +413,7 @@
 
 - name: "NFT Layer Authentication"
   url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113898"
+  link: "Paper"
   about: "Research on NFT creator authentication with layer information"
   year: "2020"
   with: ["Sogang University BaSE Lab"]
