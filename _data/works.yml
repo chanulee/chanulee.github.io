@@ -445,6 +445,15 @@
   image: /resources/works/nft-layer-authentication.avif
   inset: true
 
+- name: "Art & Technology 10: 2011–2021"
+  url: "https://creative.sogang.ac.kr/wp-content/uploads/2023/11/ARTTECHNOLOGY10-1.pdf"
+  link: "PDF"
+  about: "Co-publisher and cover designer of the 10th anniversary book"
+  year: "2021"
+  with: ["Sogang University Department of Art & Technology"]
+  keywords: [Visual Language]
+  image: /resources/works/art-technology-10.avif
+
 - name: "X: art & technology 10th anniversary film"
   url: "https://www.youtube.com/watch?v=_GNQDgsa5GE"
   link: "YouTube"
