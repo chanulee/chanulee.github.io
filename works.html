@@ -66,9 +66,11 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
 {%- endfor %}
                 </div>
                 <p class="year">{{ work.year | default: work.status | escape }}</p>
-                {%- if work.url or work.press %}
+                {%- assign has_link = false %}
+                {%- if work.url and work.link != false %}{% assign has_link = true %}{% endif %}
+                {%- if has_link or work.press %}
                 <div class="links">
-                    {%- if work.url %}
+                    {%- if has_link %}
                     {%- assign link = work.link | default: "Website" %}
                     <a href="{{ work.url }}" aria-label="{{ link }}: {{ work.name | escape }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ link }}</a>
                     {%- endif %}

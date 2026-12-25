@@ -6,7 +6,7 @@
 #
 # Only "name" is required:
 #   url     makes the name a link (only when there is something to read or see)
-#   link    the word for that link in column 8: Website if left out. Nine letters at most
+#   link    the word for that link in column 8: Website if left out, false for none
 #   press   more links under it, one "Name: address" a line
 #   about   one line
 #   year    free text, in quotes
@@ -55,10 +55,10 @@
   at: "Seoul National University Information Science and Culture"
   keywords: [Teaching, Web]
 
-- name: "Agenthon"
+- name: "Microsoft Korea Agenthon"
   about: "Mentor"
   year: "2026"
-  with: ["Microsoft Korea"]
+  with: ["KOCCA", "Korea National University of Arts", "Microsoft Korea", "Carnegie Institute"]
   keywords: [Human-AI Interaction]
 
 - name: "LLLounge Seoul: Human in the Making"
@@ -71,6 +71,7 @@
 
 - name: "Processing Community Day Seoul"
   url: "https://pcd2026.creative-computing.org/"
+  link: false
   about: "Keynote speaker"
   year: "2026"
   host: ["Creative Computing Group", "Sogang Future Lab"]
@@ -339,7 +340,10 @@
   image: /resources/works/ai-sphere.avif
 
 - name: "LG AI OS"
-  about: "R&D for AI features and roadmap on laptop OS"
+  press:
+    Engadget: https://www.engadget.com/lgs-latest-gram-laptops-are-predictably-stuffed-with-ai-features-163910204.html
+    LG Newsroom: https://www.lg.com/global/newsroom/news/media-entertainment-solution/lg-gram-pro-boasts-ultra-slim-light-weight-design-and-powerful-performance-with-ai/
+  about: "R&D for AI features and roadmap on laptop OS. Part of the AI and UX went into the gram Link app"
   year: "2023"
   with: ["LG Electronics", "Sogang University"]
   keywords: [Human-AI Interaction, Product, Interface]
@@ -357,14 +361,14 @@
   link: "Paper"
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2023"
-  with: ["Imperial College London", "RCA", "Lifestyle Media Group", "Sogang University", "NRF", "Brian Impact Foundation"]
+  with: ["Imperial College London", "Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea", "Brian Impact Foundation", "MODULABS"]
   keywords: [Futures, Research, XR, Media Art]
   image: /resources/works/never-tell-the-trick.avif
 
 - name: "Sunny Day"
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2023"
-  with: ["Imperial College London", "RCA", "Lifestyle Media Group", "Sogang University", "NRF", "Brian Impact Foundation"]
+  with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
   keywords: [Futures, Research, XR, Media Art]
   image: /resources/works/sunny-day.avif
 
@@ -380,7 +384,7 @@
   url: "https://creative.sogang.ac.kr"
   about: "Interactive web"
   year: "2022"
-  with: ["Sogang University"]
+  with: ["Sogang University Department of Art & Technology"]
   keywords: [Web, Creative Coding]
 
 - name: "Yeemock gallery"
@@ -450,7 +454,7 @@
 - name: "Knowledgesmith"
   about: "Interactive game for infoworking information"
   year: "2020"
-  with: ["Sogang University"]
+  with: ["Seungki Tom Chung", "Yujin Kim", "Sogang University"]
 
 - name: "Generation-Z"
   about: "Interactive web and graphic poster"
@@ -461,7 +465,7 @@
 - name: "Dept. of Web & Land Property"
   about: "Fictional ministry that governs the web as a limited resource, like land"
   year: "2019"
-  with: ["Ministry of Science and ICT"]
+  with: ["Sooah Kwak", "Dongmin Kim", "Jae Kong", "Ministry of Science and ICT"]
   at: "Platform-L Contemporary Art Center"
   keywords: [Futures, Speculative Design, Media Art, Exhibition, Society]
   image: /resources/works/dept-of-web-land-property.avif
