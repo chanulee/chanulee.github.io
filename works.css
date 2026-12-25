@@ -23,9 +23,9 @@
     box-sizing: border-box;
 }
 
-/* The landing page's blue (--bg in main.css). */
+/* A paler version of the landing page's blue (--bg in main.css). */
 html {
-    background: #cde3ff;
+    background: #eef5fd;
     -webkit-text-size-adjust: 100%;
 }
 
