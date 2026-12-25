@@ -7,6 +7,7 @@
 # Only "name" is required:
 #   url     makes the name a link
 #   about   one line
+#   link    text of the link on the right. Left out: View project
 #   year    free text, in quotes
 #   with    one or more names. A name listed in _data/partners.yml links to its website
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
@@ -28,6 +29,7 @@
 - name: "AI Event Horizon 2027"
   url: /thoughts/ai-event-horizon-2027/
   about: "Essay on the social structure to redesign before the singularity"
+  link: "Read essay"
   year: "2026"
   with: ["Self-Initiated"]
 
@@ -41,12 +43,14 @@
 - name: "Neural Aesthetics"
   url: /thoughts/neural-aesthetics/
   about: "Essay on a visual and motion language for neural technology"
+  link: "Read essay"
   year: "2026"
   with: ["Lovelace Research"]
 
 - name: "What’s Next in Seoul Design?"
   url: "https://www.slanted.de/whats-next-in-seoul-design/"
   about: "Essay on design, AI and education in Seoul"
+  link: "Read essay"
   year: "2026"
   with: ["Slanted"]
   image: /resources/works/whats-next-in-seoul-design.avif
@@ -115,6 +119,7 @@
 - name: "Designing for Cognitive Inclusion"
   url: /thoughts/designing-for-cognitive-inclusion/
   about: "Essay on Synapse and a personal AI the user owns"
+  link: "Read essay"
   year: "2025"
   with: ["Imperial College", "RCA"]
 
@@ -181,6 +186,7 @@
 - name: "Digital Renaissance Manifesto"
   url: /thoughts/digital-renaissance-manifesto/
   about: "Essay on humanism in the information age"
+  link: "Read essay"
   year: "2024"
   with: ["Self-Initiated"]
 
