@@ -50,7 +50,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         <ol>
             {%- for work in site.data.works %}
             <li data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
-                <div class="pic">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
+                <div class="pic{% if work.inset %} inset{% endif %}">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
                     <h2>{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</h2>

@@ -131,6 +131,13 @@ header button[aria-pressed="true"] {
     object-position: center;
 }
 
+/* A whole page or poster, uncropped, with the grey showing around it. */
+.pic.inset img {
+    box-sizing: border-box;
+    padding: 6%;
+    object-fit: contain;
+}
+
 /* The first line's capitals line up with the picture's top edge. */
 .num,
 .text,

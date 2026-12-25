@@ -22,6 +22,7 @@
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
 #   image   one AVIF of any shape, uncropped, 840 or more wide (lovelace-research.com/tools/avif),
 #           in resources/works/. The page fills the frame with it and centres it
+#   inset   true shows the whole image with grey around it, for papers and posters
 
 - name: "OpenPlayer"
   url: "https://github.com/chanulee/openplayer"
@@ -446,6 +447,7 @@
   with: ["Sogang University BaSE Lab"]
   keywords: [Research, Society]
   image: /resources/works/nft-layer-authentication.avif
+  inset: true
 
 - name: "Black Light"
   url: "https://100films100posters.com/posters"
