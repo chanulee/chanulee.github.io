@@ -41,7 +41,13 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     {%- if work.about %}
                     <p>{{ work.about | escape }}</p>
                     {%- endif %}
-                    <p class="with">With<br>{% for name in work.with %}{% assign site_url = site.data.partners[name] %}{% if site_url %}<a href="{{ site_url }}" target="_blank" rel="noopener">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+                    {%- assign labels = "with,by,at" | split: "," -%}
+{%- for label in labels -%}
+{%- assign names = work[label] -%}
+{%- if names %}
+                    <p class="with">{{ label | capitalize }}<br>{% for name in names %}{% assign site_url = site.data.partners[name] %}{% if site_url %}<a href="{{ site_url }}" target="_blank" rel="noopener">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+{%- endif -%}
+{%- endfor %}
                 </div>
                 <p class="year">{{ work.year | default: work.status | escape }}</p>
                 {%- if work.url %}

@@ -9,7 +9,10 @@
 #   about   one line
 #   link    text of the link on the right. Left out: View project
 #   year    free text, in quotes
-#   with    one or more names. A name listed in _data/partners.yml links to its website
+#   with    partners, one or more names
+#   by      own studio, when there is no partner (Lovelace Research, Superbloom)
+#   at      event or venue
+#           In all three, a name listed in _data/partners.yml links to its website
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
 #   image   square AVIF, about 280 x 280 (lovelace-research.com/tools/avif), in resources/works/,
 #           and an 840 x 640 one under the same name in resources/works/large/
@@ -18,20 +21,19 @@
   url: "https://github.com/chanulee/openplayer"
   about: "Open-source AirPlay, Spotify and Bluetooth receiver for any speaker"
   year: "2026"
-  with: ["Lovelace Research"]
+  by: "Lovelace Research"
   image: /resources/works/openplayer.avif
 
 - name: "ONSO AI Community"
   about: "Leading the AI community at Ondream Society"
   year: "2026"
-  with: ["Hyundai Motor Chung Mong-Koo Foundation"]
+  with: ["Hyundai Motor CMK Foundation"]
 
 - name: "AI Event Horizon 2027"
   url: /thoughts/ai-event-horizon-2027/
   about: "Essay on the social structure to redesign before the singularity"
   link: "Read essay"
   year: "2026"
-  with: ["Self-Initiated"]
 
 - name: "LLLounge Seoul: Human in the Making"
   url: "https://lllounge-seoul.com"
@@ -42,10 +44,10 @@
 
 - name: "Neural Aesthetics"
   url: /thoughts/neural-aesthetics/
-  about: "Essay on a visual and motion language for neural technology"
+  about: "Essay and industry–academia project on a visual and motion language for neural technology"
   link: "Read essay"
   year: "2026"
-  with: ["Lovelace Research"]
+  with: ["Hanyang University ERICA College of Design"]
 
 - name: "What’s Next in Seoul Design?"
   url: "https://www.slanted.de/whats-next-in-seoul-design/"
@@ -57,71 +59,73 @@
 
 - name: "Creative R&D"
   url: "https://lovelace-research.com/space/creative-rnd"
-  about: "Talk at Intempestivi. On Being Present, Milan Design Week"
+  about: "Talk at Intempestivi. On Being Present"
   year: "2026"
-  with: ["Rebelot Studio"]
+  at: "Milan Design Week"
   image: /resources/works/creative-rnd.avif
 
 - name: "Open Studio / Prototype"
   url: "https://lovelace-research.com/space/openstudio"
   about: "Two-day open studio and work-in-progress show"
   year: "2026"
-  with: ["Lovelace Research", "Layer/Ply", "Studio Edul"]
+  with: ["Layer/Ply", "Studio Edul"]
   image: /resources/works/open-studio-prototype.avif
 
 - name: "chanwoolee.com"
   url: "https://chanwoolee.com"
   about: "Design of a personal website"
   year: "2026"
-  with: ["Self-Initiated"]
+  by: "Lovelace Research"
   image: /resources/works/chanwoolee-com.avif
 
 - name: "Soft Gradient"
   url: "https://lovelace-research.com/tools/gradient"
   about: "Web tool that turns an image into an ambient gradient"
-  with: ["Lovelace Research"]
+  by: "Lovelace Research"
+  year: "2026"
   image: /resources/works/soft-gradient.avif
 
 - name: "Lovelace Ruler"
   url: "https://lovelace-research.com/space/frame2055248362"
   about: "Ruler made as a printed circuit board"
-  with: ["Lovelace Research"]
+  by: "Lovelace Research"
+  year: "2026"
   image: /resources/works/lovelace-ruler.avif
 
 - name: "Cognitive Bloom"
   url: "https://mapprojectoffice.com/work/cognitive-bloom/"
   about: "Personal, domestic AI device for a ritual of self-reflection"
   year: "2025"
-  with: ["Map Project Office", "Lovelace Research"]
+  with: ["Map Project Office"]
   image: /resources/works/cognitive-bloom.avif
 
 - name: "Tact Ring"
   url: "https://lovelace-research.com/space/tact-ring"
   about: "Ring interface for everyday augmented reality"
   year: "2025"
-  with: ["Lovelace Research", "London Design Festival"]
+  at: "London Design Festival"
   image: /resources/works/tact-ring.avif
 
 - name: "Techno Mythicism"
   url: "https://lovelace-research.com/space/techno-mythicism"
   about: "AR artwork that treats the algorithm as a modern oracle"
   year: "2025"
-  with: ["Lovelace Research", "Saatchi Gallery", "TaskTask"]
+  with: ["TaskTask"]
+  at: "Saatchi Gallery"
   image: /resources/works/techno-mythicism.avif
 
 - name: "Designing Beyond Conversational Interfaces"
   url: "https://github.com/chanulee/OpenAI-IDE"
   about: "Sandbox sessions on post-conversational AI interfaces"
   year: "2025"
-  with: ["OpenAI", "Imperial College", "RCA"]
-  image: /resources/works/designing-beyond-conversational-interfaces.avif
+  with: ["OpenAI", "Imperial College London", "RCA"]
 
 - name: "Designing for Cognitive Inclusion"
   url: /thoughts/designing-for-cognitive-inclusion/
   about: "Essay on Synapse and a personal AI the user owns"
   link: "Read essay"
   year: "2025"
-  with: ["Imperial College", "RCA"]
+  with: ["Imperial College London", "RCA"]
 
 - name: "Pleasant Friction"
   about: "Designing XR interaction for affirming agency"
@@ -132,14 +136,14 @@
   url: "https://lovelace-research.com/space/aura"
   about: "Neural interface built on brain signals and silent speech"
   year: "2024–2025"
-  with: ["Voyage"]
+  with: ["Voyage", "Imperial College London", "RCA"]
   image: /resources/works/aura.avif
 
 - name: "Synapse"
   url: "https://lovelace-research.com/space/synapse"
   about: "Research on new mental model for the agentic AI age"
   year: "2025"
-  with: ["Imperial College", "RCA"]
+  with: ["Imperial College London", "RCA"]
   image: /resources/works/synapse.avif
 
 - name: "TwelveLabs"
@@ -160,14 +164,13 @@
   url: "https://lovelace-research.com/space/responsible-ai"
   about: "Building responsible AI into the product design process"
   year: "2024"
-  with: ["Imperial College"]
-  image: /resources/works/design-framework-for-responsible-ai.avif
+  with: ["Imperial College London"]
+  at: "ICML London Chapter"
 
 - name: "LLM-RecSys Hybrid System"
   about: "Research on LLM-RecSys hybrid system"
   year: "2024"
   with: ["RCA CSRC"]
-  image: /resources/works/llm-recsys-hybrid-system.avif
 
 - name: "Sensory Misalignment"
   url: "https://www.rca.ac.uk/business/case-studies/rca-x-snap-augmented-unrealities/"
@@ -188,47 +191,47 @@
   about: "Essay on humanism in the information age"
   link: "Read essay"
   year: "2024"
-  with: ["Self-Initiated"]
+  with: ["Imperial College London", "RCA"]
 
 - name: "AI Sphere"
   url: "https://lovelace-research.com/space/sphere"
   about: "Feeling text generation for AI literacy"
   year: "2024"
-  with: ["Huawei HMI lab"]
+  with: ["Huawei HMI Lab", "Dyson School of Design Engineering", "Imperial College London"]
   image: /resources/works/ai-sphere.avif
 
 - name: "LG AI OS"
   url: "https://lovelace-research.com/space/lg-intelligent-system"
   about: "R&D for AI features and roadmap on laptop OS"
   year: "2023"
-  with: ["LG Electronics"]
+  with: ["LG Electronics", "Sogang University"]
   image: /resources/works/lg-ai-os.avif
 
 - name: "sketchrotom"
   about: "AI-powered sketchbook"
   year: "2023"
-  with: ["Lovelace Research"]
+  by: "Lovelace Research"
   image: /resources/works/sketchrotom.avif
 
 - name: "Never Tell the Trick"
+  url: "https://arxiv.org/abs/2403.01594"
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2023"
-  with: ["Imperial", "SGU", "NRF"]
+  with: ["Imperial College London", "RCA", "Lifestyle Media Group", "Sogang University", "NRF", "Brian Impact Foundation"]
   image: /resources/works/never-tell-the-trick.avif
 
 - name: "Sunny Day"
-  url: "https://ieeexplore.ieee.org/document/10536387"
+  url: "https://lovelace-research.com/space/sunny-day"
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2023"
-  with: ["Lifestyle Media Group (SGU)", "NRF"]
+  with: ["Imperial College London", "RCA", "Lifestyle Media Group", "Sogang University", "NRF", "Brian Impact Foundation"]
   image: /resources/works/sunny-day.avif
 
 - name: "Virtual Acoustic Datasets"
   url: "https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&dataSetSn=71354"
   about: "R&D for virtual acoustic datasets"
   year: "2022"
-  with: ["NIA", "MALer Lab (SGU)", "KAIST"]
-  image: /resources/works/virtual-acoustic-datasets.avif
+  with: ["NIA", "MALer Lab", "Sogang University", "KAIST"]
 
 - name: "creative.sogang.ac.kr"
   url: "https://creative.sogang.ac.kr"
@@ -239,52 +242,52 @@
 - name: "Yeemock gallery"
   about: "Website for Yeemock gallery"
   year: "2022"
-  with: ["Superbloom"]
+  by: "Superbloom"
 
 - name: "ETNAH NFT marketplace"
   url: "https://lovelace-research.com/space/etnah"
   about: "UIUX for NFT marketplace"
   year: "2022"
-  with: ["Superbloom", "Gallery Hyundai", "Altava"]
+  with: ["Gallery Hyundai", "Altava"]
   image: /resources/works/etnah-nft-marketplace.avif
 
 - name: "Illogical Love"
   url: "https://gatheringmoss.art/artworks/illogical-love/"
   about: "Research on a coastal, personal data centre for data, people and non-humans"
   year: "2022"
-  with: ["British Council"]
+  with: ["British Council", "Art Center Nabi"]
   image: /resources/works/illogical-love.avif
 
 - name: "X: art & technology 10th anniversary film"
   about: "Producer"
   year: "2021"
-  with: ["Sogang University"]
+  with: ["Sogang University", "Smilegate", "Ministry of Education"]
   image: /resources/works/x-art-technology-10th-anniversary-film.avif
 
 - name: "atc21.space"
   about: "Virtual venue for art & technology conference"
   year: "2021"
-  with: ["Sogang University"]
+  with: ["Sogang University", "Smilegate", "Ministry of Education"]
   image: /resources/works/atc21-space.avif
 
 - name: "human.inthe.loop"
   url: "https://lovelace-research.com/space/human-intheloop"
   about: "Game in which visitors do the data labelling behind AI"
   year: "2020"
-  with: ["Nabi AI Lab"]
+  with: ["Art Center Nabi"]
   image: /resources/works/human-inthe-loop.avif
 
 - name: "CUBE"
   about: "R&D for multi-modal interfaces for self-driving scenarios"
   year: "2020"
-  with: ["ETRI"]
+  with: ["ETRI", "Sogang University"]
   image: /resources/works/cube.avif
 
 - name: "NFT Layer Authentication"
   url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113898"
   about: "Research on NFT creator authentication with layer information"
   year: "2020"
-  with: ["BaSE Lab (SGU)"]
+  with: ["BaSE Lab", "Sogang University"]
   image: /resources/works/nft-layer-authentication.avif
 
 - name: "Black Light"
@@ -296,7 +299,7 @@
 - name: "Knowledgesmith"
   about: "Interactive game for infoworking information"
   year: "2020"
-  with: ["Self-Initiated"]
+  with: ["Sogang University"]
 
 - name: "Generation-Z"
   about: "Interactive web and graphic poster"
@@ -308,12 +311,13 @@
   about: "Fictional ministry that governs the web as a limited resource, like land"
   year: "2019"
   with: ["Ministry of Science and ICT"]
+  at: "Platform-L Contemporary Art Center"
   image: /resources/works/dept-of-web-land-property.avif
 
 - name: "ohgnus brand and website"
   year: "2019"
-  with: ["Superbloom"]
+  with: ["Studio Offbeat"]
 
 - name: "MBC DRAMA"
   year: "2019"
-  with: ["MBC"]
+  with: ["MBC", "Studio Offbeat"]

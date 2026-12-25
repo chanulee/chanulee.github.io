@@ -117,8 +117,7 @@ li {
 
 .with a:hover,
 .with a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    opacity: 0.45;
 }
 
 .link {
@@ -134,7 +133,7 @@ li {
 }
 
 .link:hover {
-    border-color: transparent;
+    opacity: 0.45;
 }
 
 .link:focus-visible {
