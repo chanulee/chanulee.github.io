@@ -10,8 +10,8 @@
 #   year    free text, in quotes
 #   with    one or more names, one per line in the table
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
-#   image   square AVIF, about 280 x 280 (lovelace-research.com/tools/avif), in resources/works/;
-#           an 840 x 640 one under the same name in resources/works/large/ is for /works/2/
+#   image   square AVIF, about 280 x 280 (lovelace-research.com/tools/avif), in resources/works/,
+#           and an 840 x 640 one under the same name in resources/works/large/
 
 - name: "Innovation Project"
   about: "Future of Personal AI"
@@ -28,6 +28,7 @@
   about: "Research on digital doubles"
   with: ["MODEM"]
   status: Ongoing
+  image: /resources/works/levels-of-digital-doubles.avif
 
 - name: "Pleasant Friction"
   about: "Designing XR interaction for affirming agency"
@@ -108,11 +109,13 @@
   about: "AI-powered sketchbook"
   year: "2023"
   with: ["Lovelace Research"]
+  image: /resources/works/sketchrotom.avif
 
 - name: "Never Tell the Trick"
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2023"
   with: ["Imperial", "SGU", "NRF"]
+  image: /resources/works/never-tell-the-trick.avif
 
 - name: "Sunny Day"
   about: "Research on immersive XR system and solarpunk immersive media art"
@@ -142,6 +145,7 @@
   about: "UIUX for NFT marketplace"
   year: "2022"
   with: ["Superbloom", "Gallery Hyundai", "Altava"]
+  image: /resources/works/etnah-nft-marketplace.avif
 
 - name: "Illogical Love"
   year: "2022"
@@ -152,11 +156,13 @@
   about: "Producer"
   year: "2021"
   with: ["Sogang University"]
+  image: /resources/works/x-art-technology-10th-anniversary-film.avif
 
 - name: "atc21.space"
   about: "Virtual venue for art & technology conference"
   year: "2021"
   with: ["Sogang University"]
+  image: /resources/works/atc21-space.avif
 
 - name: "human.inthe.loop"
   year: "2020"
@@ -174,6 +180,7 @@
   about: "Research on NFT creator authentication with layer information"
   year: "2020"
   with: ["BaSE Lab (SGU)"]
+  image: /resources/works/nft-layer-authentication.avif
 
 - name: "Black Light"
   url: "https://100films100posters.com/posters"
@@ -195,6 +202,7 @@
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2019"
   with: ["Ministry of Science and ICT"]
+  image: /resources/works/dept-of-web-land-property.avif
 
 - name: "ohgnus brand and website"
   year: "2019"

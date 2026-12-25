@@ -1,5 +1,6 @@
 ---
-# The works table. Its rows come from _data/works.yml.
+# The works list. Its rows come from _data/works.yml.
+# Pictures are the 840-wide ones in resources/works/large/, under the same file names.
 permalink: /works/
 title: "Works — Chanwoo Lee"
 description: "Works by Chanwoo Lee (이찬우), design engineer: projects in human-AI interaction, interface design, XR and research."
@@ -9,13 +10,13 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#fafaf0">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="author" content="Chanwoo Lee">
     <title>{{ page.title }}</title>
     <meta name="description" content="{{ page.description | escape }}">
-    <meta name="author" content="Chanwoo Lee">
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Chanwoo Lee">
@@ -28,44 +29,27 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
     <link rel="stylesheet" href="/works.css">
 </head>
 <body>
-    <header class="bar">
-        <a class="name" href="/">Chanwoo Lee</a>
-        <nav class="nav" aria-label="Main">
-            <a href="/#about">About</a>
-            <a href="/#events">Events</a>
-            <a href="/#thoughts">Thoughts</a>
-            <a href="/works/" aria-current="page">Works</a>
-            <a class="mail" href="mailto:hello@chanwoolee.com" aria-label="Email">@</a>
-        </nav>
-    </header>
     <main>
-        {%- assign total = site.data.works | size %}
-        <h1 aria-label="Works 1 to {{ total }}">W1–W{{ total }}</h1>
-        <!-- The roles keep this a table for screen readers; CSS lays it out as a grid. -->
-        <table role="table">
-            <thead role="rowgroup">
-                <tr role="row">
-                    <th role="columnheader" class="num" aria-label="Number">#</th>
-                    <th role="columnheader">Project</th>
-                    <th role="columnheader">Description</th>
-                    <th role="columnheader">Year</th>
-                    <th role="columnheader">With</th>
-                    <th role="columnheader">Status</th>
-                </tr>
-            </thead>
-            <tbody role="rowgroup">
-                {%- for work in site.data.works %}
-                <tr role="row">
-                    <td role="cell" class="num"><span class="thumb">{% if work.image %}<img src="{{ work.image }}" width="280" height="280" alt=""{% if forloop.index > 12 %} loading="lazy"{% endif %}>{% endif %}</span><span>W{{ forloop.rindex }}</span></td>
-                    <td role="cell" class="project">{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</td>
-                    <td role="cell" class="about">{{ work.about | escape }}</td>
-                    <td role="cell" class="year">{{ work.year | escape }}</td>
-                    <td role="cell" class="with">{% for name in work.with %}<span>{{ name | escape }}</span>{% endfor %}</td>
-                    <td role="cell" class="status{% if work.status == 'Ongoing' %} is-ongoing{% endif %}">{{ work.status | default: 'Archived' | escape }}</td>
-                </tr>
-                {%- endfor %}
-            </tbody>
-        </table>
+        <h1>Works by Chanwoo Lee</h1>
+        <ol>
+            {%- for work in site.data.works %}
+            <li>
+                <div class="pic">{% if work.image %}<img src="{{ work.image | replace: '/works/', '/works/large/' }}" width="840" height="640" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
+                <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
+                <div class="text">
+                    <h2>{{ work.name | escape }}</h2>
+                    {%- if work.about %}
+                    <p>{{ work.about | escape }}</p>
+                    {%- endif %}
+                    <p class="with">With<br>{{ work.with | join: ', ' | escape }}</p>
+                </div>
+                <p class="year">{{ work.year | default: work.status | escape }}</p>
+                {%- if work.url %}
+                <a class="link" href="{{ work.url }}" aria-label="View project: {{ work.name | escape }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>View project</a>
+                {%- endif %}
+            </li>
+            {%- endfor %}
+        </ol>
     </main>
     {% include analytics.html %}
 </body>

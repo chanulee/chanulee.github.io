@@ -1,0 +1,73 @@
+---
+# The same works as a table: the other design, kept for reference. Rows from _data/works.yml.
+permalink: /works/table/
+title: "Works — Chanwoo Lee"
+description: "Works by Chanwoo Lee (이찬우), design engineer: projects in human-AI interaction, interface design, XR and research."
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="author" content="Chanwoo Lee">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ site.url }}/works/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Chanwoo Lee">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:image" content="{{ site.url }}/resources/chanwoo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/fonts/ABCArealSemiMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/works-table.css">
+</head>
+<body>
+    <header class="bar">
+        <a class="name" href="/">Chanwoo Lee</a>
+        <nav class="nav" aria-label="Main">
+            <a href="/#about">About</a>
+            <a href="/#events">Events</a>
+            <a href="/#thoughts">Thoughts</a>
+            <a href="/works/" aria-current="page">Works</a>
+            <a class="mail" href="mailto:hello@chanwoolee.com" aria-label="Email">@</a>
+        </nav>
+    </header>
+    <main>
+        {%- assign total = site.data.works | size %}
+        <h1 aria-label="Works 1 to {{ total }}">W1–W{{ total }}</h1>
+        <!-- The roles keep this a table for screen readers; CSS lays it out as a grid. -->
+        <table role="table">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th role="columnheader" class="num" aria-label="Number">#</th>
+                    <th role="columnheader">Project</th>
+                    <th role="columnheader">Description</th>
+                    <th role="columnheader">Year</th>
+                    <th role="columnheader">With</th>
+                    <th role="columnheader">Status</th>
+                </tr>
+            </thead>
+            <tbody role="rowgroup">
+                {%- for work in site.data.works %}
+                <tr role="row">
+                    <td role="cell" class="num"><span class="thumb">{% if work.image %}<img src="{{ work.image }}" width="280" height="280" alt=""{% if forloop.index > 12 %} loading="lazy"{% endif %}>{% endif %}</span><span>W{{ forloop.rindex }}</span></td>
+                    <td role="cell" class="project">{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</td>
+                    <td role="cell" class="about">{{ work.about | escape }}</td>
+                    <td role="cell" class="year">{{ work.year | escape }}</td>
+                    <td role="cell" class="with">{% for name in work.with %}<span>{{ name | escape }}</span>{% endfor %}</td>
+                    <td role="cell" class="status{% if work.status == 'Ongoing' %} is-ongoing{% endif %}">{{ work.status | default: 'Archived' | escape }}</td>
+                </tr>
+                {%- endfor %}
+            </tbody>
+        </table>
+    </main>
+    {% include analytics.html %}
+</body>
+</html>
