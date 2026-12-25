@@ -25,12 +25,24 @@
   year: "2026"
   with: ["Hyundai Motor Chung Mong-Koo Foundation"]
 
+- name: "AI Event Horizon 2027"
+  url: /thoughts/ai-event-horizon-2027/
+  about: "Essay on the social structure to redesign before the singularity"
+  year: "2026"
+  with: ["Self-Initiated"]
+
 - name: "LLLounge Seoul: Human in the Making"
   url: "https://lllounge-seoul.com"
   about: "Exhibition, talks and workshops on humanity in the age of AI"
   year: "2026"
   with: ["Seoul AI Hub", "SNU Institute for Culture and Arts"]
   image: /resources/works/lllounge-seoul-human-in-the-making.avif
+
+- name: "Neural Aesthetics"
+  url: /thoughts/neural-aesthetics/
+  about: "Essay on a visual and motion language for neural technology"
+  year: "2026"
+  with: ["Lovelace Research"]
 
 - name: "What’s Next in Seoul Design?"
   url: "https://www.slanted.de/whats-next-in-seoul-design/"
@@ -100,6 +112,12 @@
   with: ["OpenAI", "Imperial College", "RCA"]
   image: /resources/works/designing-beyond-conversational-interfaces.avif
 
+- name: "Designing for Cognitive Inclusion"
+  url: /thoughts/designing-for-cognitive-inclusion/
+  about: "Essay on Synapse and a personal AI the user owns"
+  year: "2025"
+  with: ["Imperial College", "RCA"]
+
 - name: "Pleasant Friction"
   about: "Designing XR interaction for affirming agency"
   year: "2025"
@@ -159,6 +177,12 @@
   year: "2024"
   with: ["OPPO"]
   image: /resources/works/oppo-centre.avif
+
+- name: "Digital Renaissance Manifesto"
+  url: /thoughts/digital-renaissance-manifesto/
+  about: "Essay on humanism in the information age"
+  year: "2024"
+  with: ["Self-Initiated"]
 
 - name: "AI Sphere"
   url: "https://lovelace-research.com/space/sphere"
