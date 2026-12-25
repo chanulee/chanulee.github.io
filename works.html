@@ -2,6 +2,8 @@
 # The works list. Its rows come from _data/works.yml.
 # Pictures can have any shape: works.css fills the frame and centres them.
 permalink: /works/
+# true brings back the year column and the year buttons at the top.
+show_years: false
 title: "Works — Chanwoo Lee"
 description: "Works by Chanwoo Lee (이찬우), design engineer: projects in human-AI interaction, interface design, XR and research."
 ---
@@ -41,11 +43,13 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
                 {%- endfor %}
             </div>
+            {%- if page.show_years %}
             <div class="years" role="group" aria-label="Filter by year">
                 {%- for year in years %}
                 <button type="button" aria-pressed="false">{{ year }}</button>
                 {%- endfor %}
             </div>
+            {%- endif %}
         </header>
         <ol>
             {%- for work in site.data.works %}
@@ -65,7 +69,9 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
 {%- endif -%}
 {%- endfor %}
                 </div>
+                {%- if page.show_years %}
                 <p class="year">{{ work.year | default: work.status | escape }}</p>
+                {%- endif %}
                 {%- assign has_link = false %}
                 {%- if work.url and work.link != false %}{% assign has_link = true %}{% endif %}
                 {%- if has_link or work.press %}
@@ -84,7 +90,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         </ol>
     </main>
     <script>
-        // One keyword or year at a time; pressing it again shows everything.
+        // One keyword (or year, when shown) at a time; pressing it again shows everything.
         const list = document.querySelector('ol');
         const rows = [...list.children];
         const buttons = [...document.querySelectorAll('header button')];

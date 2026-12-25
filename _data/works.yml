@@ -390,6 +390,7 @@
   keywords: [Web, Creative Coding]
 
 - name: "Yeemock gallery"
+  url: "https://yeemockgallery.co.kr/"
   about: "Website for Yeemock gallery"
   year: "2022"
   by: "Superbloom"
@@ -411,6 +412,16 @@
   with: ["British Council", "Art Center Nabi"]
   keywords: [Futures, Research, Speculative Design, Media Art, Society, Data]
   image: /resources/works/illogical-love.avif
+
+- name: "NFT Layer Authentication"
+  url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113898"
+  link: "Paper"
+  about: "Research on NFT creator authentication with layer information"
+  year: "2022"
+  with: ["Sogang University BaSE Lab"]
+  keywords: [Research, Society]
+  image: /resources/works/nft-layer-authentication.avif
+  inset: true
 
 - name: "X: art & technology 10th anniversary film"
   about: "Producer"
@@ -438,16 +449,6 @@
   with: ["ETRI", "Sogang University"]
   keywords: [Futures, Research, Interface]
   image: /resources/works/cube.avif
-
-- name: "NFT Layer Authentication"
-  url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113898"
-  link: "Paper"
-  about: "Research on NFT creator authentication with layer information"
-  year: "2020"
-  with: ["Sogang University BaSE Lab"]
-  keywords: [Research, Society]
-  image: /resources/works/nft-layer-authentication.avif
-  inset: true
 
 - name: "Black Light"
   url: "https://100films100posters.com/posters"
