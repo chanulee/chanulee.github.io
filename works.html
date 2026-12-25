@@ -1,7 +1,6 @@
 ---
 # The works list. Its rows come from _data/works.yml.
 # Pictures can have any shape: works.css fills the frame and centres them.
-# Pressing one opens the whole, uncropped file.
 permalink: /works/
 title: "Works — Chanwoo Lee"
 description: "Works by Chanwoo Lee (이찬우), design engineer: projects in human-AI interaction, interface design, XR and research."
@@ -54,7 +53,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             {%- for work in site.data.works %}
             <li{% if work.featured %} data-featured{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
-                <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}">{% if work.image %}<a href="{{ work.image }}" target="_blank" aria-label="Full picture: {{ work.name | escape }}"><img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}></a>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
+                <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
                     <h2>{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</h2>

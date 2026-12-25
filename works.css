@@ -154,11 +154,6 @@ header button[aria-pressed="true"] {
     background: rgb(0 0 0 / 0.05);
 }
 
-.pic a {
-    display: block;
-    height: 100%;
-}
-
 .pic img {
     display: block;
     width: 100%;
