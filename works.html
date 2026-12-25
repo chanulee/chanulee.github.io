@@ -54,6 +54,10 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             <li{% if work.featured %} data-featured{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
                 <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
+                {%- comment %} The phone's full list: a tiny copy from resources/works/small/, or the picture itself if there is none. {% endcomment %}
+                {%- assign small = work.image | replace: "/works/", "/works/small/" %}
+                {%- assign found = site.static_files | where: "path", small | first %}
+                <div class="thumb{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}">{% if work.image or work.logo %}<img src="{% if found %}{{ small }}{% else %}{{ work.image | default: work.logo }}{% endif %}" alt="" loading="lazy">{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
                     <h2>{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</h2>

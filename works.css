@@ -202,7 +202,8 @@ header button[aria-pressed="true"] {
 }
 
 /* Phones only, see below. */
-.more {
+.more,
+.thumb {
     display: none;
 }
 
@@ -322,34 +323,16 @@ footer a:focus-visible,
 
     .title {
         grid-column: 1 / -1;
-        margin-bottom: 20px;
     }
 
-    /* Keywords and years: one line each, scrolled sideways to the edge. */
+    /* Featured or the full list; no filters. */
     .keywords,
     .years {
-        display: flex;
-        flex-wrap: nowrap;
-        grid-column: 1 / -1;
-        column-gap: 1.2em;
-        margin: 0 -12px;
-        padding: 0 12px;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-
-    .keywords::-webkit-scrollbar,
-    .years::-webkit-scrollbar {
         display: none;
     }
 
-    header button {
-        flex: none;
-        padding: 0.6em 0;
-        white-space: nowrap;
-    }
-
     #view {
+        padding: 0.6em 0;
         margin: -0.6em 0;
     }
 
@@ -380,7 +363,7 @@ footer a:focus-visible,
     li {
         position: relative;
         grid-template-rows: none;
-        padding: 8px 0;
+        padding: 6px 0;
     }
 
     /* Covers the row; the links of an open row lie above it. */
@@ -427,7 +410,7 @@ footer a:focus-visible,
         margin-top: 14px;
     }
 
-    .open {
+    li.open {
         padding-bottom: 28px;
     }
 
@@ -438,6 +421,39 @@ footer a:focus-visible,
 
     .open :is(.about, .with, .links, .pic) {
         animation: appear 0.4s ease;
+    }
+
+    /* The full list: a tiny picture, half the last column wide, in place of
+       the year. An open row shows its year and the large picture instead. */
+    ol:not(.featured) li:not(.open) .year {
+        display: none;
+    }
+
+    ol:not(.featured) li:not(.open) .thumb {
+        display: block;
+        grid-column: 6;
+        grid-row: 1;
+        justify-self: end;
+        width: calc((100% - 12px) / 2);
+        aspect-ratio: 21 / 16;
+        background: rgb(0 0 0 / 0.05);
+    }
+
+    .thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .thumb:is(.inset, .logo) img {
+        box-sizing: border-box;
+        padding: 6%;
+        object-fit: contain;
+    }
+
+    .thumb.logo img {
+        padding: 20%;
     }
 
     .featured li {
