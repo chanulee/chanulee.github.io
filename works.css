@@ -175,6 +175,17 @@ header button[aria-pressed="true"] {
     object-fit: contain;
 }
 
+/* A white logo on black, in place of a picture. */
+.pic.logo {
+    background: #111;
+}
+
+.pic.logo img {
+    box-sizing: border-box;
+    padding: 22% 25%;
+    object-fit: contain;
+}
+
 /* The first line's capitals line up with the picture's top edge. */
 .num,
 .text,
