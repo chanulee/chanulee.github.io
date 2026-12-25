@@ -1077,3 +1077,189 @@ html:not(.is-detail)::view-transition-new(root) { animation-name: slide-in-left;
         transition: none;
     }
 }
+
+/* ---------- Landing on wide screens ----------
+   The same page as /works/: ten columns, 12px capitals, everything open.
+   Name 1–2, text 3–6, dates 7, the rest 7–10. Phones and tablets keep the
+   single column above. */
+
+.wide {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    html:has(#page) {
+        --bg: #eef5fd;
+        --bg-clear: rgb(238 245 253 / 0);
+        --ink: #111;
+    }
+
+    #page,
+    #page .lede,
+    #page .label {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: 0;
+        text-transform: uppercase;
+    }
+
+    #page {
+        display: grid;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 7em 1.4em;
+        align-content: start;
+        max-width: none;
+        padding: 1.65em;
+    }
+
+    #page .lede strong {
+        font-weight: 400;
+    }
+
+    #page .wide {
+        display: block;
+        transition: opacity 0.6s ease;
+    }
+
+    html.intro #page .wide {
+        opacity: 0;
+    }
+
+    #page .wide-top {
+        grid-column: 1 / span 2;
+        grid-row: 1;
+    }
+
+    #page > .lede {
+        position: static;
+        grid-column: 3 / span 4;
+        grid-row: 1;
+    }
+
+    #page > .measure {
+        left: 0;
+        right: 0;
+    }
+
+    #page .spacer,
+    #page .toggle {
+        display: none;
+    }
+
+    #page .sec,
+    #page.has-open .sec:not(.is-open),
+    #page .wide-works {
+        position: static;
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        margin: 0;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    #page .head {
+        position: static;
+        display: block;
+        grid-column: 1 / span 2;
+        height: auto;
+    }
+
+    #page .head::before,
+    #page .head::after,
+    #page .lede::before {
+        content: none;
+    }
+
+    /* About: text 3–6, roles, places and contact 7–8, clients 9–10. */
+    #page .sec-about {
+        grid-template-rows: auto auto 1fr;
+        row-gap: 1.2em;
+    }
+
+    #page .sec-about .head { grid-row: 1; }
+
+    #page .body,
+    #page .body > .extra:not(#about-more) {
+        display: contents;
+    }
+
+    #page #about-more {
+        display: block;
+        grid-column: 3 / span 4;
+        grid-row: 1 / -1;
+        max-width: 60ch;
+        text-transform: none;
+        line-height: 1.3;
+    }
+
+    #page .body ul {
+        grid-column: 7 / span 2;
+        margin: 0;
+    }
+
+    #page .body > ul { grid-row: 1; }
+    #page .body .extra ul:nth-child(1) { grid-column: 9 / span 2; grid-row: 1 / -1; }
+    #page .body .extra ul:nth-child(2) { grid-row: 2; }
+    #page .body .extra ul:nth-child(3) { grid-row: 3; }
+
+    #page .copy {
+        text-transform: inherit;
+    }
+
+    /* Lists: name 3–6, date 7. */
+    #page .rows {
+        display: grid;
+        grid-column: 3 / span 5;
+        grid-template-columns: subgrid;
+        align-content: start;
+        gap: 0.35em 0;
+        margin: 0;
+    }
+
+    #page .rows li,
+    #page .rows li.extra {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        line-height: inherit;
+    }
+
+    #page .rows span:first-child { grid-column: 1 / span 4; }
+
+    #page .rows li span:last-child:not(:first-child) {
+        grid-column: 5;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    #page .rows span:last-child:not(:first-child),
+    #page .all {
+        color: #6b7178;
+    }
+
+    #page .all { grid-column: 8; }
+
+    #page .shot {
+        grid-column: 9 / span 2;
+        aspect-ratio: 21 / 16;
+    }
+
+    #page .shot img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    #page a {
+        transition: opacity 0.4s ease;
+    }
+
+    #page a:hover,
+    #page a:focus-visible {
+        text-decoration: none;
+        opacity: 0.45;
+    }
+}

@@ -119,9 +119,16 @@
         <h1 class="lede" data-variant="b" aria-label="Chanwoo is a design engineer building personal computing tools."
             data-phrases="building personal computing tools.|thinking human centred future.|helping people to be themselves.|imagining culture around technology."><strong>Chanwoo</strong><span class="typed" aria-hidden="true"> is a design engineer building personal computing tools.</span></h1>
 
+        <!-- Wide screens only (from 1024px, see the end of main.css): the name and the works. -->
+        <nav class="wide wide-top" aria-label="Main">
+            <p>Chanwoo Lee</p>
+            <p><a href="/works/">Works [{{ site.data.works.size }}]</a></p>
+        </nav>
+
         <!-- ABOUT -->
         <section class="sec sec-about" data-sec="about">
             <div class="head">
+                <h2 class="label wide">about</h2>
                 <button class="toggle" type="button" aria-expanded="false" aria-controls="about-more" aria-label="About" data-flip>
                     <img class="dots" src="resources/icons/plus.svg" width="32" height="32" alt="">
                 </button>
@@ -173,6 +180,18 @@
         </section>
 
         <div class="spacer" aria-hidden="true"></div>
+
+        {%- assign featured = site.data.works | where: "featured", true %}
+        <section class="wide wide-works">
+            <h2 class="label">works</h2>
+            <ul class="rows">
+                {%- for work in featured limit: 8 %}
+                <li><span><a href="{{ work.url | default: "/works/" }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a></span><span>{{ work.year }}</span></li>
+                {%- endfor %}
+            </ul>
+            <p class="all"><a href="/works/">All works</a></p>
+            <a class="shot" href="/works/" tabindex="-1" aria-hidden="true"><img src="{{ featured.first.image }}" alt="" loading="lazy"></a>
+        </section>
 
         <!-- EVENTS — edit _data/events.yml. The first three show on the landing. -->
         <section class="sec sec-list" data-sec="events">
