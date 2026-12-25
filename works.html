@@ -36,7 +36,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         <header>
             <div class="title">
                 <h1>Chanwoo Lee<br>Works, <button type="button" id="view" aria-label="Showing featured works">featured</button></h1>
-                <p id="count" role="status">[{{ featured.size }}/{{ site.data.works.size }}]</p>
+                <p id="count" role="status">[<span>{{ featured.size }}</span><span class="of">/{{ site.data.works.size }}</span>]</p>
             </div>
             <div class="keywords" role="group" aria-label="Filter by keyword">
                 {%- for keyword in site.data.keywords %}
@@ -112,6 +112,25 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         let featured = true;
         let toTop = false;
         let timer;
+        let frame;
+
+        // The number runs to its new value; "/65" folds away when all are shown.
+        function countTo(end) {
+            const [number, of] = count.children;
+            const start = Number(number.textContent);
+            const time = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700;
+            let began;
+            cancelAnimationFrame(frame);
+            count.setAttribute('aria-busy', 'true');
+            of.classList.toggle('folded', end === rows.length);
+            frame = requestAnimationFrame(function step(now) {
+                began ??= now;
+                const part = time ? Math.min((now - began) / time, 1) : 1;
+                number.textContent = Math.round(start + (end - start) * (1 - (1 - part) ** 3));
+                if (part < 1) frame = requestAnimationFrame(step);
+                else count.setAttribute('aria-busy', 'false');
+            });
+        }
 
         function show() {
             const word = pressed()?.textContent;
@@ -119,9 +138,13 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 && (!word || row.dataset.keywords.split(',').includes(word)));
             rows.forEach(row => { row.hidden = !shown.includes(row); });
             list.classList.toggle('featured', featured);
-            count.textContent = shown.length < rows.length ? `[${shown.length}/${rows.length}]` : `[${rows.length}]`;
+            countTo(shown.length);
             if (toTop) scrollTo(0, 0);
             toTop = false;
+            view.textContent = featured ? 'featured' : 'full list';
+            view.setAttribute('aria-label', featured ? 'Showing featured works' : 'Showing the full list');
+            other.textContent = featured ? `See the full list [${rows.length}]` : `See featured works [${total}]`;
+            view.classList.remove('changing');
             list.classList.remove('changing');
         }
 
@@ -145,9 +168,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         });
         function turn() {
             featured = !featured;
-            view.textContent = featured ? 'featured' : 'full list';
-            view.setAttribute('aria-label', featured ? 'Showing featured works' : 'Showing the full list');
-            other.textContent = featured ? `See the full list [${rows.length}]` : `See featured works [${total}]`;
+            view.classList.add('changing');
             change();
         }
         view.addEventListener('click', turn);

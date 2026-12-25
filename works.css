@@ -110,6 +110,32 @@ header button {
     margin: -0.1em 0;
 }
 
+#view {
+    transition: color 0.4s ease, opacity 0.4s ease;
+}
+
+#view.changing {
+    opacity: 0;
+    transition-duration: 0.2s;
+}
+
+#count {
+    font-variant-numeric: tabular-nums;
+}
+
+.of {
+    display: inline-block;
+    max-width: 4ch;
+    overflow: hidden;
+    vertical-align: bottom;
+    transition: max-width 0.7s ease, opacity 0.4s ease;
+}
+
+.of.folded {
+    max-width: 0;
+    opacity: 0;
+}
+
 header button:focus-visible,
 header button[aria-pressed="true"] {
     color: #111;
