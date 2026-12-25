@@ -86,9 +86,7 @@ header {
     column-gap: 1.2em;
 }
 
-.sort {
-    display: flex;
-    column-gap: 1.2em;
+#sort {
     margin-top: 1.2em;
 }
 
@@ -228,7 +226,7 @@ header button[aria-pressed="true"] {
     .title,
     .keywords { grid-column: 1 / -1; }
 
-    .sort { margin-top: 0.75em; }
+    #sort { margin-top: 0.75em; }
 
     header button {
         padding: 0.45em 0;
