@@ -50,6 +50,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         <ol>
             {%- for work in site.data.works %}
             <li{% if work.featured %} data-featured{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
+                <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
                 <div class="pic{% if work.inset %} inset{% endif %}">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
@@ -101,6 +102,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const listed = rows.filter(row => !featured || 'featured' in row.dataset);
             const shown = listed.filter(row => !word || row.dataset.keywords.split(',').includes(word));
             rows.forEach(row => { row.hidden = !shown.includes(row); });
+            list.classList.toggle('featured', featured);
             count.textContent = word ? `[${shown.length}/${listed.length}]` : `[${listed.length}]`;
             list.classList.remove('changing');
         }
@@ -116,6 +118,13 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             filters.forEach(b => b.setAttribute('aria-pressed', on && b === button));
             change();
         }));
+        // Phones only: a row opens and closes when it is pressed.
+        rows.forEach(row => {
+            const more = row.querySelector('.more');
+            more.addEventListener('click', () => {
+                more.setAttribute('aria-expanded', row.classList.toggle('open'));
+            });
+        });
         view.addEventListener('click', () => {
             featured = !featured;
             view.textContent = featured ? 'featured' : 'full list';

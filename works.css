@@ -168,6 +168,11 @@ header button[aria-pressed="true"] {
     text-wrap: balance;
 }
 
+/* Phones only, see below. */
+.more {
+    display: none;
+}
+
 /* Title and names are black, the rest of the text grey. */
 .about,
 .with span,
@@ -212,7 +217,11 @@ header button[aria-pressed="true"] {
     }
 }
 
-/* ---------- Phones: six columns, text 1–4, picture 5–6 ---------- */
+/* ---------- Phones: six columns ----------
+   Full list: one line a work, number 1, title 2–5, year 6. Pressing a line
+   opens the description, partners, links and picture under it.
+   Featured: a large picture over that line and the description; pressing it
+   opens the partners and links. */
 
 @media (max-width: 767px) {
     body {
@@ -220,7 +229,7 @@ header button[aria-pressed="true"] {
     }
 
     ol {
-        gap: 20px;
+        gap: 0;
     }
 
     header,
@@ -230,31 +239,125 @@ header button[aria-pressed="true"] {
     }
 
     header {
-        row-gap: 20px;
-        margin-bottom: 48px;
+        margin-bottom: 28px;
     }
 
-    .title,
-    .keywords,
-    .years { grid-column: 1 / -1; }
+    .title {
+        grid-column: 1 / -1;
+        margin-bottom: 20px;
+    }
 
+    /* Keywords and years: one line each, scrolled sideways to the edge. */
+    .keywords,
     .years {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        grid-column: 1 / -1;
         column-gap: 1.2em;
+        margin: 0 -12px;
+        padding: 0 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .keywords::-webkit-scrollbar,
+    .years::-webkit-scrollbar {
+        display: none;
     }
 
     header button {
-        padding: 0.45em 0;
+        flex: none;
+        padding: 0.6em 0;
+        white-space: nowrap;
     }
 
     #view {
-        margin: -0.45em 0;
+        margin: -0.6em 0;
     }
 
-    .pic { grid-column: 5 / span 2; }
-    .num { margin-bottom: 0.6em; }
-    .year { grid-column: 3 / span 2; justify-self: end; }
-    .text { grid-column: 1 / span 4; grid-row: 2; }
-    .links { grid-column: 1 / span 4; grid-row: 3; }
+    li {
+        position: relative;
+        grid-template-rows: none;
+        padding: 8px 0;
+    }
+
+    /* Covers the row; the links of an open row lie above it. */
+    .more {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border: 0;
+        padding: 0;
+        background: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .open a {
+        position: relative;
+        z-index: 2;
+    }
+
+    .num,
+    .text,
+    .year,
+    .links {
+        margin-top: 0;
+    }
+
+    .num { grid-column: 1; }
+    .text { grid-column: 2 / span 4; }
+    .year { grid-column: 6; justify-self: end; }
+
+    .links {
+        display: flex;
+        flex-wrap: wrap;
+        grid-column: 2 / -1;
+        grid-row: 2;
+        gap: 0.6em 1.2em;
+        margin-top: 1.2em;
+    }
+
+    .pic {
+        grid-column: 2 / -1;
+        grid-row: 3;
+        margin-top: 14px;
+    }
+
+    .open {
+        padding-bottom: 28px;
+    }
+
+    li:not(.open) :is(.about, .with, .links, .pic),
+    .pic:empty {
+        display: none;
+    }
+
+    .open :is(.about, .with, .links, .pic) {
+        animation: appear 0.4s ease;
+    }
+
+    .featured li {
+        padding: 0 0 28px;
+    }
+
+    .featured .pic {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin: 0 0 10px;
+        animation: none;
+    }
+
+    .featured :is(.num, .text, .year) { grid-row: 2; }
+    .featured .links { grid-row: 3; }
+
+    .featured li:not(.open) .pic:not(:empty),
+    .featured li:not(.open) .about {
+        display: block;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; }
 }
