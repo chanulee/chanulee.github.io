@@ -48,14 +48,14 @@
   about: "Industry–academia project"
   year: "2026"
   with: ["Hanyang University ERICA College of Design"]
-  keywords: [Neural Interfaces, Research, Visual Language]
+  keywords: [Neural Interfaces, Research, Visual Language, Creative Coding]
 
 - name: "AI Event Horizon 2027"
   url: /thoughts/ai-event-horizon-2027/
   link: "Essay"
   about: "Essay on the social structure to redesign before the singularity"
   year: "2026"
-  keywords: [Futures, Human-AI Interaction, Essay, Society]
+  keywords: [Futures, Human-AI Interaction, Society, Essay]
 
 - name: "LLLounge Seoul: Human in the Making"
   featured: true
@@ -63,7 +63,7 @@
   about: "Exhibition, talks and workshops on humanity in the age of AI"
   year: "2026"
   with: ["Seoul AI Hub", "SNU Institute for Culture and Arts"]
-  keywords: [Futures, Human-AI Interaction, Humanism, Exhibition, Society, Talk]
+  keywords: [Futures, Human-AI Interaction, Society, Humanism, Agency, Exhibition, Talk]
   image: /resources/works/lllounge-seoul-human-in-the-making.avif
 
 - name: "Microsoft Korea Agenthon"
@@ -90,7 +90,7 @@
 - name: "Guest Talk"
   year: "2026"
   at: "Peter & Paul"
-  keywords: [Talk]
+  keywords: [Talk, Creative Coding]
 
 - name: "On-Site Mentoring"
   about: "Mentor"
@@ -110,13 +110,13 @@
   about: "Course, autumn semester"
   year: "2026"
   at: "Korea National University of Arts"
-  keywords: [Teaching]
+  keywords: [Teaching, Creative Coding]
 
 - name: "Interaction Design Convergence 2"
   about: "Course, autumn semester"
   year: "2026"
   at: "Korea National University of Arts"
-  keywords: [Teaching, Interface]
+  keywords: [Interface, Teaching]
 
 - name: "AI Creator Camp"
   about: "AI creation course for school and university students"
@@ -131,7 +131,7 @@
   about: "Essay on design, AI and education in Seoul"
   year: "2026"
   with: ["Slanted"]
-  keywords: [Futures, Human-AI Interaction, Essay, Society]
+  keywords: [Futures, Human-AI Interaction, Society, Essay]
   image: /resources/works/whats-next-in-seoul-design.avif
 
 - name: "Creative R&D"
@@ -139,7 +139,7 @@
   about: "Talk at Intempestivi. On Being Present"
   year: "2026"
   at: "Milan Design Week"
-  keywords: [Talk]
+  keywords: [Humanism, Talk, Creative Coding]
   image: /resources/works/creative-rnd.avif
 
 - name: "Open Studio / Prototype"
@@ -147,26 +147,26 @@
   about: "Two-day open studio and work-in-progress show"
   year: "2026"
   with: ["Layer/Ply", "Studio Edul"]
-  keywords: [Exhibition]
+  keywords: [Humanism, Exhibition]
   image: /resources/works/open-studio-prototype.avif
 
 - name: "Convergence Design 3"
   about: "Course, spring semester"
   year: "2026"
   at: "Korea National University of Arts"
-  keywords: [Teaching]
+  keywords: [Teaching, Creative Coding]
 
 - name: "Interaction Design Convergence 1"
   about: "Course, spring semester"
   year: "2026"
   at: "Korea National University of Arts"
-  keywords: [Teaching, Interface]
+  keywords: [Interface, Teaching]
 
 - name: "chanwoolee.com"
   about: "Design of a personal website"
   year: "2026"
   by: "Lovelace Research"
-  keywords: [Web]
+  keywords: [Interface, Web]
   image: /resources/works/chanwoolee-com.avif
 
 - name: "Soft Gradient"
@@ -174,7 +174,7 @@
   about: "Web tool that turns an image into an ambient gradient"
   by: "Lovelace Research"
   year: "2026"
-  keywords: [Web, Product, Visual Language]
+  keywords: [Web, Product, Visual Language, Creative Coding]
   image: /resources/works/soft-gradient.avif
 
 - name: "BYOHW"
@@ -195,7 +195,7 @@
   about: "Personal, domestic AI device for a ritual of self-reflection"
   year: "2025"
   with: ["Map Project Office"]
-  keywords: [Human-AI Interaction, Ritual, Hardware, Personal AI, Product]
+  keywords: [Personal AI, Human-AI Interaction, Cognition, Hardware, Ritual, Humanism, Product]
   image: /resources/works/cognitive-bloom.avif
 
 - name: "Design Engineer & Researcher"
@@ -204,14 +204,14 @@
   about: "Interview on human-centred AI and Lovelace Research"
   year: "2025"
   with: ["Monthly DESIGN"]
-  keywords: [Human-AI Interaction, Talk]
+  keywords: [Human-AI Interaction, Humanism, Talk]
 
 - name: "Tact Ring"
   featured: true
   about: "Ring interface for everyday augmented reality"
   year: "2025"
   at: "London Design Festival"
-  keywords: [Hardware, XR, Senses, Exhibition, Interface]
+  keywords: [Interface, Hardware, XR, Senses, Exhibition]
   image: /resources/works/tact-ring.avif
 
 - name: "Techno Mythicism"
@@ -220,7 +220,7 @@
   year: "2025"
   with: ["TaskTask"]
   at: "Saatchi Gallery"
-  keywords: [Ritual, XR, Media Art, Exhibition]
+  keywords: [Society, XR, Ritual, Senses, Media Art, Exhibition]
   image: /resources/works/techno-mythicism.avif
 
 - name: "Designing Beyond Conversational Interfaces"
@@ -228,7 +228,7 @@
   about: "Post-conversational AI interfaces"
   year: "2025"
   with: ["OpenAI", "Imperial College London", "RCA"]
-  keywords: [Futures, Human-AI Interaction, Research, Interface]
+  keywords: [Futures, Human-AI Interaction, Interface, Research]
   logo: /resources/works/logo-openai.svg
 
 - name: "Designing for Cognitive Inclusion"
@@ -237,13 +237,13 @@
   about: "Essay on Synapse and a personal AI the user owns"
   year: "2025"
   with: ["Imperial College London", "RCA"]
-  keywords: [Human-AI Interaction, Essay, Personal AI, Agency, Cognition]
+  keywords: [Personal AI, Human-AI Interaction, Cognition, Essay, Humanism, Agency]
 
 - name: "Pleasant Friction"
   about: "Designing XR interaction for affirming agency"
   year: "2025"
   with: ["Meta", "RCA"]
-  keywords: [Human-AI Interaction, Research, XR, Agency]
+  keywords: [Human-AI Interaction, Interface, Research, XR, Humanism, Agency]
   logo: /resources/works/logo-meta.svg
 
 - name: "Aura"
@@ -251,14 +251,14 @@
   about: "Neural interface built on brain signals and silent speech"
   year: "2024–2025"
   with: ["Voyage", "Imperial College London", "RCA"]
-  keywords: [Hardware, Neural Interfaces, Product, Interface]
+  keywords: [Personal AI, Interface, Hardware, Neural Interfaces, Senses, Product]
   image: /resources/works/aura.avif
 
 - name: "Synapse"
   about: "Research on new mental model for the agentic AI age"
   year: "2025"
   with: ["Imperial College London", "RCA"]
-  keywords: [Human-AI Interaction, Research, Personal AI, Cognition]
+  keywords: [Personal AI, Human-AI Interaction, Cognition, Research]
   image: /resources/works/synapse.avif
 
 - name: "Levels of Digital Doubles"
@@ -268,7 +268,7 @@
   about: "Conference presentation on technological capabilities and human implications"
   year: "2025"
   at: "University of Cambridge CHIA Early Career Conference"
-  keywords: [Futures, Digital Doubles, Research, Talk]
+  keywords: [Personal AI, Futures, Society, Cognition, Research, Speculative Design, Talk]
   image: /resources/works/levels-of-digital-doubles.avif
 
 - name: "On-Site Mentoring"
@@ -286,7 +286,7 @@
 - name: "Guest Lecture"
   year: "2025"
   at: ["Seoul Women’s University"]
-  keywords: [Teaching]
+  keywords: [Teaching, Creative Coding]
 
 - name: "Guest Lecture"
   year: "2025"
@@ -308,7 +308,7 @@
   about: "Translating technology into metaphor and visual"
   year: "2024"
   with: ["Pentagram"]
-  keywords: [Visual Language]
+  keywords: [Web, Visual Language]
   image: /resources/works/twelvelabs.avif
 
 - name: "Digital Doubles"
@@ -317,7 +317,7 @@
   about: "Future scenario research on digital doubles"
   year: "2024"
   with: ["MODEM"]
-  keywords: [Futures, Digital Doubles, Research, Speculative Design]
+  keywords: [Personal AI, Futures, Society, Research, Humanism, Speculative Design]
   image: /resources/works/digital-double.avif
 
 - name: "Design Framework for Responsible AI"
@@ -325,7 +325,7 @@
   year: "2024"
   with: ["Imperial College London"]
   at: "ICML London Chapter"
-  keywords: [Human-AI Interaction, Research, Society]
+  keywords: [Human-AI Interaction, Society, Research]
 
 - name: "LLM-RecSys Hybrid System"
   about: "Research on LLM-RecSys hybrid system"
@@ -338,14 +338,14 @@
   about: "Questioning reality and augmented one - by mismatching multimodality"
   year: "2024"
   with: ["Snap Inc."]
-  keywords: [XR, Senses]
+  keywords: [Cognition, XR, Senses]
   logo: /resources/works/logo-snap.svg
 
 - name: "OPPO Centre"
   about: "Personal AI cloud enabling privacy and re-use of old phones"
   year: "2024"
   with: ["OPPO"]
-  keywords: [Human-AI Interaction, Hardware, Personal AI, Agency, Product]
+  keywords: [Personal AI, Human-AI Interaction, Hardware, Agency, Product]
   logo: /resources/works/logo-oppo.svg
 
 - name: "Digital Renaissance Manifesto"
@@ -354,14 +354,14 @@
   about: "Essay on humanism in the information age"
   year: "2024"
   with: ["Imperial College London", "RCA"]
-  keywords: [Essay, Humanism, Society]
+  keywords: [Society, Essay, Humanism]
 
 - name: "AI Sphere"
   featured: true
   about: "Feeling text generation for AI literacy"
   year: "2024"
   with: ["Huawei HMI Lab", "Imperial College London Dyson School of Design Engineering"]
-  keywords: [Human-AI Interaction, Product]
+  keywords: [Human-AI Interaction, Interface, Hardware, Senses, Product]
   image: /resources/works/ai-sphere.avif
 
 - name: "LG AI OS"
@@ -372,7 +372,7 @@
   about: "R&D for AI features and roadmap on laptop OS. Part of the AI and UX went into the gram Link app"
   year: "2023–2024"
   with: ["LG Electronics", "Sogang University"]
-  keywords: [Human-AI Interaction, Product, Interface]
+  keywords: [Human-AI Interaction, Interface, Product]
   image: /resources/works/lg-ai-os.avif
 
 - name: "Never Tell the Trick"
@@ -382,7 +382,7 @@
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2024"
   with: ["Imperial College London", "Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea", "Brian Impact Foundation", "MODULABS"]
-  keywords: [Futures, Research, XR, Media Art]
+  keywords: [Futures, Research, XR, Senses, Media Art]
   image: /resources/works/never-tell-the-trick.avif
 
 - name: "sketchrotom"
@@ -396,7 +396,7 @@
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2022–2023"
   with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
-  keywords: [Futures, Design Fiction, Research, XR, Media Art]
+  keywords: [Futures, Design Fiction, Research, XR, Senses, Media Art]
   image: /resources/works/sunny-day.avif
 
 - name: "Virtual Acoustic Datasets"
@@ -405,7 +405,7 @@
   about: "R&D for virtual acoustic datasets"
   year: "2022"
   with: ["NIA", "Sogang University MALer Lab", "KAIST"]
-  keywords: [Research, Senses, Data]
+  keywords: [Research]
 
 - name: "creative.sogang.ac.kr"
   url: "https://creative.sogang.ac.kr"
@@ -427,7 +427,7 @@
   about: "UIUX for NFT marketplace"
   year: "2022"
   with: ["Gallery Hyundai", "Altava"]
-  keywords: [Web, Interface]
+  keywords: [Interface, Web]
   image: /resources/works/etnah-nft-marketplace.avif
 
 - name: "Illogical Love"
@@ -436,7 +436,7 @@
   about: "Research on a coastal, personal data centre for data, people and non-humans"
   year: "2021–2022"
   with: ["British Council", "Art Center Nabi"]
-  keywords: [Futures, Research, Speculative Design, Media Art, Society, Data]
+  keywords: [Futures, Society, Research, Speculative Design, Media Art]
   image: /resources/works/illogical-love.avif
 
 - name: "NFT Layer Authentication"
@@ -445,7 +445,7 @@
   about: "Research on NFT creator authentication with layer information"
   year: "2022"
   with: ["Sogang University BaSE Lab"]
-  keywords: [Research, Society]
+  keywords: [Society, Research]
   image: /resources/works/nft-layer-authentication.avif
   inset: true
 
@@ -476,14 +476,14 @@
   about: "R&D for multi-modal interfaces for self-driving scenarios"
   year: "2021"
   with: ["ETRI", "Sogang University"]
-  keywords: [Futures, Research, Interface]
+  keywords: [Futures, Interface, Research, Senses]
   image: /resources/works/cube.avif
 
 - name: "human.inthe.loop"
   about: "Media artwork on how AI will change labour and society"
   year: "2020"
   with: ["Art Center Nabi"]
-  keywords: [Human-AI Interaction, Media Art, Society, Data]
+  keywords: [Human-AI Interaction, Society, Humanism, Media Art]
   image: /resources/works/human-inthe-loop.avif
 
 - name: "Black Light"
@@ -499,6 +499,7 @@
   about: "Interactive game for infoworking information"
   year: "2020"
   at: "Art & Technology Conference 2020"
+  keywords: [Creative Coding]
 
 - name: "Generation-Z"
   about: "Poster and interactive website"
@@ -520,7 +521,7 @@
   year: "2019"
   by: "Placeholders"
   sponsored by: ["Ministry of Science and ICT", "Platform-L Contemporary Art Center"]
-  keywords: [Futures, Design Fiction, Speculative Design, Media Art, Exhibition, Society]
+  keywords: [Futures, Society, Design Fiction, Speculative Design, Media Art, Exhibition, Creative Coding]
   image: /resources/works/dept-of-web-land-property.avif
 
 - name: "ohgnus"
