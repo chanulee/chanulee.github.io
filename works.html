@@ -30,21 +30,26 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
 </head>
 <body>
     <main>
+        {%- assign years = site.data.works | map: "year" | join: "–" | split: "–" | uniq | sort | reverse %}
         <header>
             <div class="title">
-                <h1>Chanwoo Lee<br>Works, full list</h1>
+                <h1>Chanwoo Lee<br>Works, <button type="button" id="view" aria-label="Showing the full list">full list</button></h1>
                 <p id="count" role="status">[{{ site.data.works.size }}]</p>
-                <button type="button" id="sort" aria-label="Sorted by number">Number</button>
             </div>
             <div class="keywords" role="group" aria-label="Filter by keyword">
                 {%- for keyword in site.data.keywords %}
                 <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
                 {%- endfor %}
             </div>
+            <div class="years" role="group" aria-label="Filter by year">
+                {%- for year in years %}
+                <button type="button" aria-pressed="false">{{ year }}</button>
+                {%- endfor %}
+            </div>
         </header>
         <ol>
             {%- for work in site.data.works %}
-            <li data-keywords="{{ work.keywords | join: "," | escape }}" data-year="{{ work.year }}">
+            <li{% if work.featured %} data-featured{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
                 <div class="pic{% if work.inset %} inset{% endif %}">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
@@ -60,6 +65,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
 {%- endif -%}
 {%- endfor %}
                 </div>
+                <p class="year">{{ work.year | default: work.status | escape }}</p>
                 {%- assign has_link = false %}
                 {%- if work.url and work.link != false %}{% assign has_link = true %}{% endif %}
                 {%- if has_link or work.press %}
@@ -78,31 +84,24 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         </ol>
     </main>
     <script>
-        // Keywords: one at a time; pressing it again shows everything.
-        // Sort: the button names the order in use, and pressing it switches.
-        // By number is the order of _data/works.yml; by year is newest first,
-        // with the year in place of the number.
+        // One keyword or year at a time; pressing it again shows everything.
+        // "full list" in the title switches to the works marked
+        // "featured: true" in _data/works.yml, and back.
         const list = document.querySelector('ol');
         const rows = [...list.children];
-        const numbers = rows.map(row => row.querySelector('.num').textContent);
-        const keywords = [...document.querySelectorAll('.keywords button')];
-        const sort = document.getElementById('sort');
+        const filters = [...document.querySelectorAll('.keywords button, .years button')];
+        const view = document.getElementById('view');
         const count = document.getElementById('count');
-        const lastYear = row => Number(row.dataset.year.slice(-4));
-        const byYear = [...rows].sort((a, b) => lastYear(b) - lastYear(a));
-        const pressed = () => keywords.find(button => button.getAttribute('aria-pressed') === 'true');
-        let years = false;
+        const pressed = () => filters.find(button => button.getAttribute('aria-pressed') === 'true');
+        let featured = false;
         let timer;
 
         function show() {
-            const keyword = pressed()?.textContent;
-            rows.forEach((row, i) => {
-                row.hidden = Boolean(keyword) && !row.dataset.keywords.split(',').includes(keyword);
-                row.querySelector('.num').textContent = years ? `[${row.dataset.year}]` : numbers[i];
-            });
-            list.append(...(years ? byYear : rows));
-            const shown = rows.filter(row => !row.hidden).length;
-            count.textContent = keyword ? `[${shown}/${rows.length}]` : `[${rows.length}]`;
+            const word = pressed()?.textContent;
+            const listed = rows.filter(row => !featured || 'featured' in row.dataset);
+            const shown = listed.filter(row => !word || row.dataset.keywords.split(',').includes(word));
+            rows.forEach(row => { row.hidden = !shown.includes(row); });
+            count.textContent = word ? `[${shown.length}/${listed.length}]` : `[${listed.length}]`;
             list.classList.remove('changing');
         }
 
@@ -112,15 +111,15 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             timer = setTimeout(show, 200);
         }
 
-        keywords.forEach(button => button.addEventListener('click', () => {
+        filters.forEach(button => button.addEventListener('click', () => {
             const on = button !== pressed();
-            keywords.forEach(b => b.setAttribute('aria-pressed', on && b === button));
+            filters.forEach(b => b.setAttribute('aria-pressed', on && b === button));
             change();
         }));
-        sort.addEventListener('click', () => {
-            years = !years;
-            sort.textContent = years ? 'Year' : 'Number';
-            sort.setAttribute('aria-label', `Sorted by ${years ? 'year' : 'number'}`);
+        view.addEventListener('click', () => {
+            featured = !featured;
+            view.textContent = featured ? 'featured' : 'full list';
+            view.setAttribute('aria-label', featured ? 'Showing featured works' : 'Showing the full list');
             change();
         });
     </script>

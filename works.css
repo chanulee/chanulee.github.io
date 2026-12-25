@@ -53,8 +53,8 @@ ol.changing {
     transition-duration: 0.2s;
 }
 
-/* Ten equal columns with a gutter between them: number or year 1–2,
-   text 3–6, link 8, picture 9–10. Everything starts at the picture's top edge. */
+/* Ten equal columns with a gutter between them: number 1–2, text 3–6, year 7,
+   link 8, picture 9–10. Everything starts at the picture's top edge. */
 header,
 li {
     display: grid;
@@ -70,7 +70,7 @@ li[hidden] {
     display: none;
 }
 
-/* The top of the page, on the same columns: title and sort, keywords. */
+/* The top of the page, on the same columns: title, keywords, years. */
 header {
     margin-bottom: 7em;
     text-transform: uppercase;
@@ -78,6 +78,7 @@ header {
 
 .title { grid-column: 1 / span 2; }
 .keywords { grid-column: 3 / span 4; }
+.years { grid-column: 7; }
 
 .keywords {
     display: flex;
@@ -86,8 +87,10 @@ header {
     column-gap: 1.2em;
 }
 
-#sort {
-    margin-top: 1.2em;
+.years {
+    display: grid;
+    align-content: start;
+    justify-items: start;
 }
 
 header button {
@@ -99,6 +102,11 @@ header button {
     text-transform: inherit;
     cursor: pointer;
     transition: color 0.4s ease;
+}
+
+/* In the title: the padding must not push the lines apart. */
+#view {
+    margin: -0.1em 0;
 }
 
 header button:focus-visible,
@@ -138,6 +146,7 @@ header button[aria-pressed="true"] {
 /* The first line's capitals line up with the picture's top edge. */
 .num,
 .text,
+.year,
 .links {
     grid-row: 1;
     margin-top: -0.2em;
@@ -145,11 +154,13 @@ header button[aria-pressed="true"] {
 }
 
 .num,
+.year,
 .links {
     white-space: nowrap;
 }
 
 .num { grid-column: 1 / span 2; }
+.year { grid-column: 7; }
 .links { grid-column: 8; }
 
 .text {
@@ -224,16 +235,26 @@ header button[aria-pressed="true"] {
     }
 
     .title,
-    .keywords { grid-column: 1 / -1; }
+    .keywords,
+    .years { grid-column: 1 / -1; }
 
-    #sort { margin-top: 0.75em; }
+    .years {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1.2em;
+    }
 
     header button {
         padding: 0.45em 0;
     }
 
+    #view {
+        margin: -0.45em 0;
+    }
+
     .pic { grid-column: 5 / span 2; }
     .num { margin-bottom: 0.6em; }
+    .year { grid-column: 3 / span 2; justify-self: end; }
     .text { grid-column: 1 / span 4; grid-row: 2; }
     .links { grid-column: 1 / span 4; grid-row: 3; }
 }

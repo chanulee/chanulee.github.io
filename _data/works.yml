@@ -1,9 +1,8 @@
 # WORKS — the table at /works/.
 #
-# To add one: copy a block, paste it where it should stand, edit, commit.
-# The order here is the page's "Number" order: move a block up to feature it.
-# Numbers are counted from the bottom, so moving a block changes the numbers
-# it passes. The page's "Year" order comes from "year", newest first.
+# To add one: copy a block, paste it at the TOP, edit, commit.
+# Newest first. Numbers (W1, W2 ...) are counted from the bottom, so they
+# never change when a new work is added at the top.
 #
 # Only "name" is required:
 #   url     makes the name a link (only when there is something to read or see)
@@ -23,9 +22,11 @@
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
 #   image   one AVIF of any shape, uncropped, 840 or more wide (lovelace-research.com/tools/avif),
 #           in resources/works/. The page fills the frame with it and centres it
+#   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
 
 - name: "OpenPlayer"
+  featured: true
   url: "https://github.com/chanulee/openplayer"
   link: "GitHub"
   about: "Open-source wireless audio streamer with AirPlay 2, Spotify Connect and Bluetooth"
@@ -65,6 +66,7 @@
   keywords: [Human-AI Interaction]
 
 - name: "LLLounge Seoul: Human in the Making"
+  featured: true
   url: "https://lllounge-seoul.com"
   about: "Exhibition, talks and workshops on humanity in the age of AI"
   year: "2026"
@@ -175,6 +177,7 @@
   image: /resources/works/byohw.avif
 
 - name: "Cognitive Bloom"
+  featured: true
   url: "https://mapprojectoffice.com/work/cognitive-bloom/"
   press:
     Dezeen: https://www.dezeen.com/2026/02/09/cognitive-bloom-map-chanwoo-lee/
@@ -196,6 +199,7 @@
   keywords: [Human-AI Interaction, Talk]
 
 - name: "Tact Ring"
+  featured: true
   about: "Ring interface for everyday augmented reality"
   year: "2025"
   at: "London Design Festival"
@@ -238,6 +242,7 @@
   image: /resources/works/aura.avif
 
 - name: "Synapse"
+  featured: true
   about: "Research on new mental model for the agentic AI age"
   year: "2025"
   with: ["Imperial College London", "RCA"]
@@ -292,6 +297,7 @@
   image: /resources/works/twelvelabs.avif
 
 - name: "Digital Doubles"
+  featured: true
   url: "https://modemworks.com/projects/digital-doubles/"
   about: "Future scenario research on digital doubles"
   year: "2024"
@@ -313,6 +319,7 @@
   keywords: [Human-AI Interaction, Research]
 
 - name: "Sensory Misalignment"
+  featured: true
   url: "https://www.rca.ac.uk/business/case-studies/rca-x-snap-augmented-unrealities/"
   about: "Questioning reality and augmented one - by mismatching multimodality"
   year: "2024"
@@ -343,6 +350,7 @@
   image: /resources/works/ai-sphere.avif
 
 - name: "LG AI OS"
+  featured: true
   press:
     Engadget: https://www.engadget.com/lgs-latest-gram-laptops-are-predictably-stuffed-with-ai-features-163910204.html
     LG Newsroom: https://www.lg.com/global/newsroom/news/media-entertainment-solution/lg-gram-pro-boasts-ultra-slim-light-weight-design-and-powerful-performance-with-ai/
@@ -360,6 +368,7 @@
   image: /resources/works/sketchrotom.avif
 
 - name: "Never Tell the Trick"
+  featured: true
   url: "https://arxiv.org/abs/2403.01594"
   link: "Paper"
   about: "Research on immersive XR system and solarpunk immersive media art"
@@ -369,6 +378,7 @@
   image: /resources/works/never-tell-the-trick.avif
 
 - name: "Sunny Day"
+  featured: true
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2023"
   with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
@@ -407,6 +417,7 @@
   image: /resources/works/etnah-nft-marketplace.avif
 
 - name: "Illogical Love"
+  featured: true
   url: "https://gatheringmoss.art/artworks/illogical-love/"
   about: "Research on a coastal, personal data centre for data, people and non-humans"
   year: "2022"
@@ -470,6 +481,7 @@
   keywords: [Web, Creative Coding]
 
 - name: "Dept. of Web & Land Property"
+  featured: true
   about: "Fictional ministry that governs the web as a limited resource, like land"
   year: "2019"
   by: "Placeholders"
