@@ -1,6 +1,6 @@
 ---
 # The works list. Its rows come from _data/works.yml.
-# Pictures are the 840-wide ones in resources/works/large/, under the same file names.
+# Pictures can have any shape: works.css fills the frame and centres them.
 permalink: /works/
 title: "Works — Chanwoo Lee"
 description: "Works by Chanwoo Lee (이찬우), design engineer: projects in human-AI interaction, interface design, XR and research."
@@ -50,7 +50,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         <ol>
             {%- for work in site.data.works %}
             <li data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
-                <div class="pic">{% if work.image %}<img src="{{ work.image | replace: '/works/', '/works/large/' }}" width="840" height="640" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
+                <div class="pic">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
                     <h2>{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</h2>

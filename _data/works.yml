@@ -20,8 +20,8 @@
 #   keywords  the filter at the top of the page. The words and their order
 #             are in _data/keywords.yml; use only those
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
-#   image   square AVIF, about 280 x 280 (lovelace-research.com/tools/avif), in resources/works/,
-#           and an 840 x 640 one under the same name in resources/works/large/
+#   image   one AVIF of any shape, uncropped, 840 or more wide (lovelace-research.com/tools/avif),
+#           in resources/works/. The page fills the frame with it and centres it
 
 - name: "OpenPlayer"
   url: "https://github.com/chanulee/openplayer"

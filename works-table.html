@@ -57,7 +57,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             <tbody role="rowgroup">
                 {%- for work in site.data.works %}
                 <tr role="row">
-                    <td role="cell" class="num"><span class="thumb">{% if work.image %}<img src="{{ work.image }}" width="280" height="280" alt=""{% if forloop.index > 12 %} loading="lazy"{% endif %}>{% endif %}</span><span>W{{ forloop.rindex }}</span></td>
+                    <td role="cell" class="num"><span class="thumb">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 12 %} loading="lazy"{% endif %}>{% endif %}</span><span>W{{ forloop.rindex }}</span></td>
                     <td role="cell" class="project">{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</td>
                     <td role="cell" class="about">{{ work.about | escape }}</td>
                     <td role="cell" class="year">{{ work.year | escape }}</td>

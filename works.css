@@ -128,6 +128,7 @@ header button[aria-pressed="true"] {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 
 /* The first line's capitals line up with the picture's top edge. */
