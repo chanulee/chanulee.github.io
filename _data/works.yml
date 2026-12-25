@@ -12,7 +12,8 @@
 #   by      own studio, when there is no partner (Lovelace Research, Superbloom)
 #   host    who ran the event
 #   at      event or venue
-#           In all four, a name listed in _data/partners.yml links to its website
+#           In all four, a name listed in _data/partners.yml links to its website.
+#           A school and its department are one name, without a comma: "Sogang University BaSE Lab"
 #   keywords  the filter at the top of the page. The words and their order
 #             are in _data/keywords.yml; use only those
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
@@ -35,7 +36,7 @@
 - name: "On-Site Mentoring"
   about: "Mentor"
   year: "2026"
-  at: ["Department of Art & Technology", "Sogang University"]
+  at: "Sogang University Department of Art & Technology"
   keywords: [Teaching]
 
 - name: "AI Event Horizon 2027"
@@ -47,7 +48,7 @@
 - name: "Web Programming"
   about: "Guest lecture"
   year: "2026"
-  at: ["Information Science and Culture", "Seoul National University"]
+  at: "Seoul National University Information Science and Culture"
   keywords: [Teaching, Web]
 
 - name: "Agenthon"
@@ -221,19 +222,19 @@
 - name: "Levels of Digital Doubles"
   about: "Conference presentation"
   year: "2025"
-  at: ["CHIA Early Career Conference", "University of Cambridge"]
+  at: "University of Cambridge CHIA Early Career Conference"
   keywords: [Futures, Digital Doubles, Research, Talk]
 
 - name: "On-Site Mentoring"
   about: "Mentor"
   year: "2025"
-  at: ["Department of Art & Technology", "Sogang University"]
+  at: "Sogang University Department of Art & Technology"
   keywords: [Teaching]
 
 - name: "Web Programming"
   about: "Guest lecture"
   year: "2025"
-  at: ["Information Science and Culture", "Seoul National University"]
+  at: "Seoul National University Information Science and Culture"
   keywords: [Teaching, Web]
 
 - name: "Guest Lecture"
@@ -305,7 +306,7 @@
 - name: "AI Sphere"
   about: "Feeling text generation for AI literacy"
   year: "2024"
-  with: ["Huawei HMI Lab", "Dyson School of Design Engineering", "Imperial College London"]
+  with: ["Huawei HMI Lab", "Imperial College London Dyson School of Design Engineering"]
   keywords: [Human-AI Interaction, Product]
   image: /resources/works/ai-sphere.avif
 
@@ -342,7 +343,7 @@
   url: "https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&dataSetSn=71354"
   about: "R&D for virtual acoustic datasets"
   year: "2022"
-  with: ["NIA", "MALer Lab", "Sogang University", "KAIST"]
+  with: ["NIA", "Sogang University MALer Lab", "KAIST"]
   keywords: [Research, Senses, Data]
 
 - name: "creative.sogang.ac.kr"
@@ -405,7 +406,7 @@
   url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113898"
   about: "Research on NFT creator authentication with layer information"
   year: "2020"
-  with: ["BaSE Lab", "Sogang University"]
+  with: ["Sogang University BaSE Lab"]
   keywords: [Research, Society]
   image: /resources/works/nft-layer-authentication.avif
 
