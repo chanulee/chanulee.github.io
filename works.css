@@ -70,9 +70,12 @@ li[hidden] {
     display: none;
 }
 
-/* The top of the page, on the same columns: title, keywords, years. */
+/* The top of the page, on the same columns: title, keywords, years. It fills
+   the upper half of the window, so the first work starts halfway down. */
 header {
-    margin-bottom: 7em;
+    min-height: calc(50vh - 1.65em);
+    min-height: calc(50svh - 1.65em);
+    padding-bottom: 7em;
     text-transform: uppercase;
 }
 
@@ -377,7 +380,8 @@ footer a:focus-visible,
     }
 
     header {
-        margin-bottom: 28px;
+        min-height: 0;
+        padding-bottom: 28px;
     }
 
     .title {
