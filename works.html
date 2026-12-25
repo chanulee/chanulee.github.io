@@ -51,13 +51,16 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         </header>
         <ol class="featured">
             {%- for work in site.data.works %}
-            <li{% if work.featured %} data-featured{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
+            <li{% if work.featured %} data-featured{% if work.image or work.logo %} data-thumb{% endif %}{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
                 <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
-                {%- comment %} The phone's full list: a tiny copy from resources/works/small/, or the picture itself if there is none. {% endcomment %}
-                {%- assign small = work.image | replace: "/works/", "/works/small/" %}
+                {%- comment %} The phone's full list: a featured work's tiny copy from resources/works/small/, or the picture itself if there is none. {% endcomment %}
+                {%- assign picture = work.image | default: work.logo %}
+                {%- if work.featured and picture %}
+                {%- assign small = picture | replace: "/works/", "/works/small/" %}
                 {%- assign found = site.static_files | where: "path", small | first %}
-                <div class="thumb{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}">{% if work.image or work.logo %}<img src="{% if found %}{{ small }}{% else %}{{ work.image | default: work.logo }}{% endif %}" alt="" loading="lazy">{% endif %}</div>
+                <div class="thumb{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}"><img src="{% if found %}{{ small }}{% else %}{{ picture }}{% endif %}" alt="" loading="lazy"></div>
+                {%- endif %}
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
                     <h2>{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</h2>
@@ -150,6 +153,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             other.textContent = featured ? `See the full list [${rows.length}]` : `See featured works [${total}]`;
             view.classList.remove('changing');
             list.classList.remove('changing');
+            enter();
         }
 
         function change() {
@@ -163,13 +167,69 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             filters.forEach(b => b.setAttribute('aria-pressed', on && b === button));
             change();
         }));
-        // Phones only: a row opens and closes when it is pressed.
+        // Phones only: a row opens and closes when it is pressed, its height
+        // gliding from one to the other.
+        const phone = matchMedia('(max-width: 767px)');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+        const glides = new Map();
         rows.forEach(row => {
             const more = row.querySelector('.more');
             more.addEventListener('click', () => {
-                more.setAttribute('aria-expanded', row.classList.toggle('open'));
+                const open = more.getAttribute('aria-expanded') !== 'true';
+                const from = row.offsetHeight;
+                glides.get(row)?.cancel();
+                row.classList.remove('closing');
+                row.classList.toggle('open', open);
+                more.setAttribute('aria-expanded', open);
+                const to = row.offsetHeight;
+                if (calm.matches || from === to) return;
+                if (!open) row.classList.add('open', 'closing');
+                const glide = row.animate(
+                    [{ height: from + 'px', overflow: 'clip' }, { height: to + 'px', overflow: 'clip' }],
+                    { duration: open ? 550 : 400, easing: ease });
+                glides.set(row, glide);
+                glide.onfinish = () => {
+                    if (!open) row.classList.remove('open', 'closing');
+                };
             });
         });
+        // Phones only: titles are plain text; the links are under them.
+        const titles = [...document.querySelectorAll('h2 a')].map(a => [a, a.getAttribute('href')]);
+        function setTitles() {
+            titles.forEach(([a, href]) => {
+                if (phone.matches) a.removeAttribute('href');
+                else a.setAttribute('href', href);
+            });
+        }
+        phone.addEventListener('change', setTitles);
+        setTitles();
+        // Phones only: the works on screen rise in one after another; further
+        // down the featured list, each one as it is scrolled to.
+        const rise = (row, delay = 0) => row.animate(
+            [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 600, delay, easing: ease, fill: 'backwards' });
+        const watch = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+            if (!isIntersecting) return;
+            watch.unobserve(target);
+            target.classList.remove('waiting');
+            rise(target);
+        }));
+        function enter() {
+            watch.disconnect();
+            rows.forEach(row => row.classList.remove('waiting'));
+            if (!phone.matches || calm.matches) return;
+            let order = 0;
+            rows.filter(row => !row.hidden).map(row => [row, row.getBoundingClientRect()]).forEach(([row, box]) => {
+                if (box.bottom < 0) return;
+                if (box.top < innerHeight) rise(row, 30 * order++);
+                else if (featured) {
+                    row.classList.add('waiting');
+                    watch.observe(row);
+                }
+            });
+        }
+        enter();
         function turn() {
             featured = !featured;
             view.classList.add('changing');
