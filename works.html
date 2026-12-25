@@ -53,7 +53,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             {%- for work in site.data.works %}
             <li{% if work.featured %} data-featured{% if work.image or work.logo %} data-thumb{% endif %}{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
-                <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
+                <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}"{% assign blur = site.data.blurs[work.image] %}{% if blur %} style="--blur: url({{ blur }})"{% endif %}>{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
                 {%- comment %} The phone's full list: a featured work's tiny copy from resources/works/small/, or the picture itself if there is none. {% endcomment %}
                 {%- assign picture = work.image | default: work.logo %}
                 {%- if work.featured and picture %}
@@ -167,32 +167,95 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             filters.forEach(b => b.setAttribute('aria-pressed', on && b === button));
             change();
         }));
-        // Phones only: a row opens and closes when it is pressed, its height
-        // gliding from one to the other.
+        // Phones only: a row opens and closes when it is pressed. The page takes
+        // its new shape at once; everything on it then slides over from where it
+        // was, while the row is uncovered or covered from its foot. Only what is
+        // new in the row fades.
         const phone = matchMedia('(max-width: 767px)');
         const calm = matchMedia('(prefers-reduced-motion: reduce)');
         const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
-        const glides = new Map();
-        rows.forEach(row => {
+        const slide = { duration: 520, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' };
+        const parts = [document.querySelector('header'), ...rows, document.querySelector('footer')];
+        const details = row => [...row.querySelectorAll('.about, .with, .links, .pic')].filter(el => el.offsetParent);
+        const heightOf = el => el.getBoundingClientRect().height;
+        let moves = [];
+        let settle = () => {};
+
+        function toggle(row) {
             const more = row.querySelector('.more');
-            more.addEventListener('click', () => {
-                const open = more.getAttribute('aria-expanded') !== 'true';
-                const from = row.offsetHeight;
-                glides.get(row)?.cancel();
-                row.classList.remove('closing');
+            const open = more.getAttribute('aria-expanded') !== 'true';
+            more.setAttribute('aria-expanded', open);
+            if (calm.matches) {
                 row.classList.toggle('open', open);
-                more.setAttribute('aria-expanded', open);
-                const to = row.offsetHeight;
-                if (calm.matches || from === to) return;
-                if (!open) row.classList.add('open', 'closing');
-                const glide = row.animate(
-                    [{ height: from + 'px', overflow: 'clip' }, { height: to + 'px', overflow: 'clip' }],
-                    { duration: open ? 550 : 400, easing: ease });
-                glides.set(row, glide);
-                glide.onfinish = () => {
-                    if (!open) row.classList.remove('open', 'closing');
-                };
+                return;
+            }
+
+            // Where everything is now, mid-move or not.
+            const places = parts.filter(el => !el.hidden).map(el => [el, el.getBoundingClientRect().top]);
+            const cut = parseFloat(getComputedStyle(row).clipPath.split(' ')[2]) || 0;
+            const seen = heightOf(row) - cut;
+            const before = details(row).map(el => [el, getComputedStyle(el).opacity]);
+            moves.forEach(move => move.cancel());
+            moves = [];
+            settle();
+
+            row.classList.toggle('open', open);
+            const after = details(row);
+            const shut = heightOf(row);
+            if (!open) {
+                // Its details stay for the way shut, but take up no room.
+                row.classList.add('closing');
+                row.style.marginBottom = shut - heightOf(row) + 'px';
+            }
+            const full = heightOf(row);
+            const end = open ? full : shut;
+
+            const play = (el, frames, options) => {
+                const move = el.animate(frames, options);
+                moves.push(move);
+                return move;
+            };
+            places.forEach(([el, top]) => {
+                const now = el.getBoundingClientRect().top;
+                if (Math.abs(top - now) < 0.01 || (Math.min(top, now) > innerHeight && el !== row)) return;
+                play(el, [{ transform: `translateY(${top - now}px)` }, { transform: 'none' }], slide);
             });
+            const main = play(row, [
+                { clipPath: `inset(0px 0px ${full - seen}px 0px)` },
+                { clipPath: `inset(0px 0px ${full - end}px 0px)` },
+            ], { ...slide, fill: 'forwards' });
+            const shown = new Map(before);
+            if (open) {
+                after.forEach(el => {
+                    const from = shown.get(el) ?? 0;
+                    if (from < 1) play(el, [{ opacity: from }, { opacity: 1 }], { duration: 420, easing: 'ease' });
+                });
+            } else {
+                before.filter(([el]) => !after.includes(el)).forEach(([el, from]) =>
+                    play(el, [{ opacity: from }, { opacity: 0 }], { duration: 240, easing: 'ease', fill: 'forwards' }));
+            }
+            settle = () => {
+                row.classList.remove('closing');
+                row.style.marginBottom = '';
+                settle = () => {};
+            };
+            main.onfinish = () => {
+                settle();
+                moves.forEach(move => move.cancel());
+                moves = [];
+            };
+        }
+        rows.forEach(row => row.querySelector('.more').addEventListener('click', () => toggle(row)));
+
+        // A picture that arrives late sharpens over its blurred copy.
+        document.querySelectorAll('.pic img, .thumb img').forEach(img => {
+            if (img.complete && img.naturalWidth) return;
+            img.classList.add('unseen');
+            img.addEventListener('load', async () => {
+                await img.decode().catch(() => {});
+                img.classList.replace('unseen', 'arriving');
+            }, { once: true });
+            img.addEventListener('animationend', () => img.classList.remove('arriving'));
         });
         // Phones only: titles are plain text; the links are under them.
         const titles = [...document.querySelectorAll('h2 a')].map(a => [a, a.getAttribute('href')]);
