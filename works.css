@@ -108,6 +108,7 @@ li {
 .text a {
     color: inherit;
     text-decoration: none;
+    transition: opacity 0.4s ease;
 }
 
 .text a:hover,

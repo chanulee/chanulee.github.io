@@ -160,7 +160,7 @@
   image: /resources/works/techno-mythicism.avif
 
 - name: "Designing Beyond Conversational Interfaces"
-  about: "Sandbox sessions on post-conversational AI interfaces"
+  about: "Post-conversational AI interfaces"
   year: "2025"
   with: ["OpenAI", "Imperial College London", "RCA"]
 
@@ -186,6 +186,11 @@
   year: "2025"
   with: ["Imperial College London", "RCA"]
   image: /resources/works/synapse.avif
+
+- name: "Digital Doubles"
+  about: "Conference presentation"
+  year: "2025"
+  at: "Cambridge"
 
 - name: "On-Site Mentoring"
   about: "Mentor"
