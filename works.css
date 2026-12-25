@@ -323,17 +323,49 @@ footer a:focus-visible,
 
     .title {
         grid-column: 1 / -1;
+        margin-bottom: 20px;
     }
 
-    /* Featured or the full list; no filters. */
+    /* Keywords and years: one line each, scrolled sideways to the edge. */
     .keywords,
     .years {
+        display: flex;
+        flex-wrap: nowrap;
+        grid-column: 1 / -1;
+        column-gap: 1.2em;
+        margin: 0 -12px;
+        padding: 0 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .keywords::-webkit-scrollbar,
+    .years::-webkit-scrollbar {
         display: none;
     }
 
-    #view {
+    /* No grey box flashes around what is pressed: the words themselves react. */
+    a,
+    button {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    header button {
+        flex: none;
         padding: 0.6em 0;
-        margin: -0.6em 0;
+        white-space: nowrap;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    #view {
+        padding: 0.1em 0;
+    }
+
+    :is(header, footer) :is(button, a):active,
+    .links a:active {
+        opacity: 0.45;
     }
 
     footer {
@@ -379,7 +411,7 @@ footer a:focus-visible,
         -webkit-tap-highlight-color: transparent;
     }
 
-    .open a {
+    .open a[href] {
         position: relative;
         z-index: 2;
     }
@@ -423,13 +455,13 @@ footer a:focus-visible,
         animation: appear 0.4s ease;
     }
 
-    /* The full list: a tiny picture, half the last column wide, in place of
-       the year. An open row shows its year and the large picture instead. */
-    ol:not(.featured) li:not(.open) .year {
+    /* The full list: featured works have a tiny picture, half the last column
+       wide, in place of the year. An open row shows its year instead. */
+    ol:not(.featured) li[data-thumb]:is(:not(.open), .closing) .year {
         display: none;
     }
 
-    ol:not(.featured) li:not(.open) .thumb {
+    ol:not(.featured) li:is(:not(.open), .closing) .thumb {
         display: block;
         grid-column: 6;
         grid-row: 1;
@@ -454,6 +486,18 @@ footer a:focus-visible,
 
     .thumb.logo img {
         padding: 20%;
+    }
+
+    /* A row on its way shut: what is about to go fades first. */
+    .closing :is(.with, .links),
+    ol:not(.featured) .closing :is(.about, .pic) {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    /* Further down the featured list, a work waits until it is scrolled to. */
+    .waiting {
+        opacity: 0;
     }
 
     .featured li {
