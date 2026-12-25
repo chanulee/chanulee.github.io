@@ -383,7 +383,7 @@
 
 - name: "creative.sogang.ac.kr"
   url: "https://creative.sogang.ac.kr"
-  about: "Interactive web"
+  about: "Interactive website"
   year: "2022"
   with: ["Sogang University Department of Art & Technology"]
   keywords: [Web, Creative Coding]
@@ -447,7 +447,7 @@
 
 - name: "Black Light"
   url: "https://100films100posters.com/posters"
-  about: "Interactive web and graphic poster"
+  about: "Poster and interactive website"
   year: "2020"
   with: ["JIFF 100FILMS100POSTERS"]
   keywords: [Web, Creative Coding]
@@ -458,7 +458,7 @@
   at: "Art & Technology Conference 2020"
 
 - name: "Generation-Z"
-  about: "Interactive web and graphic poster"
+  about: "Poster and interactive website"
   year: "2020"
   with: ["Monthly DESIGN"]
   keywords: [Web, Creative Coding]
