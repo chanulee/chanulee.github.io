@@ -30,10 +30,27 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
 </head>
 <body>
     <main>
-        <h1>Works by Chanwoo Lee</h1>
+        {%- assign keywords = site.data.works | map: "keywords" | join: "," | split: "," | uniq | sort_natural %}
+        {%- assign years = site.data.works | map: "year" | join: "–" | split: "–" | uniq | sort | reverse %}
+        <header>
+            <div class="title">
+                <h1>Chanwoo Lee<br>Works, full list</h1>
+                <p id="count" role="status">[{{ site.data.works.size }}]</p>
+            </div>
+            <div class="keywords" role="group" aria-label="Filter by keyword">
+                {%- for keyword in keywords %}
+                <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
+                {%- endfor %}
+            </div>
+            <div class="years" role="group" aria-label="Filter by year">
+                {%- for year in years %}
+                <button type="button" aria-pressed="false">{{ year }}</button>
+                {%- endfor %}
+            </div>
+        </header>
         <ol>
             {%- for work in site.data.works %}
-            <li>
+            <li data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
                 <div class="pic">{% if work.image %}<img src="{{ work.image | replace: '/works/', '/works/large/' }}" width="840" height="640" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
@@ -54,6 +71,27 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             {%- endfor %}
         </ol>
     </main>
+    <script>
+        // One keyword or year at a time; pressing it again shows everything.
+        const list = document.querySelector('ol');
+        const rows = [...list.children];
+        const buttons = [...document.querySelectorAll('header button')];
+        const count = document.getElementById('count');
+        let timer;
+        buttons.forEach(button => button.addEventListener('click', () => {
+            const on = button.getAttribute('aria-pressed') !== 'true';
+            const word = button.textContent;
+            buttons.forEach(b => b.setAttribute('aria-pressed', on && b === button));
+            list.classList.add('changing');
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                rows.forEach(row => { row.hidden = on && !row.dataset.keywords.split(',').includes(word); });
+                const shown = rows.filter(row => !row.hidden).length;
+                count.textContent = on ? `[${shown}/${rows.length}]` : `[${rows.length}]`;
+                list.classList.remove('changing');
+            }, 200);
+        }));
+    </script>
     {% include analytics.html %}
 </body>
 </html>
