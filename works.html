@@ -34,15 +34,15 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             <div class="title">
                 <h1>Chanwoo Lee<br>Works, full list</h1>
                 <p id="count" role="status">[{{ site.data.works.size }}]</p>
+                <div class="sort" role="group" aria-label="Sort">
+                    <button type="button" aria-pressed="true" value="number">Number</button>
+                    <button type="button" aria-pressed="false" value="year">Year</button>
+                </div>
             </div>
             <div class="keywords" role="group" aria-label="Filter by keyword">
                 {%- for keyword in site.data.keywords %}
                 <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
                 {%- endfor %}
-            </div>
-            <div class="sort" role="group" aria-label="Sort">
-                <button type="button" aria-pressed="true" value="number">Number</button>
-                <button type="button" aria-pressed="false" value="year">Year</button>
             </div>
         </header>
         <ol>

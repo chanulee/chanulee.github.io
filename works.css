@@ -70,7 +70,7 @@ li[hidden] {
     display: none;
 }
 
-/* The top of the page, on the same columns: title, keywords, sort. */
+/* The top of the page, on the same columns: title and sort, keywords. */
 header {
     margin-bottom: 7em;
     text-transform: uppercase;
@@ -78,7 +78,6 @@ header {
 
 .title { grid-column: 1 / span 2; }
 .keywords { grid-column: 3 / span 4; }
-.sort { grid-column: 7; }
 
 .keywords {
     display: flex;
@@ -88,9 +87,9 @@ header {
 }
 
 .sort {
-    display: grid;
-    align-content: start;
-    justify-items: start;
+    display: flex;
+    column-gap: 1.2em;
+    margin-top: 1.2em;
 }
 
 header button {
@@ -227,14 +226,9 @@ header button[aria-pressed="true"] {
     }
 
     .title,
-    .keywords,
-    .sort { grid-column: 1 / -1; }
+    .keywords { grid-column: 1 / -1; }
 
-    .sort {
-        display: flex;
-        flex-wrap: wrap;
-        column-gap: 1.2em;
-    }
+    .sort { margin-top: 0.75em; }
 
     header button {
         padding: 0.45em 0;
