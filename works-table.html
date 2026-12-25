@@ -61,7 +61,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     <td role="cell" class="project">{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</td>
                     <td role="cell" class="about">{{ work.about | escape }}</td>
                     <td role="cell" class="year">{{ work.year | escape }}</td>
-                    <td role="cell" class="with">{% for name in work.with %}<span>{{ name | escape }}</span>{% endfor %}{% if work.by %}<span>{{ work.by | escape }}</span>{% endif %}{% for name in work.at %}<span>{{ name | escape }}</span>{% endfor %}</td>
+                    <td role="cell" class="with">{% for name in work.with %}<span>{{ name | escape }}</span>{% endfor %}{% if work.by %}<span>{{ work.by | escape }}</span>{% endif %}{% for name in work.host %}<span>{{ name | escape }}</span>{% endfor %}{% for name in work.at %}<span>{{ name | escape }}</span>{% endfor %}</td>
                     <td role="cell" class="status{% if work.status == 'Ongoing' %} is-ongoing{% endif %}">{{ work.status | default: 'Archived' | escape }}</td>
                 </tr>
                 {%- endfor %}

@@ -41,7 +41,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     {%- if work.about %}
                     <p>{{ work.about | escape }}</p>
                     {%- endif %}
-                    {%- assign labels = "with,by,at" | split: "," -%}
+                    {%- assign labels = "with,by,host,at" | split: "," -%}
 {%- for label in labels -%}
 {%- assign names = work[label] -%}
 {%- if names %}

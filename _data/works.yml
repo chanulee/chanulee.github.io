@@ -10,37 +10,38 @@
 #   year    free text, in quotes
 #   with    partners, one or more names
 #   by      own studio, when there is no partner (Lovelace Research, Superbloom)
+#   host    who ran the event
 #   at      event or venue
-#           In all three, a name listed in _data/partners.yml links to its website
+#           In all four, a name listed in _data/partners.yml links to its website
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
 #   image   square AVIF, about 280 x 280 (lovelace-research.com/tools/avif), in resources/works/,
 #           and an 840 x 640 one under the same name in resources/works/large/
 
 - name: "OpenPlayer"
   url: "https://github.com/chanulee/openplayer"
-  about: "Open-source AirPlay, Spotify and Bluetooth receiver for any speaker"
+  about: "Open-source wireless audio streamer with AirPlay 2, Spotify Connect and Bluetooth"
   year: "2026"
   by: "Lovelace Research"
   image: /resources/works/openplayer.avif
 
-- name: "ONSO AI Community"
-  about: "Leading the AI community at Ondream Society"
+- name: "AI Community Lead"
   year: "2026"
   with: ["Hyundai Motor CMK Foundation"]
+  at: "Ondream Society"
 
 - name: "On-Site Mentoring"
   about: "Mentor"
-  year: "2025–2026"
-  at: "Sogang University"
+  year: "2026"
+  at: ["Department of Art & Technology", "Sogang University"]
 
 - name: "AI Event Horizon 2027"
   url: /thoughts/ai-event-horizon-2027/
   about: "Essay on the social structure to redesign before the singularity"
   year: "2026"
 
-- name: "Introduction to Web Programming"
+- name: "Web Programming"
   about: "Guest lecture"
-  year: "2025–2026"
+  year: "2026"
   at: ["Information Science and Culture", "Seoul National University"]
 
 - name: "Agenthon"
@@ -58,6 +59,7 @@
 - name: "Processing Community Day Seoul"
   about: "Keynote speaker"
   year: "2026"
+  host: ["Creative Computing Group", "Sogang Future Lab"]
 
 - name: "Guest Talk"
   year: "2026"
@@ -184,6 +186,16 @@
   year: "2025"
   with: ["Imperial College London", "RCA"]
   image: /resources/works/synapse.avif
+
+- name: "On-Site Mentoring"
+  about: "Mentor"
+  year: "2025"
+  at: ["Department of Art & Technology", "Sogang University"]
+
+- name: "Web Programming"
+  about: "Guest lecture"
+  year: "2025"
+  at: ["Information Science and Culture", "Seoul National University"]
 
 - name: "Guest Lecture"
   year: "2025"

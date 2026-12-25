@@ -56,8 +56,8 @@ ol {
     list-style: none;
 }
 
-/* Ten equal columns with a gutter between them: picture 1–2, number 4,
-   text 5–8, year 9; 3 and 10 stay empty. The text stands on the picture's bottom
+/* Ten equal columns with a gutter between them: picture 1–2, number
+   centred over 3–4, text 5–8, year 9; 10 stays empty. The text stands on the picture's bottom
    edge, and number and year line up with the first line of the title. */
 li {
     display: grid;
@@ -86,7 +86,7 @@ li {
     white-space: nowrap;
 }
 
-.num { grid-column: 4; }
+.num { grid-column: 3 / span 2; text-align: center; }
 .year { grid-column: 9; }
 
 .text {
@@ -133,7 +133,7 @@ li {
     }
 
     .pic { align-self: start; }
-    .num { grid-column: 3 / span 2; grid-row: 1; margin-bottom: 0.6em; }
+    .num { text-align: left; grid-row: 1; margin-bottom: 0.6em; }
     .year { grid-column: 5 / span 2; grid-row: 1; justify-self: end; }
     .text { grid-column: 3 / -1; grid-row: 2; }
 }
