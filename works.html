@@ -2,8 +2,6 @@
 # The works list. Its rows come from _data/works.yml.
 # Pictures can have any shape: works.css fills the frame and centres them.
 permalink: /works/
-# true brings back the year column and the year buttons at the top.
-show_years: false
 title: "Works — Chanwoo Lee"
 description: "Works by Chanwoo Lee (이찬우), design engineer: projects in human-AI interaction, interface design, XR and research."
 ---
@@ -32,7 +30,6 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
 </head>
 <body>
     <main>
-        {%- assign years = site.data.works | map: "year" | join: "–" | split: "–" | uniq | sort | reverse %}
         <header>
             <div class="title">
                 <h1>Chanwoo Lee<br>Works, full list</h1>
@@ -43,17 +40,14 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
                 {%- endfor %}
             </div>
-            {%- if page.show_years %}
-            <div class="years" role="group" aria-label="Filter by year">
-                {%- for year in years %}
-                <button type="button" aria-pressed="false">{{ year }}</button>
-                {%- endfor %}
+            <div class="sort" role="group" aria-label="Sort">
+                <button type="button" aria-pressed="true" value="number">Number</button>
+                <button type="button" aria-pressed="false" value="year">Year</button>
             </div>
-            {%- endif %}
         </header>
         <ol>
             {%- for work in site.data.works %}
-            <li data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
+            <li data-keywords="{{ work.keywords | join: "," | escape }}" data-year="{{ work.year }}">
                 <div class="pic{% if work.inset %} inset{% endif %}">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
@@ -69,9 +63,6 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
 {%- endif -%}
 {%- endfor %}
                 </div>
-                {%- if page.show_years %}
-                <p class="year">{{ work.year | default: work.status | escape }}</p>
-                {%- endif %}
                 {%- assign has_link = false %}
                 {%- if work.url and work.link != false %}{% assign has_link = true %}{% endif %}
                 {%- if has_link or work.press %}
@@ -90,24 +81,44 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         </ol>
     </main>
     <script>
-        // One keyword (or year, when shown) at a time; pressing it again shows everything.
+        // Keywords: one at a time; pressing it again shows everything.
+        // Sort: by number, the order of _data/works.yml, or by year, newest
+        // first, with the year in place of the number.
         const list = document.querySelector('ol');
         const rows = [...list.children];
-        const buttons = [...document.querySelectorAll('header button')];
+        const numbers = rows.map(row => row.querySelector('.num').textContent);
+        const keywords = [...document.querySelectorAll('.keywords button')];
+        const sorts = [...document.querySelectorAll('.sort button')];
         const count = document.getElementById('count');
+        const lastYear = row => Number(row.dataset.year.slice(-4));
+        const byYear = [...rows].sort((a, b) => lastYear(b) - lastYear(a));
+        const pressed = buttons => buttons.find(button => button.getAttribute('aria-pressed') === 'true');
         let timer;
-        buttons.forEach(button => button.addEventListener('click', () => {
-            const on = button.getAttribute('aria-pressed') !== 'true';
-            const word = button.textContent;
+
+        function show() {
+            const keyword = pressed(keywords)?.textContent;
+            const years = pressed(sorts).value === 'year';
+            rows.forEach((row, i) => {
+                row.hidden = Boolean(keyword) && !row.dataset.keywords.split(',').includes(keyword);
+                row.querySelector('.num').textContent = years ? `[${row.dataset.year}]` : numbers[i];
+            });
+            list.append(...(years ? byYear : rows));
+            const shown = rows.filter(row => !row.hidden).length;
+            count.textContent = keyword ? `[${shown}/${rows.length}]` : `[${rows.length}]`;
+            list.classList.remove('changing');
+        }
+
+        function press(buttons, button, on) {
             buttons.forEach(b => b.setAttribute('aria-pressed', on && b === button));
             list.classList.add('changing');
             clearTimeout(timer);
-            timer = setTimeout(() => {
-                rows.forEach(row => { row.hidden = on && !row.dataset.keywords.split(',').includes(word); });
-                const shown = rows.filter(row => !row.hidden).length;
-                count.textContent = on ? `[${shown}/${rows.length}]` : `[${rows.length}]`;
-                list.classList.remove('changing');
-            }, 200);
+            timer = setTimeout(show, 200);
+        }
+
+        keywords.forEach(button => button.addEventListener('click', () =>
+            press(keywords, button, button !== pressed(keywords))));
+        sorts.forEach(button => button.addEventListener('click', () => {
+            if (button !== pressed(sorts)) press(sorts, button, true);
         }));
     </script>
     {% include analytics.html %}

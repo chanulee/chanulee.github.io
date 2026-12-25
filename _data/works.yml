@@ -1,8 +1,9 @@
 # WORKS — the table at /works/.
 #
-# To add one: copy a block, paste it at the TOP, edit, commit.
-# Newest first. Numbers (W1, W2 ...) are counted from the bottom, so they
-# never change when a new work is added at the top.
+# To add one: copy a block, paste it where it should stand, edit, commit.
+# The order here is the page's "Number" order: move a block up to feature it.
+# Numbers are counted from the bottom, so moving a block changes the numbers
+# it passes. The page's "Year" order comes from "year", newest first.
 #
 # Only "name" is required:
 #   url     makes the name a link (only when there is something to read or see)
