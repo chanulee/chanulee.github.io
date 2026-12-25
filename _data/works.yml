@@ -446,6 +446,8 @@
   inset: true
 
 - name: "X: art & technology 10th anniversary film"
+  url: "https://www.youtube.com/watch?v=_GNQDgsa5GE"
+  link: "YouTube"
   about: "Producer"
   year: "2021"
   with: ["Sogang University", "Smilegate", "Ministry of Education"]
