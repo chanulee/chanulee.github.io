@@ -12,9 +12,10 @@
 #   year    free text, in quotes
 #   with    partners, one or more names
 #   by      own studio, when there is no partner (Lovelace Research, Superbloom)
+#   sponsored by  who paid for it
 #   host    who ran the event
 #   at      event or venue
-#           In all four, a name listed in _data/partners.yml links to its website.
+#           In all five, a name listed in _data/partners.yml links to its website.
 #           A school and its department are one name, without a comma: "Sogang University BaSE Lab"
 #   keywords  the filter at the top of the page. The words and their order
 #             are in _data/keywords.yml; use only those
@@ -454,7 +455,7 @@
 - name: "Knowledgesmith"
   about: "Interactive game for infoworking information"
   year: "2020"
-  with: ["Seungki Tom Chung", "Yujin Kim", "Sogang University"]
+  at: "Art & Technology Conference 2020"
 
 - name: "Generation-Z"
   about: "Interactive web and graphic poster"
@@ -465,8 +466,8 @@
 - name: "Dept. of Web & Land Property"
   about: "Fictional ministry that governs the web as a limited resource, like land"
   year: "2019"
-  with: ["Sooah Kwak", "Dongmin Kim", "Jae Kong", "Ministry of Science and ICT"]
-  at: "Platform-L Contemporary Art Center"
+  by: "Placeholders"
+  sponsored by: ["Ministry of Science and ICT", "Platform-L Contemporary Art Center"]
   keywords: [Futures, Speculative Design, Media Art, Exhibition, Society]
   image: /resources/works/dept-of-web-land-property.avif
 
