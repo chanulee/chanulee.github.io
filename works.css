@@ -29,7 +29,7 @@ html {
 }
 
 body {
-    padding: 1.2em;
+    padding: 1.65em;
     font: 400 clamp(12px, 0.97vw, 22px)/1.15 'ABC Areal Semi Mono', 'ABC Favorit Hangul', ui-monospace, 'SF Mono', Menlo, monospace;
     color: #111;
     -webkit-font-smoothing: antialiased;
@@ -51,7 +51,7 @@ h2 {
 
 ol {
     display: grid;
-    gap: 1.4em;
+    gap: 2.35em;
     list-style: none;
 }
 
@@ -59,7 +59,7 @@ ol {
    and the number lines up with the first line of the title. */
 li {
     display: grid;
-    grid-template-columns: 14% 4.5% 12% minmax(0, 1fr) auto;
+    grid-template-columns: 18.4% 6.9% 16.7% minmax(0, 1fr) auto;
     grid-template-rows: 1fr auto auto;
 }
 
@@ -136,11 +136,11 @@ li {
     }
 
     ol {
-        gap: 14px;
+        gap: 20px;
     }
 
     li {
-        grid-template-columns: 28% 12px minmax(0, 1fr) auto;
+        grid-template-columns: 34% 12px minmax(0, 1fr) auto;
         grid-template-rows: auto 1fr auto;
     }
 
