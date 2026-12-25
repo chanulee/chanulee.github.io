@@ -24,6 +24,7 @@
 #           in resources/works/. The page fills the frame with it and centres it
 #           Optional: a copy about 170 wide under the same name in resources/works/small/,
 #           for a featured work's tiny picture in the phone's full list
+#           and a small blurred copy in blurs.yml, shown while the picture loads
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
 #   logo    a black (#111) SVG logo, for a work without a picture
