@@ -61,7 +61,6 @@ a:focus-visible {
     place-items: center;
     height: 2.25em;
     padding: 0 0.85em;
-    border-radius: 0.25em;
     background: #d9d9d9;
 }
 
@@ -126,7 +125,6 @@ tbody td {
     flex: none;
     width: 4.5em;
     height: 4.5em;
-    border-radius: 0.2em;
     overflow: hidden;
     background: #f0f0f0;
 }

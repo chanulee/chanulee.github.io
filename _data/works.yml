@@ -10,7 +10,7 @@
 #   year    free text, in quotes
 #   with    one or more names, one per line in the table
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
-#   image   square picture, about 280 x 280, in resources/works/
+#   image   square AVIF, about 280 x 280 (lovelace-research.com/tools/avif), in resources/works/
 #   color   the dot at the end of the row
 
 - name: "Innovation Project"
@@ -22,7 +22,7 @@
   about: "Research on new mental model for the agentic AI age"
   with: ["Imperial College", "RCA"]
   status: Ongoing
-  image: /resources/works/information-gardening.webp
+  image: /resources/works/information-gardening.avif
   color: "#273dff"
 
 - name: "Levels of Digital Doubles"
@@ -39,14 +39,14 @@
   about: "Neuro-AI wearable startup"
   year: "2024–2025"
   with: ["Voyage"]
-  image: /resources/works/neuro-ai-wearable.webp
+  image: /resources/works/neuro-ai-wearable.avif
   color: "#e3320d"
 
 - name: "Synapse"
   about: "Research on new mental model for the agentic AI age"
   year: "2025"
   with: ["Imperial College", "RCA"]
-  image: /resources/works/synapse.webp
+  image: /resources/works/synapse.avif
   color: "#a4652d"
 
 - name: "OpenSimples"
@@ -69,49 +69,49 @@
   about: "Translating technology into metaphor and visual"
   year: "2024"
   with: ["Pentagram"]
-  image: /resources/works/twelvelabs.webp
+  image: /resources/works/twelvelabs.avif
   color: "#865230"
 
 - name: "Digital Double"
   about: "Future scenario research on Digital Doubles"
   year: "2024"
   with: ["MODEM"]
-  image: /resources/works/digital-double.webp
+  image: /resources/works/digital-double.avif
   color: "#2b2b2b"
 
 - name: "LLM-RecSys Hybrid System"
   about: "Research on LLM-RecSys hybrid system"
   year: "2024"
   with: ["RCA CSRC"]
-  image: /resources/works/llm-recsys-hybrid-system.webp
+  image: /resources/works/llm-recsys-hybrid-system.avif
   color: "#cbd0ce"
 
 - name: "Sensory Misalignment"
   about: "Questioning reality and augmented one - by mismatching multimodality"
   year: "2024"
   with: ["Snap Inc."]
-  image: /resources/works/sensory-misalignment.webp
+  image: /resources/works/sensory-misalignment.avif
   color: "#36393b"
 
 - name: "OPPO Centre"
   about: "Personal AI cloud enabling privacy and re-use of old phones"
   year: "2024"
   with: ["OPPO"]
-  image: /resources/works/oppo-centre.webp
+  image: /resources/works/oppo-centre.avif
   color: "#e11111"
 
 - name: "AI Sphere"
   about: "Feeling text generation for AI literacy"
   year: "2024"
   with: ["Huawei HMI lab"]
-  image: /resources/works/ai-sphere.webp
+  image: /resources/works/ai-sphere.avif
   color: "#d4ae74"
 
 - name: "LG AI OS"
   about: "R&D for AI features and roadmap on laptop OS"
   year: "2023"
   with: ["LG Electronics"]
-  image: /resources/works/lg-ai-os.webp
+  image: /resources/works/lg-ai-os.avif
   color: "#fe4d54"
 
 - name: "sketchrotom"
@@ -128,7 +128,7 @@
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2023"
   with: ["Lifestyle Media Group (SGU)", "NRF"]
-  image: /resources/works/sunny-day.webp
+  image: /resources/works/sunny-day.avif
   color: "#a39054"
 
 - name: "Virtual Acoustic Datasets"
@@ -136,7 +136,7 @@
   about: "R&D for virtual acoustic datasets"
   year: "2022"
   with: ["NIA", "MALer Lab (SGU)", "KAIST"]
-  image: /resources/works/virtual-acoustic-datasets.webp
+  image: /resources/works/virtual-acoustic-datasets.avif
   color: "#260096"
 
 - name: "creative.sogang.ac.kr"
@@ -158,7 +158,7 @@
 - name: "Illogical Love"
   year: "2022"
   with: ["British Council"]
-  image: /resources/works/illogical-love.webp
+  image: /resources/works/illogical-love.avif
   color: "#0d479c"
 
 - name: "X: art & technology 10th anniversary film"
@@ -174,14 +174,14 @@
 - name: "human.inthe.loop"
   year: "2020"
   with: ["Nabi AI Lab"]
-  image: /resources/works/human-inthe-loop.webp
+  image: /resources/works/human-inthe-loop.avif
   color: "#0570d4"
 
 - name: "CUBE"
   about: "R&D for multi-modal interfaces for self-driving scenarios"
   year: "2020"
   with: ["ETRI"]
-  image: /resources/works/cube.webp
+  image: /resources/works/cube.avif
   color: "#a2a2ac"
 
 - name: "NFT Layer Authentication"
