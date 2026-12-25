@@ -336,14 +336,12 @@
   year: "2024"
   with: ["Snap Inc."]
   keywords: [XR, Senses]
-  image: /resources/works/sensory-misalignment.avif
 
 - name: "OPPO Centre"
   about: "Personal AI cloud enabling privacy and re-use of old phones"
   year: "2024"
   with: ["OPPO"]
   keywords: [Human-AI Interaction, Hardware, Personal AI, Agency, Product]
-  image: /resources/works/oppo-centre.avif
 
 - name: "Digital Renaissance Manifesto"
   url: /thoughts/digital-renaissance-manifesto/
@@ -468,7 +466,6 @@
   year: "2021"
   with: ["Sogang University", "Smilegate", "Ministry of Education"]
   keywords: [Web]
-  image: /resources/works/atc21-space.avif
 
 - name: "CUBE"
   about: "R&D for multi-modal interfaces for self-driving scenarios"
