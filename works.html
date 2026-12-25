@@ -36,13 +36,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 <h1>Chanwoo Lee<br>Works, full list</h1>
                 <p id="count" role="status">[{{ site.data.works.size }}]</p>
             </div>
-            <div class="fields" role="group" aria-label="Filter by field">
-                {%- for keyword in site.data.keywords.fields %}
-                <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
-                {%- endfor %}
-            </div>
-            <div class="forms" role="group" aria-label="Filter by form">
-                {%- for keyword in site.data.keywords.forms %}
+            <div class="keywords" role="group" aria-label="Filter by keyword">
+                {%- for keyword in site.data.keywords %}
                 <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
                 {%- endfor %}
             </div>

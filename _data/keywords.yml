@@ -1,26 +1,34 @@
-# KEYWORDS — the filter at the top of /works/, in this order.
-# A word shows works that list it under "keywords:" in works.yml (same spelling).
+# KEYWORDS — the filter at the top of /works/, in this order: fields, forms and
+# ideas mixed on purpose. A word shows the works that list it under "keywords:"
+# in works.yml (same spelling).
 
-# What the work is about
-fields:
-  - Human-AI Interaction
-  - Personal AI
-  - Neural Interfaces
-  - XR
-  - Interface Design
-  - Hardware
-  - Web
-  - Creative Coding
-  - Visual Language
-  - Media Art
-  - Digital Identity
-  - Technology & Society
-
-# What form it took
-forms:
-  - Research
-  - Product
-  - Exhibition
-  - Essay
-  - Talk
-  - Teaching
+- Futures
+- Human-AI Interaction
+- Ritual
+- Hardware
+- Digital Doubles
+- Essay
+- Neural Interfaces
+- Solarpunk
+- Research
+- Personal AI
+- XR
+- Humanism
+- Teaching
+- Speculative Design
+- Agency
+- Web
+- Senses
+- Media Art
+- Product
+- Cognition
+- Open Source
+- Exhibition
+- Society
+- Interface
+- Game
+- Talk
+- Visual Language
+- Data
+- Creative Coding
+- Film
