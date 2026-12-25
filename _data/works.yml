@@ -41,11 +41,12 @@
   with: ["Hyundai Motor CMK Foundation"]
   keywords: [Human-AI Interaction]
 
-- name: "On-Site Mentoring"
-  about: "Mentor"
+- name: "Neural Aesthetics"
+  featured: true
+  about: "Industry–academia project"
   year: "2026"
-  at: "Sogang University Department of Art & Technology"
-  keywords: [Teaching]
+  with: ["Hanyang University ERICA College of Design"]
+  keywords: [Neural Interfaces, Research, Visual Language]
 
 - name: "AI Event Horizon 2027"
   url: /thoughts/ai-event-horizon-2027/
@@ -53,19 +54,6 @@
   about: "Essay on the social structure to redesign before the singularity"
   year: "2026"
   keywords: [Futures, Human-AI Interaction, Essay, Society]
-
-- name: "Web Programming"
-  about: "Guest lecture"
-  year: "2026"
-  at: "Seoul National University Information Science and Culture"
-  keywords: [Teaching, Web]
-
-- name: "Microsoft Korea Agenthon"
-  featured: true
-  about: "Mentor"
-  year: "2026"
-  with: ["KOCCA", "Korea National University of Arts", "Microsoft Korea", "Carnegie Institute"]
-  keywords: [Human-AI Interaction]
 
 - name: "LLLounge Seoul: Human in the Making"
   featured: true
@@ -76,6 +64,13 @@
   keywords: [Futures, Human-AI Interaction, Humanism, Exhibition, Society, Talk]
   image: /resources/works/lllounge-seoul-human-in-the-making.avif
 
+- name: "Microsoft Korea Agenthon"
+  featured: true
+  about: "Mentor"
+  year: "2026"
+  with: ["KOCCA", "Korea National University of Arts", "Microsoft Korea", "Carnegie Institute"]
+  keywords: [Human-AI Interaction]
+
 - name: "Processing Community Day Seoul"
   url: "https://pcd2026.creative-computing.org/"
   link: false
@@ -84,17 +79,22 @@
   host: ["Creative Computing Group", "Sogang Future Lab"]
   keywords: [Talk, Creative Coding]
 
+- name: "Web Programming"
+  about: "Guest lecture"
+  year: "2026"
+  at: "Seoul National University Information Science and Culture"
+  keywords: [Teaching, Web]
+
 - name: "Guest Talk"
   year: "2026"
   at: "Peter & Paul"
   keywords: [Talk]
 
-- name: "Neural Aesthetics"
-  featured: true
-  about: "Industry–academia project"
+- name: "On-Site Mentoring"
+  about: "Mentor"
   year: "2026"
-  with: ["Hanyang University ERICA College of Design"]
-  keywords: [Neural Interfaces, Research, Visual Language]
+  at: "Sogang University Department of Art & Technology"
+  keywords: [Teaching]
 
 - name: "Neural Aesthetics"
   url: /thoughts/neural-aesthetics/
@@ -391,7 +391,7 @@
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2023"
   with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
-  keywords: [Futures, Research, XR, Media Art]
+  keywords: [Futures, Design Fiction, Research, XR, Media Art]
   image: /resources/works/sunny-day.avif
 
 - name: "Virtual Acoustic Datasets"
@@ -495,7 +495,7 @@
   year: "2019"
   by: "Placeholders"
   sponsored by: ["Ministry of Science and ICT", "Platform-L Contemporary Art Center"]
-  keywords: [Futures, Speculative Design, Media Art, Exhibition, Society]
+  keywords: [Futures, Design Fiction, Speculative Design, Media Art, Exhibition, Society]
   image: /resources/works/dept-of-web-land-property.avif
 
 - name: "ohgnus"
