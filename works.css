@@ -71,23 +71,19 @@ li[hidden] {
     display: none;
 }
 
-/* The top of the page, on the same columns: title, keywords, years. */
+/* The top of the page, on the same columns: title, fields, forms, years. */
 header {
     margin-bottom: 7em;
     text-transform: uppercase;
 }
 
 .title { grid-column: 1 / span 4; }
-.keywords { grid-column: 5 / span 4; }
+.fields { grid-column: 5 / span 2; }
+.forms { grid-column: 7 / span 2; }
 .years { grid-column: 9; }
 
-.keywords {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: start;
-    column-gap: 1.2em;
-}
-
+.fields,
+.forms,
 .years {
     display: grid;
     align-content: start;
@@ -193,10 +189,9 @@ header button[aria-pressed="true"] {
     }
 
     .title,
-    .keywords,
-    .years {
-        grid-column: 1 / -1;
-    }
+    .years { grid-column: 1 / -1; }
+    .fields { grid-column: 1 / span 4; }
+    .forms { grid-column: 5 / span 2; }
 
     .years {
         display: flex;
