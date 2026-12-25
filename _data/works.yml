@@ -472,12 +472,13 @@
   image: /resources/works/dept-of-web-land-property.avif
 
 - name: "ohgnus"
-  url: "https://www.instagram.com/ohgnus_official/"
-  link: "Instagram"
+  url: "https://www.29cm.co.kr/store/brand/13769?brandId=13769"
+  link: "29CM"
   about: "Brand, packaging and website"
   year: "2019"
   with: ["Studio Offbeat"]
   keywords: [Web, Visual Language]
+  image: /resources/works/ohgnus.avif
 
 - name: "When I Was the Most Beautiful"
   about: "Poster design for the MBC drama"
