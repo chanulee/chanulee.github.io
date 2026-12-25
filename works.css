@@ -55,16 +55,18 @@ ol {
     list-style: none;
 }
 
-/* Picture, number, text, link. Everything stands on the picture's bottom edge,
-   and the number lines up with the first line of the title. */
+/* Ten equal columns with a gutter between them: picture 1–2, number and year 4,
+   text 5–8, link 9–10; 3 stays empty. Everything stands on the picture's bottom
+   edge, and the number lines up with the first line of the title. */
 li {
     display: grid;
-    grid-template-columns: 18.4% 6.9% 16.7% minmax(0, 1fr) auto;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    column-gap: 1.4em;
     grid-template-rows: 1fr auto auto;
 }
 
 .pic {
-    grid-column: 1;
+    grid-column: 1 / span 2;
     grid-row: 1 / -1;
     aspect-ratio: 21 / 16;
     background: #ecece1;
@@ -79,7 +81,8 @@ li {
 
 .num,
 .year {
-    grid-column: 3;
+    grid-column: 4;
+    white-space: nowrap;
 }
 
 .num {
@@ -92,9 +95,8 @@ li {
 }
 
 .text {
-    grid-column: 4;
+    grid-column: 5 / span 4;
     grid-row: 2 / span 2;
-    max-width: 30em;
     text-wrap: balance;
     text-transform: uppercase;
 }
@@ -108,10 +110,22 @@ li {
     margin-top: 1.2em;
 }
 
+.with a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.with a:hover,
+.with a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 .link {
-    grid-column: 5;
+    grid-column: 9 / span 2;
     grid-row: 1 / -1;
     align-self: end;
+    justify-self: end;
     border-bottom: 1px solid;
     font-size: 1.55em;
     line-height: 1.2;
@@ -128,7 +142,7 @@ li {
     outline-offset: 3px;
 }
 
-/* ---------- Phones: smaller picture, text beside it ---------- */
+/* ---------- Phones: six columns, picture 1–2, text 3–6 ---------- */
 
 @media (max-width: 767px) {
     body {
@@ -140,13 +154,14 @@ li {
     }
 
     li {
-        grid-template-columns: 34% 12px minmax(0, 1fr) auto;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        column-gap: 12px;
         grid-template-rows: auto 1fr auto;
     }
 
     .pic { align-self: start; }
-    .num { grid-column: 3; grid-row: 1; margin-bottom: 0.6em; }
-    .year { grid-column: 4; grid-row: 1; align-self: start; }
+    .num { grid-column: 3 / span 2; grid-row: 1; margin-bottom: 0.6em; }
+    .year { grid-column: 5 / span 2; grid-row: 1; justify-self: end; align-self: start; }
     .text { grid-column: 3 / -1; grid-row: 2; }
     .link { grid-column: 3 / -1; grid-row: 3; justify-self: start; margin-top: 0.6em; font-size: 1.25em; }
 }

@@ -8,16 +8,69 @@
 #   url     makes the name a link
 #   about   one line
 #   year    free text, in quotes
-#   with    one or more names, one per line in the table
+#   with    one or more names. A name listed in _data/partners.yml links to its website
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
 #   image   square AVIF, about 280 x 280 (lovelace-research.com/tools/avif), in resources/works/,
 #           and an 840 x 640 one under the same name in resources/works/large/
 
-- name: "Levels of Digital Doubles"
-  about: "Research on digital doubles"
-  with: ["MODEM"]
-  status: Ongoing
-  image: /resources/works/levels-of-digital-doubles.avif
+- name: "OpenPlayer"
+  url: "https://github.com/chanulee/openplayer"
+  about: "Open-source AirPlay, Spotify and Bluetooth receiver for any speaker"
+  year: "2026"
+  with: ["Lovelace Research"]
+  image: /resources/works/openplayer.avif
+
+- name: "ONSO AI Community"
+  about: "Leading the AI community at Ondream Society"
+  year: "2026"
+  with: ["Hyundai Motor Chung Mong-Koo Foundation"]
+
+- name: "LLLounge Seoul: Human in the Making"
+  url: "https://lllounge-seoul.com"
+  about: "Exhibition, talks and workshops on humanity in the age of AI"
+  year: "2026"
+  with: ["Seoul AI Hub", "SNU Institute for Culture and Arts"]
+  image: /resources/works/lllounge-seoul-human-in-the-making.avif
+
+- name: "What’s Next in Seoul Design?"
+  url: "https://www.slanted.de/whats-next-in-seoul-design/"
+  about: "Essay on design, AI and education in Seoul"
+  year: "2026"
+  with: ["Slanted"]
+  image: /resources/works/whats-next-in-seoul-design.avif
+
+- name: "Creative R&D"
+  url: "https://lovelace-research.com/space/creative-rnd"
+  about: "Talk at Intempestivi. On Being Present, Milan Design Week"
+  year: "2026"
+  with: ["Rebelot Studio"]
+  image: /resources/works/creative-rnd.avif
+
+- name: "Open Studio / Prototype"
+  url: "https://lovelace-research.com/space/openstudio"
+  about: "Two-day open studio and work-in-progress show"
+  year: "2026"
+  with: ["Lovelace Research", "Layer/Ply", "Studio Edul"]
+  image: /resources/works/open-studio-prototype.avif
+
+- name: "chanwoolee.com"
+  url: "https://chanwoolee.com"
+  about: "Design of a personal website"
+  year: "2026"
+  with: ["Self-Initiated"]
+  image: /resources/works/chanwoolee-com.avif
+
+- name: "Soft Gradient"
+  url: "https://lovelace-research.com/tools/gradient"
+  about: "Web tool that turns an image into an ambient gradient"
+  with: ["Lovelace Research"]
+  image: /resources/works/soft-gradient.avif
+
+- name: "Lovelace Ruler"
+  url: "https://lovelace-research.com/space/frame2055248362"
+  about: "Ruler made as a printed circuit board"
+  with: ["Lovelace Research"]
+  image: /resources/works/lovelace-ruler.avif
 
 - name: "Cognitive Bloom"
   url: "https://mapprojectoffice.com/work/cognitive-bloom/"
@@ -26,40 +79,66 @@
   with: ["Map Project Office", "Lovelace Research"]
   image: /resources/works/cognitive-bloom.avif
 
+- name: "Tact Ring"
+  url: "https://lovelace-research.com/space/tact-ring"
+  about: "Ring interface for everyday augmented reality"
+  year: "2025"
+  with: ["Lovelace Research", "London Design Festival"]
+  image: /resources/works/tact-ring.avif
+
+- name: "Techno Mythicism"
+  url: "https://lovelace-research.com/space/techno-mythicism"
+  about: "AR artwork that treats the algorithm as a modern oracle"
+  year: "2025"
+  with: ["Lovelace Research", "Saatchi Gallery", "TaskTask"]
+  image: /resources/works/techno-mythicism.avif
+
+- name: "Designing Beyond Conversational Interfaces"
+  url: "https://github.com/chanulee/OpenAI-IDE"
+  about: "Sandbox sessions on post-conversational AI interfaces"
+  year: "2025"
+  with: ["OpenAI", "Imperial College", "RCA"]
+  image: /resources/works/designing-beyond-conversational-interfaces.avif
+
 - name: "Pleasant Friction"
   about: "Designing XR interaction for affirming agency"
   year: "2025"
   with: ["Meta", "RCA"]
 
-- name: "Neuro-AI wearable"
-  about: "Neuro-AI wearable startup"
+- name: "Aura"
+  url: "https://lovelace-research.com/space/aura"
+  about: "Neural interface built on brain signals and silent speech"
   year: "2024–2025"
   with: ["Voyage"]
-  image: /resources/works/neuro-ai-wearable.avif
+  image: /resources/works/aura.avif
 
 - name: "Synapse"
+  url: "https://lovelace-research.com/space/synapse"
   about: "Research on new mental model for the agentic AI age"
   year: "2025"
   with: ["Imperial College", "RCA"]
   image: /resources/works/synapse.avif
 
-- name: "coreOllama"
-  url: "https://github.com/chanulee/coreOllama"
-  about: "Lightweight, simple and open-sourced UI for local LLM"
-  year: "2025"
-  with: ["Lovelace Research"]
-
 - name: "TwelveLabs"
+  url: "https://www.pentagram.com/work/twelvelabs"
   about: "Translating technology into metaphor and visual"
   year: "2024"
   with: ["Pentagram"]
   image: /resources/works/twelvelabs.avif
 
-- name: "Digital Double"
-  about: "Future scenario research on Digital Doubles"
+- name: "Digital Doubles"
+  url: "https://modemworks.com/projects/digital-doubles/"
+  about: "Future scenario research on digital doubles"
   year: "2024"
   with: ["MODEM"]
   image: /resources/works/digital-double.avif
+
+- name: "Design Framework for Responsible AI"
+  url: "https://lovelace-research.com/space/responsible-ai"
+  about: "Building responsible AI into the product design process"
+  year: "2024"
+  with: ["Imperial College"]
+  image: /resources/works/design-framework-for-responsible-ai.avif
 
 - name: "LLM-RecSys Hybrid System"
   about: "Research on LLM-RecSys hybrid system"
@@ -68,24 +147,28 @@
   image: /resources/works/llm-recsys-hybrid-system.avif
 
 - name: "Sensory Misalignment"
+  url: "https://www.rca.ac.uk/business/case-studies/rca-x-snap-augmented-unrealities/"
   about: "Questioning reality and augmented one - by mismatching multimodality"
   year: "2024"
   with: ["Snap Inc."]
   image: /resources/works/sensory-misalignment.avif
 
 - name: "OPPO Centre"
+  url: "https://lovelace-research.com/space/oppo-centre"
   about: "Personal AI cloud enabling privacy and re-use of old phones"
   year: "2024"
   with: ["OPPO"]
   image: /resources/works/oppo-centre.avif
 
 - name: "AI Sphere"
+  url: "https://lovelace-research.com/space/sphere"
   about: "Feeling text generation for AI literacy"
   year: "2024"
   with: ["Huawei HMI lab"]
   image: /resources/works/ai-sphere.avif
 
 - name: "LG AI OS"
+  url: "https://lovelace-research.com/space/lg-intelligent-system"
   about: "R&D for AI features and roadmap on laptop OS"
   year: "2023"
   with: ["LG Electronics"]
@@ -104,7 +187,8 @@
   image: /resources/works/never-tell-the-trick.avif
 
 - name: "Sunny Day"
-  about: "Research on immersive XR system and solarpunk immersive media art"
+  url: "https://ieeexplore.ieee.org/document/10536387"
+  about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2023"
   with: ["Lifestyle Media Group (SGU)", "NRF"]
   image: /resources/works/sunny-day.avif
@@ -128,12 +212,15 @@
   with: ["Superbloom"]
 
 - name: "ETNAH NFT marketplace"
+  url: "https://lovelace-research.com/space/etnah"
   about: "UIUX for NFT marketplace"
   year: "2022"
   with: ["Superbloom", "Gallery Hyundai", "Altava"]
   image: /resources/works/etnah-nft-marketplace.avif
 
 - name: "Illogical Love"
+  url: "https://gatheringmoss.art/artworks/illogical-love/"
+  about: "Research on a coastal, personal data centre for data, people and non-humans"
   year: "2022"
   with: ["British Council"]
   image: /resources/works/illogical-love.avif
@@ -151,6 +238,8 @@
   image: /resources/works/atc21-space.avif
 
 - name: "human.inthe.loop"
+  url: "https://lovelace-research.com/space/human-intheloop"
+  about: "Game in which visitors do the data labelling behind AI"
   year: "2020"
   with: ["Nabi AI Lab"]
   image: /resources/works/human-inthe-loop.avif
@@ -185,7 +274,8 @@
   with: ["Monthly DESIGN"]
 
 - name: "Dept. of Web & Land Property"
-  about: "Research on immersive XR system and solarpunk immersive media art"
+  url: "https://lovelace-research.com/space/dwlp"
+  about: "Fictional ministry that governs the web as a limited resource, like land"
   year: "2019"
   with: ["Ministry of Science and ICT"]
   image: /resources/works/dept-of-web-land-property.avif
