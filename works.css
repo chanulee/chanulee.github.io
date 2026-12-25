@@ -1,0 +1,464 @@
+/* /works/ only. Sizes are in em of the body text, so the page keeps its
+   proportions as the text grows on wide screens. */
+
+@font-face {
+    font-family: 'ABC Areal Semi Mono';
+    src: url('fonts/ABCArealSemiMono-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* Korean text, as on the landing page. */
+@font-face {
+    font-family: 'ABC Favorit Hangul';
+    src: url('fonts/ABCFavoritHangul-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* A paler version of the landing page's blue (--bg in main.css). */
+html {
+    background: #eef5fd;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    padding: 1.65em;
+    font: 400 clamp(12px, 0.97vw, 22px)/1.15 'ABC Areal Semi Mono', 'ABC Favorit Hangul', ui-monospace, 'SF Mono', Menlo, monospace;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+    font: inherit;
+}
+
+ol {
+    display: grid;
+    gap: 2.35em;
+    list-style: none;
+    transition: opacity 0.4s ease;
+}
+
+ol.changing {
+    opacity: 0;
+    transition-duration: 0.2s;
+}
+
+/* Ten equal columns with a gutter between them: number 1–2, text 3–6, year 7,
+   link 8, picture 9–10. Everything starts at the picture's top edge. */
+header,
+footer,
+li {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    column-gap: 1.4em;
+}
+
+li {
+    grid-template-rows: auto auto 1fr;
+}
+
+li[hidden] {
+    display: none;
+}
+
+/* The top of the page, on the same columns: title, keywords, years. */
+header {
+    margin-bottom: 7em;
+    text-transform: uppercase;
+}
+
+.title { grid-column: 1 / span 2; }
+.keywords { grid-column: 3 / span 4; }
+.years { grid-column: 7; }
+
+.keywords {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    column-gap: 1.2em;
+}
+
+.years {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+}
+
+header button {
+    border: 0;
+    padding: 0.1em 0;
+    background: none;
+    color: #6b7178;
+    font: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    transition: color 0.4s ease;
+}
+
+/* In the title: the padding must not push the lines apart. */
+#view {
+    margin: -0.1em 0;
+}
+
+#view {
+    transition: color 0.4s ease, opacity 0.4s ease;
+}
+
+#view.changing {
+    opacity: 0;
+    transition-duration: 0.2s;
+}
+
+#count {
+    font-variant-numeric: tabular-nums;
+}
+
+.of {
+    display: inline-block;
+    max-width: 4ch;
+    overflow: hidden;
+    vertical-align: bottom;
+    transition: max-width 0.7s ease, opacity 0.4s ease;
+}
+
+.of.folded {
+    max-width: 0;
+    opacity: 0;
+}
+
+header button:focus-visible,
+header button[aria-pressed="true"] {
+    color: #111;
+}
+
+@media (hover: hover) {
+    header button:hover {
+        color: #111;
+    }
+}
+
+.pic {
+    grid-column: 9 / span 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    aspect-ratio: 21 / 16;
+    background: rgb(0 0 0 / 0.05);
+}
+
+.pic a {
+    display: block;
+    height: 100%;
+}
+
+.pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* A whole page or poster, uncropped, with the grey showing around it. */
+.pic.inset img {
+    box-sizing: border-box;
+    padding: 6%;
+    object-fit: contain;
+}
+
+/* The first line's capitals line up with the picture's top edge. */
+.num,
+.text,
+.year,
+.links {
+    grid-row: 1;
+    margin-top: -0.2em;
+    text-transform: uppercase;
+}
+
+.num,
+.year,
+.links {
+    white-space: nowrap;
+}
+
+.num { grid-column: 1 / span 2; }
+.year { grid-column: 7; }
+.links { grid-column: 8; }
+
+.text {
+    grid-column: 3 / span 4;
+    text-wrap: balance;
+}
+
+/* Phones only, see below. */
+.more {
+    display: none;
+}
+
+/* Title and names are black, the rest of the text grey. */
+.about,
+.with span,
+.links {
+    color: #6b7178;
+}
+
+.with {
+    margin-top: 1.2em;
+}
+
+.text a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.4s ease;
+}
+
+.text a:hover,
+.text a:focus-visible {
+    opacity: 0.45;
+}
+
+.links a {
+    display: block;
+    width: fit-content;
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.4s ease;
+}
+
+.links a:hover,
+.links a:focus-visible {
+    color: #111;
+}
+
+/* Column 8 is too narrow for the links here: they go under the text. */
+@media (max-width: 1199px) {
+    .links {
+        grid-column: 3 / span 4;
+        grid-row: 2;
+        margin-top: 1.2em;
+    }
+}
+
+/* The end of the page, on the same columns: home, the other list, contact. */
+footer {
+    margin-top: 7em;
+    text-transform: uppercase;
+}
+
+footer p:first-child { grid-column: 1 / span 2; }
+#other { grid-column: 3 / span 4; }
+.contact { grid-column: 8 / -1; }
+
+footer a,
+#other {
+    justify-self: start;
+    align-self: start;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    text-transform: inherit;
+    cursor: pointer;
+    transition: opacity 0.4s ease, color 0.4s ease;
+}
+
+footer a:focus-visible,
+#other:focus-visible {
+    opacity: 0.45;
+}
+
+@media (hover: hover) {
+    footer a:hover,
+    #other:hover {
+        opacity: 0.45;
+    }
+}
+
+.contact a {
+    display: block;
+    width: fit-content;
+    color: #6b7178;
+}
+
+/* ---------- Phones: six columns ----------
+   Full list: one line a work, number 1, title 2–5, year 6. Pressing a line
+   opens the description, partners, links and picture under it.
+   Featured: a large picture over that line and the description; pressing it
+   opens the partners and links. */
+
+@media (max-width: 767px) {
+    body {
+        padding: 12px;
+    }
+
+    ol {
+        gap: 0;
+    }
+
+    header,
+    footer,
+    li {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        column-gap: 12px;
+    }
+
+    header {
+        margin-bottom: 28px;
+    }
+
+    .title {
+        grid-column: 1 / -1;
+        margin-bottom: 20px;
+    }
+
+    /* Keywords and years: one line each, scrolled sideways to the edge. */
+    .keywords,
+    .years {
+        display: flex;
+        flex-wrap: nowrap;
+        grid-column: 1 / -1;
+        column-gap: 1.2em;
+        margin: 0 -12px;
+        padding: 0 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .keywords::-webkit-scrollbar,
+    .years::-webkit-scrollbar {
+        display: none;
+    }
+
+    header button {
+        flex: none;
+        padding: 0.6em 0;
+        white-space: nowrap;
+    }
+
+    #view {
+        margin: -0.6em 0;
+    }
+
+    footer {
+        row-gap: 28px;
+        margin-top: 28px;
+    }
+
+    /* The button first, right after the last work. */
+    #other {
+        grid-column: 2 / -1;
+        grid-row: 1;
+        padding: 0.6em 0;
+    }
+
+    footer p:first-child { grid-column: 1 / span 3; }
+
+    .contact {
+        grid-column: 4 / -1;
+        justify-self: end;
+        margin-top: -0.3em;
+    }
+
+    .contact a {
+        padding: 0.3em 0;
+    }
+
+    li {
+        position: relative;
+        grid-template-rows: none;
+        padding: 8px 0;
+    }
+
+    /* Covers the row; the links of an open row lie above it. */
+    .more {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border: 0;
+        padding: 0;
+        background: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .open a {
+        position: relative;
+        z-index: 2;
+    }
+
+    .num,
+    .text,
+    .year,
+    .links {
+        margin-top: 0;
+    }
+
+    .num { grid-column: 1; }
+    .text { grid-column: 2 / span 4; }
+    .year { grid-column: 6; justify-self: end; }
+
+    .links {
+        display: flex;
+        flex-wrap: wrap;
+        grid-column: 2 / -1;
+        grid-row: 2;
+        gap: 0.6em 1.2em;
+        margin-top: 1.2em;
+    }
+
+    .pic {
+        grid-column: 2 / -1;
+        grid-row: 3;
+        margin-top: 14px;
+    }
+
+    .open {
+        padding-bottom: 28px;
+    }
+
+    li:not(.open) :is(.about, .with, .links, .pic),
+    .pic:empty {
+        display: none;
+    }
+
+    .open :is(.about, .with, .links, .pic) {
+        animation: appear 0.4s ease;
+    }
+
+    .featured li {
+        padding: 0 0 28px;
+    }
+
+    .featured .pic {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin: 0 0 10px;
+        animation: none;
+    }
+
+    .featured :is(.num, .text, .year) { grid-row: 2; }
+    .featured .links { grid-row: 3; }
+
+    .featured li:not(.open) .pic:not(:empty),
+    .featured li:not(.open) .about {
+        display: block;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+}

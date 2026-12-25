@@ -1,0 +1,185 @@
+---
+# The works list. Its rows come from _data/works.yml.
+# Pictures can have any shape: works.css fills the frame and centres them.
+# Pressing one opens the whole, uncropped file.
+permalink: /works/
+title: "Works — Chanwoo Lee"
+description: "Works by Chanwoo Lee (이찬우), design engineer: projects in human-AI interaction, interface design, XR and research."
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eef5fd">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="author" content="Chanwoo Lee">
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Chanwoo Lee">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:image" content="{{ site.url }}/resources/chanwoo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/fonts/ABCArealSemiMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/works.css">
+    <noscript><style>li[hidden] { display: grid; }</style></noscript>
+</head>
+<body>
+    <main>
+        {%- assign years = site.data.works | map: "year" | join: "–" | split: "–" | uniq | sort | reverse %}
+        {%- assign featured = site.data.works | where: "featured", true %}
+        <header>
+            <div class="title">
+                <h1>Chanwoo Lee<br>Works, <button type="button" id="view" aria-label="Showing featured works">featured</button></h1>
+                <p id="count" role="status">[<span>{{ featured.size }}</span><span class="of">/{{ site.data.works.size }}</span>]</p>
+            </div>
+            <div class="keywords" role="group" aria-label="Filter by keyword">
+                {%- for keyword in site.data.keywords %}
+                <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
+                {%- endfor %}
+            </div>
+            <div class="years" role="group" aria-label="Filter by year">
+                {%- for year in years %}
+                <button type="button" aria-pressed="false">{{ year }}</button>
+                {%- endfor %}
+            </div>
+        </header>
+        <ol class="featured">
+            {%- for work in site.data.works %}
+            <li{% if work.featured %} data-featured{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
+                <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
+                <div class="pic{% if work.inset %} inset{% endif %}">{% if work.image %}<a href="{{ work.image }}" target="_blank" aria-label="Full picture: {{ work.name | escape }}"><img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}></a>{% endif %}</div>
+                <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
+                <div class="text">
+                    <h2>{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</h2>
+                    {%- if work.about %}
+                    <p class="about">{{ work.about | escape }}</p>
+                    {%- endif %}
+                    {%- assign labels = "with,by,sponsored by,host,at" | split: "," -%}
+{%- for label in labels -%}
+{%- assign names = work[label] -%}
+{%- if names %}
+                    <p class="with"><span>{{ label | capitalize }}</span><br>{% for name in names %}{% assign site_url = site.data.partners[name] %}{% if site_url %}<a href="{{ site_url }}" target="_blank" rel="noopener">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+{%- endif -%}
+{%- endfor %}
+                </div>
+                <p class="year">{{ work.year | default: work.status | escape }}</p>
+                {%- assign has_link = false %}
+                {%- if work.url and work.link != false %}{% assign has_link = true %}{% endif %}
+                {%- if has_link or work.press %}
+                <div class="links">
+                    {%- if has_link %}
+                    {%- assign link = work.link | default: "Website" %}
+                    <a href="{{ work.url }}" aria-label="{{ link }}: {{ work.name | escape }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ link }}</a>
+                    {%- endif %}
+                    {%- for item in work.press %}
+                    <a href="{{ item[1] }}" aria-label="{{ item[0] | escape }}: {{ work.name | escape }}" target="_blank" rel="noopener">{{ item[0] | escape }}</a>
+                    {%- endfor %}
+                </div>
+                {%- endif %}
+            </li>
+            {%- endfor %}
+        </ol>
+    </main>
+    <footer>
+        <p><a href="/">Chanwoo Lee</a></p>
+        <button type="button" id="other">See the full list [{{ site.data.works.size }}]</button>
+        <p class="contact">
+            <a href="https://www.linkedin.com/in/chanulee/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://instagram.com/chnwlee" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://github.com/chanulee" target="_blank" rel="noopener">GitHub</a>
+            <a href="mailto:hello@chanwoolee.com">Email</a>
+        </p>
+    </footer>
+    <script>
+        // One keyword or year at a time; pressing it again shows everything.
+        // The page opens on the works marked "featured: true" in
+        // _data/works.yml. The word in the title and the button in the footer
+        // switch to the full list, and back.
+        const list = document.querySelector('ol');
+        const rows = [...list.children];
+        const filters = [...document.querySelectorAll('.keywords button, .years button')];
+        const view = document.getElementById('view');
+        const other = document.getElementById('other');
+        const total = rows.filter(row => 'featured' in row.dataset).length;
+        const count = document.getElementById('count');
+        const pressed = () => filters.find(button => button.getAttribute('aria-pressed') === 'true');
+        let featured = true;
+        let toTop = false;
+        let timer;
+        let frame;
+
+        // The number runs to its new value; "/65" folds away when all are shown.
+        function countTo(end) {
+            const [number, of] = count.children;
+            const start = Number(number.textContent);
+            const time = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700;
+            let began;
+            cancelAnimationFrame(frame);
+            count.setAttribute('aria-busy', 'true');
+            of.classList.toggle('folded', end === rows.length);
+            frame = requestAnimationFrame(function step(now) {
+                began ??= now;
+                const part = time ? Math.min((now - began) / time, 1) : 1;
+                number.textContent = Math.round(start + (end - start) * (1 - (1 - part) ** 3));
+                if (part < 1) frame = requestAnimationFrame(step);
+                else count.setAttribute('aria-busy', 'false');
+            });
+        }
+
+        function show() {
+            const word = pressed()?.textContent;
+            const shown = rows.filter(row => (!featured || 'featured' in row.dataset)
+                && (!word || row.dataset.keywords.split(',').includes(word)));
+            rows.forEach(row => { row.hidden = !shown.includes(row); });
+            list.classList.toggle('featured', featured);
+            countTo(shown.length);
+            if (toTop) scrollTo(0, 0);
+            toTop = false;
+            view.textContent = featured ? 'featured' : 'full list';
+            view.setAttribute('aria-label', featured ? 'Showing featured works' : 'Showing the full list');
+            other.textContent = featured ? `See the full list [${rows.length}]` : `See featured works [${total}]`;
+            view.classList.remove('changing');
+            list.classList.remove('changing');
+        }
+
+        function change() {
+            list.classList.add('changing');
+            clearTimeout(timer);
+            timer = setTimeout(show, 200);
+        }
+
+        filters.forEach(button => button.addEventListener('click', () => {
+            const on = button !== pressed();
+            filters.forEach(b => b.setAttribute('aria-pressed', on && b === button));
+            change();
+        }));
+        // Phones only: a row opens and closes when it is pressed.
+        rows.forEach(row => {
+            const more = row.querySelector('.more');
+            more.addEventListener('click', () => {
+                more.setAttribute('aria-expanded', row.classList.toggle('open'));
+            });
+        });
+        function turn() {
+            featured = !featured;
+            view.classList.add('changing');
+            change();
+        }
+        view.addEventListener('click', turn);
+        // From the footer, the other list starts at its top.
+        other.addEventListener('click', () => {
+            toTop = true;
+            view.focus({ preventScroll: true });
+            turn();
+        });
+    </script>
+    {% include analytics.html %}
+</body>
+</html>
