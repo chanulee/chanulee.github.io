@@ -23,8 +23,9 @@
     box-sizing: border-box;
 }
 
+/* The landing page's blue (--bg in main.css). */
 html {
-    background: #fafaf0;
+    background: #cde3ff;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -55,21 +56,21 @@ ol {
     list-style: none;
 }
 
-/* Ten equal columns with a gutter between them: picture 1–2, number and year 4,
-   text 5–8, link 9–10; 3 stays empty. Everything stands on the picture's bottom
-   edge, and the number lines up with the first line of the title. */
+/* Ten equal columns with a gutter between them: picture 1–2, number 4,
+   text 5–8, year 9; 3 and 10 stay empty. The text stands on the picture's bottom
+   edge, and number and year line up with the first line of the title. */
 li {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
     column-gap: 1.4em;
-    grid-template-rows: 1fr auto auto;
+    grid-template-rows: 1fr auto;
 }
 
 .pic {
     grid-column: 1 / span 2;
     grid-row: 1 / -1;
     aspect-ratio: 21 / 16;
-    background: #ecece1;
+    background: rgb(0 0 0 / 0.05);
 }
 
 .pic img {
@@ -81,22 +82,16 @@ li {
 
 .num,
 .year {
-    grid-column: 4;
+    grid-row: 2;
     white-space: nowrap;
 }
 
-.num {
-    grid-row: 2;
-}
-
-.year {
-    grid-row: 3;
-    align-self: end;
-}
+.num { grid-column: 4; }
+.year { grid-column: 9; }
 
 .text {
     grid-column: 5 / span 4;
-    grid-row: 2 / span 2;
+    grid-row: 2;
     text-wrap: balance;
     text-transform: uppercase;
 }
@@ -110,35 +105,14 @@ li {
     margin-top: 1.2em;
 }
 
-.with a {
+.text a {
     color: inherit;
     text-decoration: none;
 }
 
-.with a:hover,
-.with a:focus-visible {
+.text a:hover,
+.text a:focus-visible {
     opacity: 0.45;
-}
-
-.link {
-    grid-column: 9 / span 2;
-    grid-row: 1 / -1;
-    align-self: end;
-    justify-self: end;
-    border-bottom: 1px solid;
-    font-size: 1.55em;
-    line-height: 1.2;
-    color: inherit;
-    text-decoration: none;
-}
-
-.link:hover {
-    opacity: 0.45;
-}
-
-.link:focus-visible {
-    outline: 1px solid;
-    outline-offset: 3px;
 }
 
 /* ---------- Phones: six columns, picture 1–2, text 3–6 ---------- */
@@ -155,12 +129,11 @@ li {
     li {
         grid-template-columns: repeat(6, minmax(0, 1fr));
         column-gap: 12px;
-        grid-template-rows: auto 1fr auto;
+        grid-template-rows: auto 1fr;
     }
 
     .pic { align-self: start; }
     .num { grid-column: 3 / span 2; grid-row: 1; margin-bottom: 0.6em; }
-    .year { grid-column: 5 / span 2; grid-row: 1; justify-self: end; align-self: start; }
+    .year { grid-column: 5 / span 2; grid-row: 1; justify-self: end; }
     .text { grid-column: 3 / -1; grid-row: 2; }
-    .link { grid-column: 3 / -1; grid-row: 3; justify-self: start; margin-top: 0.6em; font-size: 1.25em; }
 }

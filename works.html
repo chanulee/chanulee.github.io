@@ -37,7 +37,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 <div class="pic">{% if work.image %}<img src="{{ work.image | replace: '/works/', '/works/large/' }}" width="840" height="640" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
-                    <h2>{{ work.name | escape }}</h2>
+                    <h2>{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</h2>
                     {%- if work.about %}
                     <p>{{ work.about | escape }}</p>
                     {%- endif %}
@@ -50,9 +50,6 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
 {%- endfor %}
                 </div>
                 <p class="year">{{ work.year | default: work.status | escape }}</p>
-                {%- if work.url %}
-                <a class="link" href="{{ work.url }}" aria-label="{{ work.link | default: "View project" | escape }}: {{ work.name | escape }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.link | default: "View project" | escape }}</a>
-                {%- endif %}
             </li>
             {%- endfor %}
         </ol>
