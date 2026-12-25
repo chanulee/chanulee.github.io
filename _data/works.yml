@@ -187,10 +187,10 @@
   with: ["Imperial College London", "RCA"]
   image: /resources/works/synapse.avif
 
-- name: "Digital Doubles"
+- name: "Levels of Digital Doubles"
   about: "Conference presentation"
   year: "2025"
-  at: "Cambridge"
+  at: ["CHIA Early Career Conference", "University of Cambridge"]
 
 - name: "On-Site Mentoring"
   about: "Mentor"
