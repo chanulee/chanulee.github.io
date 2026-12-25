@@ -365,10 +365,20 @@
     Engadget: https://www.engadget.com/lgs-latest-gram-laptops-are-predictably-stuffed-with-ai-features-163910204.html
     LG Newsroom: https://www.lg.com/global/newsroom/news/media-entertainment-solution/lg-gram-pro-boasts-ultra-slim-light-weight-design-and-powerful-performance-with-ai/
   about: "R&D for AI features and roadmap on laptop OS. Part of the AI and UX went into the gram Link app"
-  year: "2023"
+  year: "2023–2024"
   with: ["LG Electronics", "Sogang University"]
   keywords: [Human-AI Interaction, Product, Interface]
   image: /resources/works/lg-ai-os.avif
+
+- name: "Never Tell the Trick"
+  featured: true
+  url: "https://arxiv.org/abs/2403.01594"
+  link: "Paper"
+  about: "Research on immersive XR system and solarpunk immersive media art"
+  year: "2024"
+  with: ["Imperial College London", "Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea", "Brian Impact Foundation", "MODULABS"]
+  keywords: [Futures, Research, XR, Media Art]
+  image: /resources/works/never-tell-the-trick.avif
 
 - name: "sketchrotom"
   about: "AI-powered sketchbook"
@@ -377,19 +387,9 @@
   keywords: [Human-AI Interaction, Product]
   image: /resources/works/sketchrotom.avif
 
-- name: "Never Tell the Trick"
-  featured: true
-  url: "https://arxiv.org/abs/2403.01594"
-  link: "Paper"
-  about: "Research on immersive XR system and solarpunk immersive media art"
-  year: "2023"
-  with: ["Imperial College London", "Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea", "Brian Impact Foundation", "MODULABS"]
-  keywords: [Futures, Research, XR, Media Art]
-  image: /resources/works/never-tell-the-trick.avif
-
 - name: "Sunny Day"
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
-  year: "2023"
+  year: "2022–2023"
   with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
   keywords: [Futures, Design Fiction, Research, XR, Media Art]
   image: /resources/works/sunny-day.avif
@@ -429,7 +429,7 @@
   featured: true
   url: "https://gatheringmoss.art/artworks/illogical-love/"
   about: "Research on a coastal, personal data centre for data, people and non-humans"
-  year: "2022"
+  year: "2021–2022"
   with: ["British Council", "Art Center Nabi"]
   keywords: [Futures, Research, Speculative Design, Media Art, Society, Data]
   image: /resources/works/illogical-love.avif
@@ -457,19 +457,19 @@
   keywords: [Web]
   image: /resources/works/atc21-space.avif
 
+- name: "CUBE"
+  about: "R&D for multi-modal interfaces for self-driving scenarios"
+  year: "2021"
+  with: ["ETRI", "Sogang University"]
+  keywords: [Futures, Research, Interface]
+  image: /resources/works/cube.avif
+
 - name: "human.inthe.loop"
   about: "Media artwork on how AI will change labour and society"
   year: "2020"
   with: ["Art Center Nabi"]
   keywords: [Human-AI Interaction, Media Art, Society, Data]
   image: /resources/works/human-inthe-loop.avif
-
-- name: "CUBE"
-  about: "R&D for multi-modal interfaces for self-driving scenarios"
-  year: "2020"
-  with: ["ETRI", "Sogang University"]
-  keywords: [Futures, Research, Interface]
-  image: /resources/works/cube.avif
 
 - name: "Black Light"
   url: "https://100films100posters.com/posters"
@@ -489,6 +489,14 @@
   with: ["Monthly DESIGN"]
   keywords: [Web, Creative Coding]
 
+- name: "When I Was the Most Beautiful"
+  about: "Poster design for the MBC drama"
+  year: "2020"
+  with: ["MBC", "Studio Offbeat"]
+  keywords: [Visual Language]
+  image: /resources/works/when-i-was-the-most-beautiful.avif
+  inset: true
+
 - name: "Dept. of Web & Land Property"
   featured: true
   about: "Fictional ministry that governs the web as a limited resource, like land"
@@ -506,11 +514,3 @@
   with: ["Studio Offbeat"]
   keywords: [Web, Visual Language]
   image: /resources/works/ohgnus.avif
-
-- name: "When I Was the Most Beautiful"
-  about: "Poster design for the MBC drama"
-  year: "2019"
-  with: ["MBC", "Studio Offbeat"]
-  keywords: [Visual Language]
-  image: /resources/works/when-i-was-the-most-beautiful.avif
-  inset: true
