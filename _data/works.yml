@@ -24,6 +24,7 @@
 #           in resources/works/. The page fills the frame with it and centres it
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
+#   logo    a white SVG logo on black, for a work without a picture
 
 - name: "OpenPlayer"
   featured: true
@@ -228,6 +229,7 @@
   year: "2025"
   with: ["OpenAI", "Imperial College London", "RCA"]
   keywords: [Futures, Human-AI Interaction, Research, Interface]
+  logo: /resources/works/logo-openai.svg
 
 - name: "Designing for Cognitive Inclusion"
   url: /thoughts/designing-for-cognitive-inclusion/
@@ -242,6 +244,7 @@
   year: "2025"
   with: ["Meta", "RCA"]
   keywords: [Human-AI Interaction, Research, XR, Agency]
+  logo: /resources/works/logo-meta.svg
 
 - name: "Aura"
   featured: true
@@ -336,12 +339,14 @@
   year: "2024"
   with: ["Snap Inc."]
   keywords: [XR, Senses]
+  logo: /resources/works/logo-snap.svg
 
 - name: "OPPO Centre"
   about: "Personal AI cloud enabling privacy and re-use of old phones"
   year: "2024"
   with: ["OPPO"]
   keywords: [Human-AI Interaction, Hardware, Personal AI, Agency, Product]
+  logo: /resources/works/logo-oppo.svg
 
 - name: "Digital Renaissance Manifesto"
   url: /thoughts/digital-renaissance-manifesto/
