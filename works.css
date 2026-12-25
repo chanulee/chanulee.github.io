@@ -2,17 +2,26 @@
    proportions as the text grows on wide screens. */
 
 @font-face {
-    font-family: 'ABC Favorit';
-    src: url('fonts/ABCFavoritHangul-Regular.woff2') format('woff2');
+    font-family: 'ABC Areal Semi Mono';
+    src: url('fonts/ABCArealSemiMono-Regular.woff2') format('woff2');
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'ABC Favorit';
+    font-family: 'ABC Areal Semi Mono';
+    src: url('fonts/ABCArealSemiMono-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+/* Korean text, as on the landing page. */
+@font-face {
+    font-family: 'ABC Favorit Hangul';
     src: url('fonts/ABCFavoritHangul-Medium.woff2') format('woff2');
     font-weight: 500;
     font-display: swap;
+    unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
 }
 
 * {
@@ -28,7 +37,7 @@ html {
 
 body {
     padding: 0.7em 0.7em 4em;
-    font: 500 clamp(12px, 0.83vw, 20px)/1.25 'ABC Favorit', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font: 500 clamp(12px, 0.83vw, 20px)/1.25 'ABC Areal Semi Mono', 'ABC Favorit Hangul', ui-monospace, 'SF Mono', Menlo, monospace;
     color: #111;
     -webkit-font-smoothing: antialiased;
 }
@@ -97,9 +106,8 @@ tbody {
     display: block;
 }
 
-/* Seven equal columns; the description takes two. The dot sits over the end of the last. */
+/* Seven equal columns; the description takes two. */
 tr {
-    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) repeat(3, minmax(0, 1fr));
     border-bottom: 1px solid #dcdcdc;
@@ -148,27 +156,6 @@ tbody td {
     color: inherit;
 }
 
-tr .dot {
-    position: absolute;
-    top: 0;
-    right: 0;
-    padding-right: 0;
-}
-
-.dot i {
-    display: block;
-    width: 0.65em;
-    height: 0.65em;
-    margin-top: 0.3em;
-    border-radius: 50%;
-    background: #e6e6e6;
-}
-
-thead .dot i {
-    border: 1px solid #777;
-    background: none;
-}
-
 /* ---------- Phones and narrow windows: each row stacks beside its picture ---------- */
 
 @media (max-width: 767px) {
@@ -197,11 +184,10 @@ thead .dot i {
     .thumb { grid-column: 1; grid-row: 1 / span 4; }
     .num > span:last-child { grid-column: 2; grid-row: 1; }
     .project { grid-column: 3; grid-row: 1; }
-    .year { grid-column: 4; grid-row: 1; padding: 0 1.4em 0 0.75em; justify-self: end; }
+    .year { grid-column: 4; grid-row: 1; padding-left: 0.75em; justify-self: end; }
     .about { grid-column: 3 / -1; grid-row: 2; }
     .with { grid-column: 3; grid-row: 3; color: #757575; }
     .status { grid-column: 4; grid-row: 3; align-self: end; justify-self: end; }
-    tr .dot { top: 0.7em; }
 }
 
 @media (max-width: 359px) {

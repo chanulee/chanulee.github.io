@@ -24,7 +24,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
     <meta property="og:description" content="{{ page.description | escape }}">
     <meta property="og:image" content="{{ site.url }}/resources/chanwoo.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preload" href="/fonts/ABCFavoritHangul-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ABCArealSemiMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/works.css">
 </head>
 <body>
@@ -51,7 +51,6 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     <th role="columnheader">Year</th>
                     <th role="columnheader">With</th>
                     <th role="columnheader">Status</th>
-                    <td role="cell" class="dot" aria-hidden="true"><i></i></td>
                 </tr>
             </thead>
             <tbody role="rowgroup">
@@ -63,7 +62,6 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     <td role="cell" class="year">{{ work.year | escape }}</td>
                     <td role="cell" class="with">{% for name in work.with %}<span>{{ name | escape }}</span>{% endfor %}</td>
                     <td role="cell" class="status{% if work.status == 'Ongoing' %} is-ongoing{% endif %}">{{ work.status | default: 'Archived' | escape }}</td>
-                    <td role="cell" class="dot" aria-hidden="true"><i{% if work.color %} style="background:{{ work.color }}"{% endif %}></i></td>
                 </tr>
                 {%- endfor %}
             </tbody>
