@@ -27,14 +27,16 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="/fonts/ABCArealSemiMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/works.css">
+    <noscript><style>li[hidden] { display: grid; }</style></noscript>
 </head>
 <body>
     <main>
         {%- assign years = site.data.works | map: "year" | join: "–" | split: "–" | uniq | sort | reverse %}
+        {%- assign featured = site.data.works | where: "featured", true %}
         <header>
             <div class="title">
-                <h1>Chanwoo Lee<br>Works, <button type="button" id="view" aria-label="Showing the full list">full list</button></h1>
-                <p id="count" role="status">[{{ site.data.works.size }}]</p>
+                <h1>Chanwoo Lee<br>Works, <button type="button" id="view" aria-label="Showing featured works">featured</button></h1>
+                <p id="count" role="status">[{{ featured.size }}/{{ site.data.works.size }}]</p>
             </div>
             <div class="keywords" role="group" aria-label="Filter by keyword">
                 {%- for keyword in site.data.keywords %}
@@ -47,9 +49,9 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 {%- endfor %}
             </div>
         </header>
-        <ol>
+        <ol class="featured">
             {%- for work in site.data.works %}
-            <li{% if work.featured %} data-featured{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
+            <li{% if work.featured %} data-featured{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
                 <div class="pic{% if work.inset %} inset{% endif %}">{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% endif %}</div>
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
@@ -84,26 +86,42 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             {%- endfor %}
         </ol>
     </main>
+    <footer>
+        <p><a href="/">Chanwoo Lee</a></p>
+        <button type="button" id="other">See the full list [{{ site.data.works.size }}]</button>
+        <p class="contact">
+            <a href="https://www.linkedin.com/in/chanulee/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://instagram.com/chnwlee" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://github.com/chanulee" target="_blank" rel="noopener">GitHub</a>
+            <a href="mailto:hello@chanwoolee.com">Email</a>
+        </p>
+    </footer>
     <script>
         // One keyword or year at a time; pressing it again shows everything.
-        // "full list" in the title switches to the works marked
-        // "featured: true" in _data/works.yml, and back.
+        // The page opens on the works marked "featured: true" in
+        // _data/works.yml. The word in the title and the button in the footer
+        // switch to the full list, and back.
         const list = document.querySelector('ol');
         const rows = [...list.children];
         const filters = [...document.querySelectorAll('.keywords button, .years button')];
         const view = document.getElementById('view');
+        const other = document.getElementById('other');
+        const total = rows.filter(row => 'featured' in row.dataset).length;
         const count = document.getElementById('count');
         const pressed = () => filters.find(button => button.getAttribute('aria-pressed') === 'true');
-        let featured = false;
+        let featured = true;
+        let toTop = false;
         let timer;
 
         function show() {
             const word = pressed()?.textContent;
-            const listed = rows.filter(row => !featured || 'featured' in row.dataset);
-            const shown = listed.filter(row => !word || row.dataset.keywords.split(',').includes(word));
+            const shown = rows.filter(row => (!featured || 'featured' in row.dataset)
+                && (!word || row.dataset.keywords.split(',').includes(word)));
             rows.forEach(row => { row.hidden = !shown.includes(row); });
             list.classList.toggle('featured', featured);
-            count.textContent = word ? `[${shown.length}/${listed.length}]` : `[${listed.length}]`;
+            count.textContent = shown.length < rows.length ? `[${shown.length}/${rows.length}]` : `[${rows.length}]`;
+            if (toTop) scrollTo(0, 0);
+            toTop = false;
             list.classList.remove('changing');
         }
 
@@ -125,11 +143,19 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 more.setAttribute('aria-expanded', row.classList.toggle('open'));
             });
         });
-        view.addEventListener('click', () => {
+        function turn() {
             featured = !featured;
             view.textContent = featured ? 'featured' : 'full list';
             view.setAttribute('aria-label', featured ? 'Showing featured works' : 'Showing the full list');
+            other.textContent = featured ? `See the full list [${rows.length}]` : `See featured works [${total}]`;
             change();
+        }
+        view.addEventListener('click', turn);
+        // From the footer, the other list starts at its top.
+        other.addEventListener('click', () => {
+            toTop = true;
+            view.focus({ preventScroll: true });
+            turn();
         });
     </script>
     {% include analytics.html %}

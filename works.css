@@ -56,6 +56,7 @@ ol.changing {
 /* Ten equal columns with a gutter between them: number 1–2, text 3–6, year 7,
    link 8, picture 9–10. Everything starts at the picture's top edge. */
 header,
+footer,
 li {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -217,6 +218,50 @@ header button[aria-pressed="true"] {
     }
 }
 
+/* The end of the page, on the same columns: home, the other list, contact. */
+footer {
+    margin-top: 7em;
+    text-transform: uppercase;
+}
+
+footer p:first-child { grid-column: 1 / span 2; }
+#other { grid-column: 3 / span 4; }
+.contact { grid-column: 8 / -1; }
+
+footer a,
+#other {
+    justify-self: start;
+    align-self: start;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    text-transform: inherit;
+    cursor: pointer;
+    transition: opacity 0.4s ease, color 0.4s ease;
+}
+
+footer a:focus-visible,
+#other:focus-visible {
+    opacity: 0.45;
+}
+
+@media (hover: hover) {
+    footer a:hover,
+    #other:hover {
+        opacity: 0.45;
+    }
+}
+
+.contact a {
+    display: block;
+    width: fit-content;
+    color: #6b7178;
+}
+
 /* ---------- Phones: six columns ----------
    Full list: one line a work, number 1, title 2–5, year 6. Pressing a line
    opens the description, partners, links and picture under it.
@@ -233,6 +278,7 @@ header button[aria-pressed="true"] {
     }
 
     header,
+    footer,
     li {
         grid-template-columns: repeat(6, minmax(0, 1fr));
         column-gap: 12px;
@@ -273,6 +319,30 @@ header button[aria-pressed="true"] {
 
     #view {
         margin: -0.6em 0;
+    }
+
+    footer {
+        row-gap: 28px;
+        margin-top: 28px;
+    }
+
+    /* The button first, right after the last work. */
+    #other {
+        grid-column: 2 / -1;
+        grid-row: 1;
+        padding: 0.6em 0;
+    }
+
+    footer p:first-child { grid-column: 1 / span 3; }
+
+    .contact {
+        grid-column: 4 / -1;
+        justify-self: end;
+        margin-top: -0.3em;
+    }
+
+    .contact a {
+        padding: 0.3em 0;
     }
 
     li {
