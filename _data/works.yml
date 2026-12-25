@@ -1,0 +1,220 @@
+# WORKS — the table at /works/.
+#
+# To add one: copy a block, paste it at the TOP, edit, commit.
+# Newest first. Numbers (W1, W2 ...) are counted from the bottom, so they
+# never change when a new work is added at the top.
+#
+# Only "name" is required:
+#   url     makes the name a link
+#   about   one line
+#   year    free text, in quotes
+#   with    one or more names, one per line in the table
+#   status  "Ongoing" is black; anything else is grey. Left out: Archived
+#   image   square picture, about 280 x 280, in resources/works/
+#   color   the dot at the end of the row
+
+- name: "Innovation Project"
+  about: "Future of Personal AI"
+  with: ["Lovelace Research", "Map Project Office"]
+  status: Ongoing
+
+- name: "Information Gardening"
+  about: "Research on new mental model for the agentic AI age"
+  with: ["Imperial College", "RCA"]
+  status: Ongoing
+  image: /resources/works/information-gardening.webp
+  color: "#273dff"
+
+- name: "Levels of Digital Doubles"
+  about: "Research on digital doubles"
+  with: ["MODEM"]
+  status: Ongoing
+
+- name: "Pleasant Friction"
+  about: "Designing XR interaction for affirming agency"
+  year: "2025"
+  with: ["Meta", "RCA"]
+
+- name: "Neuro-AI wearable"
+  about: "Neuro-AI wearable startup"
+  year: "2024–2025"
+  with: ["Voyage"]
+  image: /resources/works/neuro-ai-wearable.webp
+  color: "#e3320d"
+
+- name: "Synapse"
+  about: "Research on new mental model for the agentic AI age"
+  year: "2025"
+  with: ["Imperial College", "RCA"]
+  image: /resources/works/synapse.webp
+  color: "#a4652d"
+
+- name: "OpenSimples"
+  url: "https://opensimples.github.io/"
+  year: "2025"
+  with: ["Lovelace Research"]
+
+- name: "Cupidastic"
+  about: "Creative coding"
+  year: "2025"
+  with: ["RCA Design Futures"]
+
+- name: "coreOllama"
+  url: "https://github.com/chanulee/coreOllama"
+  about: "Lightweight, simple and open-sourced UI for local LLM"
+  year: "2025"
+  with: ["Lovelace Research"]
+
+- name: "TwelveLabs"
+  about: "Translating technology into metaphor and visual"
+  year: "2024"
+  with: ["Pentagram"]
+  image: /resources/works/twelvelabs.webp
+  color: "#865230"
+
+- name: "Digital Double"
+  about: "Future scenario research on Digital Doubles"
+  year: "2024"
+  with: ["MODEM"]
+  image: /resources/works/digital-double.webp
+  color: "#2b2b2b"
+
+- name: "LLM-RecSys Hybrid System"
+  about: "Research on LLM-RecSys hybrid system"
+  year: "2024"
+  with: ["RCA CSRC"]
+  image: /resources/works/llm-recsys-hybrid-system.webp
+  color: "#cbd0ce"
+
+- name: "Sensory Misalignment"
+  about: "Questioning reality and augmented one - by mismatching multimodality"
+  year: "2024"
+  with: ["Snap Inc."]
+  image: /resources/works/sensory-misalignment.webp
+  color: "#36393b"
+
+- name: "OPPO Centre"
+  about: "Personal AI cloud enabling privacy and re-use of old phones"
+  year: "2024"
+  with: ["OPPO"]
+  image: /resources/works/oppo-centre.webp
+  color: "#e11111"
+
+- name: "AI Sphere"
+  about: "Feeling text generation for AI literacy"
+  year: "2024"
+  with: ["Huawei HMI lab"]
+  image: /resources/works/ai-sphere.webp
+  color: "#d4ae74"
+
+- name: "LG AI OS"
+  about: "R&D for AI features and roadmap on laptop OS"
+  year: "2023"
+  with: ["LG Electronics"]
+  image: /resources/works/lg-ai-os.webp
+  color: "#fe4d54"
+
+- name: "sketchrotom"
+  about: "AI-powered sketchbook"
+  year: "2023"
+  with: ["Lovelace Research"]
+
+- name: "Never Tell the Trick"
+  about: "Research on immersive XR system and solarpunk immersive media art"
+  year: "2023"
+  with: ["Imperial", "SGU", "NRF"]
+
+- name: "Sunny Day"
+  about: "Research on immersive XR system and solarpunk immersive media art"
+  year: "2023"
+  with: ["Lifestyle Media Group (SGU)", "NRF"]
+  image: /resources/works/sunny-day.webp
+  color: "#a39054"
+
+- name: "Virtual Acoustic Datasets"
+  url: "https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&dataSetSn=71354"
+  about: "R&D for virtual acoustic datasets"
+  year: "2022"
+  with: ["NIA", "MALer Lab (SGU)", "KAIST"]
+  image: /resources/works/virtual-acoustic-datasets.webp
+  color: "#260096"
+
+- name: "creative.sogang.ac.kr"
+  url: "https://creative.sogang.ac.kr"
+  about: "Interactive web and graphic poster"
+  year: "2022"
+  with: ["Sogang University"]
+
+- name: "Yeemock gallery"
+  about: "Website for Yeemock gallery"
+  year: "2022"
+  with: ["Superbloom"]
+
+- name: "ETNAH NFT marketplace"
+  about: "UIUX for NFT marketplace"
+  year: "2022"
+  with: ["Superbloom", "Gallery Hyundai", "Altava"]
+
+- name: "Illogical Love"
+  year: "2022"
+  with: ["British Council"]
+  image: /resources/works/illogical-love.webp
+  color: "#0d479c"
+
+- name: "X: art & technology 10th anniversary film"
+  about: "Producer"
+  year: "2021"
+  with: ["Sogang University"]
+
+- name: "atc21.space"
+  about: "Virtual venue for art & technology conference"
+  year: "2021"
+  with: ["Sogang University"]
+
+- name: "human.inthe.loop"
+  year: "2020"
+  with: ["Nabi AI Lab"]
+  image: /resources/works/human-inthe-loop.webp
+  color: "#0570d4"
+
+- name: "CUBE"
+  about: "R&D for multi-modal interfaces for self-driving scenarios"
+  year: "2020"
+  with: ["ETRI"]
+  image: /resources/works/cube.webp
+  color: "#a2a2ac"
+
+- name: "NFT Layer Authentication"
+  url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113898"
+  about: "Research on NFT creator authentication with layer information"
+  year: "2020"
+  with: ["BaSE Lab (SGU)"]
+
+- name: "Black Light"
+  url: "https://100films100posters.com/posters"
+  about: "Interactive web and graphic poster"
+  year: "2020"
+  with: ["JIFF 100FILMS100POSTERS"]
+
+- name: "Knowledgesmith"
+  about: "Interactive game for infoworking information"
+  year: "2020"
+  with: ["Self-Initiated"]
+
+- name: "Generation-Z"
+  about: "Interactive web and graphic poster"
+  year: "2020"
+  with: ["Monthly DESIGN"]
+
+- name: "Dept. of Web & Land Property"
+  about: "Research on immersive XR system and solarpunk immersive media art"
+  year: "2019"
+  with: ["Ministry of Science and ICT"]
+
+- name: "ohgnus brand and website"
+  year: "2019"
+  with: ["Superbloom"]
+
+- name: "MBC DRAMA"
+  year: "2019"
+  with: ["MBC"]
