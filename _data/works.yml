@@ -20,7 +20,7 @@
 #   keywords  the filter at the top of the page. The words and their order
 #             are in _data/keywords.yml; use only those
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
-#   image   one AVIF of any shape, uncropped, 840 or more wide (lovelace-research.com/tools/avif),
+#   image   one AVIF of any shape, uncropped, 1500 to 2400 on the long side,
 #           in resources/works/. The page fills the frame with it and centres it
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
@@ -266,6 +266,7 @@
   year: "2025"
   at: "University of Cambridge CHIA Early Career Conference"
   keywords: [Futures, Digital Doubles, Research, Talk]
+  image: /resources/works/levels-of-digital-doubles.avif
 
 - name: "On-Site Mentoring"
   about: "Mentor"
