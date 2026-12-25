@@ -45,7 +45,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 </div>
                 <p class="year">{{ work.year | default: work.status | escape }}</p>
                 {%- if work.url %}
-                <a class="link" href="{{ work.url }}" aria-label="View project: {{ work.name | escape }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.link | default: "View project" | escape }}</a>
+                <a class="link" href="{{ work.url }}" aria-label="{{ work.link | default: "View project" | escape }}: {{ work.name | escape }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.link | default: "View project" | escape }}</a>
                 {%- endif %}
             </li>
             {%- endfor %}
