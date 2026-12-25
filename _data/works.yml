@@ -474,10 +474,12 @@
 
 - name: "Black Light"
   url: "https://100films100posters.com/posters"
-  about: "Poster and interactive website"
+  about: "Film poster for Jeonju International Film Festival"
   year: "2020"
   with: ["JIFF 100FILMS100POSTERS"]
-  keywords: [Web, Creative Coding]
+  keywords: [Visual Language]
+  image: /resources/works/black-light.avif
+  inset: true
 
 - name: "Knowledgesmith"
   about: "Interactive game for infoworking information"
