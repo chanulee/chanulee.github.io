@@ -28,6 +28,11 @@
   year: "2026"
   with: ["Hyundai Motor CMK Foundation"]
 
+- name: "On-Site Mentoring"
+  about: "Mentor"
+  year: "2025–2026"
+  at: "Sogang University"
+
 - name: "AI Event Horizon 2027"
   url: /thoughts/ai-event-horizon-2027/
   about: "Essay on the social structure to redesign before the singularity"
@@ -38,12 +43,25 @@
   year: "2025–2026"
   at: ["Information Science and Culture", "Seoul National University"]
 
+- name: "Agenthon"
+  about: "Mentor"
+  year: "2026"
+  with: ["Microsoft Korea"]
+
 - name: "LLLounge Seoul: Human in the Making"
   url: "https://lllounge-seoul.com"
   about: "Exhibition, talks and workshops on humanity in the age of AI"
   year: "2026"
   with: ["Seoul AI Hub", "SNU Institute for Culture and Arts"]
   image: /resources/works/lllounge-seoul-human-in-the-making.avif
+
+- name: "Processing Community Day Seoul"
+  about: "Keynote speaker"
+  year: "2026"
+
+- name: "Guest Talk"
+  year: "2026"
+  at: "Peter & Paul"
 
 - name: "Neural Aesthetics"
   about: "Industry–academia project"
