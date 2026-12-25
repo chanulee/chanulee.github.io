@@ -1,0 +1,152 @@
+/* /works/2/ only. Sizes are in em of the body text, so the page keeps its
+   proportions as the text grows on wide screens. */
+
+@font-face {
+    font-family: 'ABC Areal Semi Mono';
+    src: url('fonts/ABCArealSemiMono-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* Korean text, as on the landing page. */
+@font-face {
+    font-family: 'ABC Favorit Hangul';
+    src: url('fonts/ABCFavoritHangul-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background: #fafaf0;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    padding: 1.65em;
+    font: 400 clamp(12px, 0.97vw, 22px)/1.15 'ABC Areal Semi Mono', 'ABC Favorit Hangul', ui-monospace, 'SF Mono', Menlo, monospace;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* The design has no visible title; this one is for screen readers and search. */
+h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+h2 {
+    font: inherit;
+}
+
+ol {
+    display: grid;
+    gap: 2.35em;
+    list-style: none;
+}
+
+/* Picture, number, text, link. Everything stands on the picture's bottom edge,
+   and the number lines up with the first line of the title. */
+li {
+    display: grid;
+    grid-template-columns: 18.4% 6.9% 16.7% minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto auto;
+}
+
+.pic {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    aspect-ratio: 21 / 16;
+    background: #ecece1;
+}
+
+.pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.num,
+.year {
+    grid-column: 3;
+}
+
+.num {
+    grid-row: 2;
+}
+
+.year {
+    grid-row: 3;
+    align-self: end;
+}
+
+.text {
+    grid-column: 4;
+    grid-row: 2 / span 2;
+    max-width: 30em;
+    text-wrap: balance;
+    text-transform: uppercase;
+}
+
+.num,
+.year {
+    text-transform: uppercase;
+}
+
+.with {
+    margin-top: 1.2em;
+}
+
+.link {
+    grid-column: 5;
+    grid-row: 1 / -1;
+    align-self: end;
+    border-bottom: 1px solid;
+    font-size: 1.55em;
+    line-height: 1.2;
+    color: inherit;
+    text-decoration: none;
+}
+
+.link:hover {
+    border-color: transparent;
+}
+
+.link:focus-visible {
+    outline: 1px solid;
+    outline-offset: 3px;
+}
+
+/* ---------- Phones: smaller picture, text beside it ---------- */
+
+@media (max-width: 767px) {
+    body {
+        padding: 12px;
+    }
+
+    ol {
+        gap: 20px;
+    }
+
+    li {
+        grid-template-columns: 34% 12px minmax(0, 1fr) auto;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .pic { align-self: start; }
+    .num { grid-column: 3; grid-row: 1; margin-bottom: 0.6em; }
+    .year { grid-column: 4; grid-row: 1; align-self: start; }
+    .text { grid-column: 3 / -1; grid-row: 2; }
+    .link { grid-column: 3 / -1; grid-row: 3; justify-self: start; margin-top: 0.6em; font-size: 1.25em; }
+}

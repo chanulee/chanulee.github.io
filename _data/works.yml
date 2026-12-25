@@ -10,7 +10,8 @@
 #   year    free text, in quotes
 #   with    one or more names, one per line in the table
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
-#   image   square AVIF, about 280 x 280 (lovelace-research.com/tools/avif), in resources/works/
+#   image   square AVIF, about 280 x 280 (lovelace-research.com/tools/avif), in resources/works/;
+#           an 840 x 640 one under the same name in resources/works/large/ is for /works/2/
 
 - name: "Innovation Project"
   about: "Future of Personal AI"
