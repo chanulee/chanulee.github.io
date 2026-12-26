@@ -199,7 +199,7 @@ header button[aria-pressed="true"] {
     display: none;
 }
 
-/* Then the picture comes into focus over it, the middle a little ahead of the
+/* Then the picture comes into focus over it, the middle ahead of the
    edges. The mask fades out over its whole width, so no circle shows. */
 .pic img {
     position: relative;
@@ -213,7 +213,7 @@ header button[aria-pressed="true"] {
     --focus: radial-gradient(closest-side, #000 20%, rgb(0 0 0 / 0.74) 40%, rgb(0 0 0 / 0.34) 62%, rgb(0 0 0 / 0.09) 82%, transparent) center / 720% 720% no-repeat;
     -webkit-mask: var(--focus);
     mask: var(--focus);
-    animation: focus 1.4s cubic-bezier(0.33, 0, 0.2, 1);
+    animation: focus 0.75s cubic-bezier(0.25, 0, 0.3, 1), spread 1.6s linear;
 }
 
 .thumb .arriving {
@@ -227,8 +227,6 @@ header button[aria-pressed="true"] {
         opacity: 0;
         filter: blur(14px);
         transform: scale(1.03);
-        -webkit-mask-size: 160% 160%;
-        mask-size: 160% 160%;
     }
 
     60% { opacity: 1; }
@@ -236,6 +234,18 @@ header button[aria-pressed="true"] {
     to {
         filter: blur(0);
         transform: none;
+    }
+}
+
+@keyframes spread {
+    from {
+        -webkit-mask-size: 70% 70%;
+        mask-size: 70% 70%;
+    }
+
+    65% {
+        -webkit-mask-size: 260% 260%;
+        mask-size: 260% 260%;
     }
 }
 
@@ -251,6 +261,46 @@ header button[aria-pressed="true"] {
     height: 100%;
     object-fit: cover;
     object-position: center;
+}
+
+/* Several pictures: a button over the picture shows the next one, and the
+   number of the one on show stands under it. */
+.next {
+    display: flex;
+    align-items: flex-end;
+    grid-column: 9 / span 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    position: relative;
+    aspect-ratio: 21 / 16;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: #6b7178;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.next[hidden] {
+    display: none;
+}
+
+.next span {
+    transform: translateY(calc(100% + 0.4em));
+}
+
+.pic .over {
+    position: absolute;
+    inset: 0;
+    animation: turn 0.6s ease;
+}
+
+@keyframes turn {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+    }
 }
 
 /* A whole page or poster, uncropped, with the grey showing around it. */
@@ -544,6 +594,32 @@ footer a:focus-visible,
         grid-column: 2 / -1;
         grid-row: 3;
         margin-top: 14px;
+    }
+
+    /* Same place as the picture, above the button that opens the row. */
+    .next {
+        grid-column: 2 / -1;
+        grid-row: 3;
+        z-index: 2;
+        margin-top: 14px;
+    }
+
+    .featured .next {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin: 0;
+    }
+
+    .featured li:has(.next) .pic {
+        margin-bottom: 30px;
+    }
+
+    ol:not(.featured) li:has(.next):is(.open, .closing) .pic {
+        margin-bottom: 16px;
+    }
+
+    ol:not(.featured) li:not(.open, .closing) .next {
+        display: none;
     }
 
     li:is(.open, .closing) {

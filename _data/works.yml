@@ -25,6 +25,7 @@
 #           Optional: a copy about 170 wide under the same name in resources/works/small/,
 #           for a featured work's tiny picture in the phone's full list
 #           and a small blurred copy in blurs.yml, shown while the picture loads
+#   more    further pictures, one a line; pressing the picture shows the next
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
 #   logo    a black (#111) SVG logo, for a work without a picture
@@ -38,6 +39,16 @@
   by: "Lovelace Research"
   keywords: [Hardware, Product, Open Source]
   image: /resources/works/openplayer.avif
+  more:
+    - /resources/works/openplayer-2.avif
+    - /resources/works/openplayer-3.avif
+    - /resources/works/openplayer-4.avif
+    - /resources/works/openplayer-5.avif
+    - /resources/works/openplayer-6.avif
+    - /resources/works/openplayer-7.avif
+    - /resources/works/openplayer-8.avif
+    - /resources/works/openplayer-9.avif
+    - /resources/works/openplayer-10.avif
 
 - name: "ONSO AI Community Lead"
   featured: true
@@ -384,7 +395,7 @@
   link: "Paper"
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2024"
-  with: ["Imperial College London", "Sogang University Lifestyle Media Group", "National Research Foundation of Korea", "Brian Impact Foundation", "MODULABS"]
+  with: ["Imperial College London", "Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea", "Brian Impact Foundation", "MODULABS"]
   keywords: [Futures, Research, XR, Senses, Media Art]
   image: /resources/works/never-tell-the-trick.avif
 
@@ -398,7 +409,7 @@
 - name: "Sunny Day"
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2022–2023"
-  with: ["Sogang University Lifestyle Media Group", "National Research Foundation of Korea"]
+  with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
   keywords: [Futures, Design Fiction, Research, XR, Senses, Media Art]
   image: /resources/works/sunny-day.avif
 
@@ -407,7 +418,7 @@
   link: "Dataset"
   about: "R&D for virtual acoustic datasets"
   year: "2022"
-  with: ["NIA", "Sogang University MALer Lab", "KAIST"]
+  with: ["NIA", "Sogang Future Lab MALer Lab", "KAIST"]
   keywords: [Research]
 
 - name: "creative.sogang.ac.kr"
@@ -480,7 +491,7 @@
 - name: "CUBE"
   about: "R&D for multi-modal interfaces for self-driving scenarios"
   year: "2021"
-  with: ["ETRI", "Sogang University Lifestyle Media Group"]
+  with: ["ETRI", "Sogang Future Lab Lifestyle Media Group"]
   keywords: [Futures, Interface, Research, Senses]
   image: /resources/works/cube.avif
 
