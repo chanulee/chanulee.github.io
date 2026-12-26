@@ -689,6 +689,11 @@ footer a:focus-visible,
         display: none;
     }
 
+    /* An open row's frame has its picture's own shape, no taller than 3:4. */
+    ol:not(.featured) :is(.pic, .turns) {
+        aspect-ratio: max(0.75, var(--ratio, 1.3125));
+    }
+
     li:is(.open, .closing) {
         padding-bottom: 28px;
     }
