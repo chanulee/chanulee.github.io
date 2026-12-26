@@ -408,9 +408,9 @@
   year: "2024"
   with: ["MODEM"]
   keywords: [Personal AI, Futures, Society, Research, Humanism, Speculative Design]
-  image: /resources/works/digital-double/01.avif
+  image: /resources/works/digital-double/05.mp4
   more:
-    - /resources/works/digital-double/02.mp4
+    - /resources/works/digital-double/01.avif
     - /resources/works/digital-double/03.mp4
     - /resources/works/digital-double/04.mp4
 

@@ -66,7 +66,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 {%- comment %} The phone's full list: a featured work's small.avif, or the picture itself if there is none. {% endcomment %}
                 {%- assign picture = still | default: work.logo %}
                 {%- if work.featured and picture %}
-                {%- assign small = picture | replace: "/01.avif", "/small.avif" %}
+                {%- assign file = picture | split: "/" | last %}
+                {%- assign small = picture | replace: file, "small.avif" %}
                 {%- assign found = site.static_files | where: "path", small | first %}
                 <div class="thumb{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}"><img src="{% if found %}{{ small }}{% else %}{{ picture }}{% endif %}" alt="" loading="lazy"></div>
                 {%- endif %}
@@ -299,6 +300,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (!film.wanted) return;
                 el.classList.toggle('ready', film.warm);
                 el.classList.add('on');
+                el.parentElement.querySelector('.waiting-film')?.classList.remove('waiting-film');
             };
             el.className = 'film';
             el.tabIndex = -1;
@@ -357,7 +359,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             if (film) film.hear((typeof data === 'string' ? JSON.parse(data) : data).event);
         });
         // A work with several pictures: pressing the picture shows the next
-        // one, and after the last comes the first again.
+        // one, and after the last comes the first again. Over a video the marks
+        // leave after a moment, until the next press.
         // One small square stands for each picture, a triangle for a video; the
         // one on show is solid.
         document.querySelectorAll('.turns').forEach(turns => {
@@ -369,6 +372,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const still = i => pictures[i].split(' ')[0].replace('.mp4', '.avif');
             let at = 0;
             let inView = false;
+            let quiet;
             // The film on show plays; the one after it is made ready.
             function setFilms() {
                 if (calm.matches) return;
@@ -411,6 +415,9 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     setTimeout(() => img.classList.remove('waiting-film'), 5000);
                 }
                 dots.forEach((dot, i) => dot.classList.toggle('on', i === at));
+                clearTimeout(quiet);
+                turns.classList.remove('quiet');
+                if (films.has(at)) quiet = setTimeout(() => turns.classList.add('quiet'), 2000);
             }
             turns.hidden = false;
             turns.querySelector('.next').addEventListener('click', go);
