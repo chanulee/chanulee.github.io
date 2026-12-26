@@ -282,7 +282,16 @@ video.film {
 
 .film.on {
     opacity: 1;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.4s ease;
+}
+
+.film.ready {
+    transition: none;
+}
+
+.waiting-film {
+    filter: blur(14px);
+    transform: scale(1.15);
 }
 
 /* Several pictures: the right half of the picture is a button to the next one,
