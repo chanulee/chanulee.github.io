@@ -20,14 +20,18 @@
 #   keywords  the filter at the top of the page. The words and their order
 #             are in _data/keywords.yml; use only those
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
-#   image   one AVIF of any shape, uncropped, 1500 to 2400 on the long side,
-#           in resources/works/. The page fills the frame with it and centres it
-#           Optional: a copy about 170 wide under the same name in resources/works/small/,
-#           for a featured work's tiny picture in the phone's full list
-#           and a small blurred copy in blurs.yml, shown while the picture loads
+#   image   the first picture. Each work has its own folder, resources/works/NAME/:
+#             01.avif, 02.avif ...  what the page shows: whole, 1500 to 2400 on the long side
+#             small.avif            optional, about 170 wide: a featured work's tiny
+#                                   picture in the phone's full list
+#             original/             the files they were made from, same numbers
+#           Optional: a small blurred copy in blurs.yml, shown while the picture loads
 #   crop    which part of the image the frame shows, top to bottom: 0% the top,
 #           50% the middle (left out), 100% the bottom. The file stays whole
-#   more    further pictures, one a line; pressing the picture shows the next
+#   more    further pictures, one a line; pressing the picture shows the next.
+#           Video without sound, over and over:
+#             /resources/works/NAME/03.mp4, with its first frame beside it as 03.avif
+#             /resources/works/NAME/04.avif vimeo:123456789 1920x1080 (still, number, size)
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
 #   logo    a black (#111) SVG logo, for a work without a picture
@@ -40,27 +44,27 @@
   year: "2026"
   by: "Lovelace Research"
   keywords: [Hardware, Product, Open Source]
-  image: /resources/works/openplayer.avif
+  image: /resources/works/openplayer/01.avif
   crop: 58%
   more:
-    - /resources/works/openplayer-2.avif
-    - /resources/works/openplayer-11.avif
-    - /resources/works/openplayer-12.avif
-    - /resources/works/openplayer-3.avif
-    - /resources/works/openplayer-4.avif
-    - /resources/works/openplayer-5.avif
-    - /resources/works/openplayer-6.avif
-    - /resources/works/openplayer-7.avif
-    - /resources/works/openplayer-8.avif
-    - /resources/works/openplayer-9.avif
-    - /resources/works/openplayer-10.avif
+    - /resources/works/openplayer/02.avif
+    - /resources/works/openplayer/03.avif
+    - /resources/works/openplayer/04.avif
+    - /resources/works/openplayer/05.avif
+    - /resources/works/openplayer/06.avif
+    - /resources/works/openplayer/07.avif
+    - /resources/works/openplayer/08.avif
+    - /resources/works/openplayer/09.avif
+    - /resources/works/openplayer/10.avif
+    - /resources/works/openplayer/11.avif
+    - /resources/works/openplayer/12.avif
 
 - name: "ONSO AI Community Lead"
   featured: true
   year: "2026"
   with: ["Hyundai Motor CMK Foundation"]
   keywords: [Human-AI Interaction]
-  image: /resources/works/onso-ai-community-lead.avif
+  image: /resources/works/onso-ai-community-lead/01.avif
 
 - name: "Neural Aesthetics"
   featured: true
@@ -68,14 +72,14 @@
   year: "2026"
   with: ["Hanyang University ERICA College of Design"]
   keywords: [Neural Interfaces, Research, Visual Language, Creative Coding]
-  image: /resources/works/neural-aesthetics.avif
+  image: /resources/works/neural-aesthetics/01.avif
   more:
-    - /resources/works/neural-aesthetics-2.avif
-    - /resources/works/neural-aesthetics-3.avif
-    - /resources/works/neural-aesthetics-4.avif
-    - /resources/works/neural-aesthetics-5.avif
-    - /resources/works/neural-aesthetics-6.avif
-    - /resources/works/neural-aesthetics-7.avif
+    - /resources/works/neural-aesthetics/02.avif
+    - /resources/works/neural-aesthetics/03.avif
+    - /resources/works/neural-aesthetics/04.avif
+    - /resources/works/neural-aesthetics/05.avif
+    - /resources/works/neural-aesthetics/06.avif
+    - /resources/works/neural-aesthetics/07.avif
 
 - name: "AI Event Horizon 2027"
   url: /thoughts/ai-event-horizon-2027/
@@ -91,7 +95,7 @@
   year: "2026"
   with: ["Seoul AI Hub", "SNU Institute for Culture and Arts"]
   keywords: [Futures, Human-AI Interaction, Society, Humanism, Agency, Exhibition, Talk]
-  image: /resources/works/lllounge-seoul-human-in-the-making.avif
+  image: /resources/works/lllounge-seoul-human-in-the-making/01.avif
 
 - name: "Microsoft Korea Agenthon"
   featured: true
@@ -159,14 +163,13 @@
   year: "2026"
   with: ["Slanted"]
   keywords: [Futures, Human-AI Interaction, Society, Essay]
-  image: /resources/works/whats-next-in-seoul-design.avif
+  image: /resources/works/whats-next-in-seoul-design/01.avif
   more:
-    - /resources/works/whats-next-in-seoul-design-2.avif
-    - /resources/works/whats-next-in-seoul-design-3.avif
-    - /resources/works/whats-next-in-seoul-design-4.avif
-    - /resources/works/whats-next-in-seoul-design-5.avif
-    - /resources/works/whats-next-in-seoul-design-6.avif
-    - /resources/works/whats-next-in-seoul-design-7.avif
+    - /resources/works/whats-next-in-seoul-design/02.avif
+    - /resources/works/whats-next-in-seoul-design/03.avif
+    - /resources/works/whats-next-in-seoul-design/04.avif
+    - /resources/works/whats-next-in-seoul-design/05.avif
+    - /resources/works/whats-next-in-seoul-design/06.avif
 
 - name: "Creative R&D"
   featured: true
@@ -174,7 +177,7 @@
   year: "2026"
   at: "Milan Design Week"
   keywords: [Humanism, Talk, Creative Coding]
-  image: /resources/works/creative-rnd.avif
+  image: /resources/works/creative-rnd/01.avif
 
 - name: "Open Studio / Prototype"
   featured: true
@@ -182,7 +185,7 @@
   year: "2026"
   with: ["Layer/Ply", "Studio Edul"]
   keywords: [Humanism, Exhibition]
-  image: /resources/works/open-studio-prototype.avif
+  image: /resources/works/open-studio-prototype/01.avif
 
 - name: "Convergence Design 3"
   about: "Course, spring semester"
@@ -201,7 +204,9 @@
   year: "2026"
   by: "Lovelace Research"
   keywords: [Interface, Web]
-  image: /resources/works/chanwoolee-com.avif
+  image: /resources/works/chanwoolee-com/01.avif
+  more:
+    - /resources/works/chanwoolee-com/02.mp4
 
 - name: "Soft Gradient"
   url: "https://lovelace-research.com/tools/gradient"
@@ -209,20 +214,20 @@
   by: "Lovelace Research"
   year: "2026"
   keywords: [Web, Product, Visual Language, Creative Coding]
-  image: /resources/works/soft-gradient.avif
+  image: /resources/works/soft-gradient/01.avif
   more:
-    - /resources/works/soft-gradient-2.avif
-    - /resources/works/soft-gradient-3.avif
-    - /resources/works/soft-gradient-4.avif
+    - /resources/works/soft-gradient/02.avif
+    - /resources/works/soft-gradient/03.avif
+    - /resources/works/soft-gradient/04.avif
 
 - name: "BYOHW"
   about: "Build your own hardware. A ruler made as a printed circuit board"
   by: "Lovelace Research"
   year: "2026"
   keywords: [Hardware, Product]
-  image: /resources/works/byohw.avif
+  image: /resources/works/byohw/01.avif
   more:
-    - /resources/works/byohw-2.avif
+    - /resources/works/byohw/02.avif
 
 - name: "Cognitive Bloom"
   featured: true
@@ -236,17 +241,20 @@
   year: "2025"
   with: ["Map Project Office"]
   keywords: [Personal AI, Human-AI Interaction, Cognition, Hardware, Ritual, Humanism, Product]
-  image: /resources/works/cognitive-bloom.avif
+  image: /resources/works/cognitive-bloom/01.avif
   more:
-    - /resources/works/cognitive-bloom-2.avif
-    - /resources/works/cognitive-bloom-3.avif
-    - /resources/works/cognitive-bloom-4.avif
-    - /resources/works/cognitive-bloom-5.avif
-    - /resources/works/cognitive-bloom-6.avif
-    - /resources/works/cognitive-bloom-7.avif
-    - /resources/works/cognitive-bloom-8.avif
-    - /resources/works/cognitive-bloom-9.avif
-    - /resources/works/cognitive-bloom-10.avif
+    - /resources/works/cognitive-bloom/02.avif
+    - /resources/works/cognitive-bloom/03.avif vimeo:1129472004 1920x1920
+    - /resources/works/cognitive-bloom/04.avif
+    - /resources/works/cognitive-bloom/05.avif
+    - /resources/works/cognitive-bloom/06.avif
+    - /resources/works/cognitive-bloom/07.mp4
+    - /resources/works/cognitive-bloom/08.avif
+    - /resources/works/cognitive-bloom/09.avif
+    - /resources/works/cognitive-bloom/10.avif
+    - /resources/works/cognitive-bloom/11.avif
+    - /resources/works/cognitive-bloom/12.avif
+    - /resources/works/cognitive-bloom/13.avif vimeo:1129231071 1920x1080
 
 - name: "Design Engineer & Researcher"
   url: "https://design.co.kr/young-meet/133994/"
@@ -262,10 +270,11 @@
   year: "2025"
   at: "London Design Festival"
   keywords: [Interface, Hardware, XR, Senses, Exhibition]
-  image: /resources/works/tact-ring.avif
+  image: /resources/works/tact-ring/01.avif
   more:
-    - /resources/works/tact-ring-2.avif
-    - /resources/works/tact-ring-3.avif
+    - /resources/works/tact-ring/02.mp4
+    - /resources/works/tact-ring/03.avif
+    - /resources/works/tact-ring/04.avif
 
 - name: "Techno Mythicism"
   featured: true
@@ -274,9 +283,9 @@
   with: ["TaskTask"]
   at: "Saatchi Gallery"
   keywords: [Society, XR, Ritual, Senses, Media Art, Exhibition]
-  image: /resources/works/techno-mythicism.avif
+  image: /resources/works/techno-mythicism/01.avif
   more:
-    - /resources/works/techno-mythicism-2.avif
+    - /resources/works/techno-mythicism/02.avif
 
 - name: "Designing Beyond Conversational Interfaces"
   featured: true
@@ -284,7 +293,7 @@
   year: "2025"
   with: ["OpenAI", "Imperial College London", "RCA"]
   keywords: [Futures, Human-AI Interaction, Interface, Research]
-  logo: /resources/works/logo-openai.svg
+  logo: /resources/works/designing-beyond-conversational-interfaces/logo.svg
 
 - name: "Designing for Cognitive Inclusion"
   url: /thoughts/designing-for-cognitive-inclusion/
@@ -299,7 +308,7 @@
   year: "2025"
   with: ["Meta", "RCA"]
   keywords: [Human-AI Interaction, Interface, Research, XR, Humanism, Agency]
-  logo: /resources/works/logo-meta.svg
+  logo: /resources/works/pleasant-friction/logo.svg
 
 - name: "Aura"
   featured: true
@@ -307,18 +316,18 @@
   year: "2024–2025"
   with: ["Voyage", "Imperial College London", "RCA"]
   keywords: [Personal AI, Interface, Hardware, Neural Interfaces, Senses, Product]
-  image: /resources/works/aura.avif
+  image: /resources/works/aura/01.avif
   more:
-    - /resources/works/aura-2.avif
+    - /resources/works/aura/02.avif
 
 - name: "Synapse"
   about: "Research on new mental model for the agentic AI age"
   year: "2025"
   with: ["Imperial College London", "RCA"]
   keywords: [Personal AI, Human-AI Interaction, Cognition, Research]
-  image: /resources/works/synapse.avif
+  image: /resources/works/synapse/01.avif
   more:
-    - /resources/works/synapse-2.avif
+    - /resources/works/synapse/02.avif
 
 - name: "Levels of Digital Doubles"
   featured: true
@@ -328,7 +337,7 @@
   year: "2025"
   at: "University of Cambridge CHIA Early Career Conference"
   keywords: [Personal AI, Futures, Society, Cognition, Research, Speculative Design, Talk]
-  image: /resources/works/levels-of-digital-doubles.avif
+  image: /resources/works/levels-of-digital-doubles/01.avif
 
 - name: "On-Site Mentoring"
   about: "Mentor"
@@ -368,14 +377,26 @@
   year: "2024"
   with: ["Pentagram"]
   keywords: [Web, Visual Language]
-  image: /resources/works/twelvelabs.avif
+  image: /resources/works/twelvelabs/01.avif
   more:
-    - /resources/works/twelvelabs-2.avif
-    - /resources/works/twelvelabs-3.avif
-    - /resources/works/twelvelabs-4.avif
-    - /resources/works/twelvelabs-5.avif
-    - /resources/works/twelvelabs-6.avif
-    - /resources/works/twelvelabs-7.avif
+    - /resources/works/twelvelabs/02.avif vimeo:1075631649 1920x1080
+    - /resources/works/twelvelabs/03.avif
+    - /resources/works/twelvelabs/04.avif vimeo:1075632202 1920x1081
+    - /resources/works/twelvelabs/05.avif vimeo:1075679311 1920x1920
+    - /resources/works/twelvelabs/06.avif vimeo:1075631697 1920x1081
+    - /resources/works/twelvelabs/07.avif vimeo:1075632033 1920x1080
+    - /resources/works/twelvelabs/08.avif vimeo:1075632115 1920x1080
+    - /resources/works/twelvelabs/09.avif vimeo:1075629984 1920x1080
+    - /resources/works/twelvelabs/10.avif
+    - /resources/works/twelvelabs/11.avif
+    - /resources/works/twelvelabs/12.avif vimeo:1075632327 1920x1080
+    - /resources/works/twelvelabs/13.avif
+    - /resources/works/twelvelabs/14.avif vimeo:1075632644 1920x1920
+    - /resources/works/twelvelabs/15.avif vimeo:1075632817 1920x2565
+    - /resources/works/twelvelabs/16.avif vimeo:1075632870 1920x1081
+    - /resources/works/twelvelabs/17.avif vimeo:1075633352 1920x1080
+    - /resources/works/twelvelabs/18.avif
+    - /resources/works/twelvelabs/19.avif
 
 - name: "Digital Doubles"
   featured: true
@@ -384,9 +405,11 @@
   year: "2024"
   with: ["MODEM"]
   keywords: [Personal AI, Futures, Society, Research, Humanism, Speculative Design]
-  image: /resources/works/digital-double.avif
+  image: /resources/works/digital-double/01.avif
   more:
-    - /resources/works/digital-double-2.avif
+    - /resources/works/digital-double/02.mp4
+    - /resources/works/digital-double/03.mp4
+    - /resources/works/digital-double/04.mp4
 
 - name: "Design Framework for Responsible AI"
   about: "Building responsible AI into the product design process"
@@ -407,14 +430,14 @@
   year: "2024"
   with: ["Snap Inc."]
   keywords: [Cognition, XR, Senses]
-  logo: /resources/works/logo-snap.svg
+  logo: /resources/works/sensory-misalignment/logo.svg
 
 - name: "OPPO Centre"
   about: "Personal AI cloud enabling privacy and re-use of old phones"
   year: "2024"
   with: ["OPPO"]
   keywords: [Personal AI, Human-AI Interaction, Hardware, Agency, Product]
-  logo: /resources/works/logo-oppo.svg
+  logo: /resources/works/oppo-centre/logo.svg
 
 - name: "Digital Renaissance Manifesto"
   url: /thoughts/digital-renaissance-manifesto/
@@ -430,9 +453,10 @@
   year: "2024"
   with: ["Huawei HMI Lab", "Imperial College London Dyson School of Design Engineering"]
   keywords: [Human-AI Interaction, Interface, Hardware, Senses, Product]
-  image: /resources/works/ai-sphere.avif
+  image: /resources/works/ai-sphere/01.avif
   more:
-    - /resources/works/ai-sphere-2.avif
+    - /resources/works/ai-sphere/02.avif vimeo:937779402 1920x1536
+    - /resources/works/ai-sphere/03.avif
 
 - name: "LG AI OS"
   featured: true
@@ -443,9 +467,10 @@
   year: "2023–2024"
   with: ["LG Electronics", "Sogang University"]
   keywords: [Human-AI Interaction, Interface, Product]
-  image: /resources/works/lg-ai-os.avif
+  image: /resources/works/lg-ai-os/01.avif
   more:
-    - /resources/works/lg-ai-os-2.avif
+    - /resources/works/lg-ai-os/02.avif vimeo:935242486 1920x1080
+    - /resources/works/lg-ai-os/03.avif
 
 - name: "Never Tell the Trick"
   featured: true
@@ -455,30 +480,35 @@
   year: "2024"
   with: ["Imperial College London", "Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea", "Brian Impact Foundation", "MODULABS"]
   keywords: [Futures, Research, XR, Senses, Media Art]
-  image: /resources/works/never-tell-the-trick.avif
+  image: /resources/works/never-tell-the-trick/01.avif
 
 - name: "sketchrotom"
   about: "AI-powered sketchbook"
   year: "2023"
   by: "Lovelace Research"
   keywords: [Human-AI Interaction, Product]
-  image: /resources/works/sketchrotom.avif
+  image: /resources/works/sketchrotom/01.avif
+  more:
+    - /resources/works/sketchrotom/02.mp4
 
 - name: "Sunny Day"
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2022–2023"
   with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
   keywords: [Futures, Design Fiction, Research, XR, Senses, Media Art]
-  image: /resources/works/sunny-day.avif
+  image: /resources/works/sunny-day/01.avif
   more:
-    - /resources/works/sunny-day-2.avif
-    - /resources/works/sunny-day-3.avif
-    - /resources/works/sunny-day-4.avif
-    - /resources/works/sunny-day-5.avif
-    - /resources/works/sunny-day-6.avif
-    - /resources/works/sunny-day-7.avif
-    - /resources/works/sunny-day-8.avif
-    - /resources/works/sunny-day-9.avif
+    - /resources/works/sunny-day/02.avif vimeo:776993562 1920x1080
+    - /resources/works/sunny-day/03.mp4
+    - /resources/works/sunny-day/04.mp4
+    - /resources/works/sunny-day/05.avif
+    - /resources/works/sunny-day/06.avif
+    - /resources/works/sunny-day/07.avif
+    - /resources/works/sunny-day/08.avif
+    - /resources/works/sunny-day/09.avif
+    - /resources/works/sunny-day/10.avif
+    - /resources/works/sunny-day/11.avif
+    - /resources/works/sunny-day/12.avif
 
 - name: "Virtual Acoustic Datasets"
   url: "https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&dataSetSn=71354"
@@ -501,7 +531,7 @@
   year: "2022"
   by: "Superbloom"
   keywords: [Web]
-  image: /resources/works/yeemock-gallery.avif
+  image: /resources/works/yeemock-gallery/01.avif
 
 - name: "ETNAH NFT marketplace"
   press:
@@ -511,11 +541,11 @@
   with: ["Gallery Hyundai", "Altava"]
   by: "Superbloom"
   keywords: [Interface, Web]
-  image: /resources/works/etnah-nft-marketplace.avif
+  image: /resources/works/etnah-nft-marketplace/01.avif
   more:
-    - /resources/works/etnah-nft-marketplace-2.avif
-    - /resources/works/etnah-nft-marketplace-3.avif
-    - /resources/works/etnah-nft-marketplace-4.avif
+    - /resources/works/etnah-nft-marketplace/02.avif
+    - /resources/works/etnah-nft-marketplace/03.avif
+    - /resources/works/etnah-nft-marketplace/04.avif
 
 - name: "Illogical Love"
   featured: true
@@ -524,14 +554,14 @@
   year: "2021–2022"
   with: ["British Council", "Art Center Nabi"]
   keywords: [Futures, Society, Research, Speculative Design, Media Art]
-  image: /resources/works/illogical-love.avif
+  image: /resources/works/illogical-love/01.avif
   more:
-    - /resources/works/illogical-love-2.avif
-    - /resources/works/illogical-love-3.avif
-    - /resources/works/illogical-love-4.avif
-    - /resources/works/illogical-love-5.avif
-    - /resources/works/illogical-love-6.avif
-    - /resources/works/illogical-love-7.avif
+    - /resources/works/illogical-love/02.avif vimeo:774093365 1920x1440
+    - /resources/works/illogical-love/03.avif
+    - /resources/works/illogical-love/04.avif
+    - /resources/works/illogical-love/05.avif
+    - /resources/works/illogical-love/06.avif
+    - /resources/works/illogical-love/07.avif
 
 - name: "NFT Layer Authentication"
   url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113898"
@@ -540,10 +570,10 @@
   year: "2022"
   with: ["Sogang University BaSE Lab"]
   keywords: [Society, Research]
-  image: /resources/works/nft-layer-authentication.avif
+  image: /resources/works/nft-layer-authentication/01.avif
   more:
-    - /resources/works/nft-layer-authentication-2.avif
-    - /resources/works/nft-layer-authentication-3.avif
+    - /resources/works/nft-layer-authentication/02.avif
+    - /resources/works/nft-layer-authentication/03.avif
   inset: true
 
 - name: "Art & Technology 10: 2011–2021"
@@ -553,7 +583,7 @@
   year: "2021"
   with: ["Sogang University Department of Art & Technology"]
   keywords: [Visual Language]
-  image: /resources/works/art-technology-10.avif
+  image: /resources/works/art-technology-10/01.avif
 
 - name: "X: art & technology 10th anniversary film"
   url: "https://www.youtube.com/watch?v=_GNQDgsa5GE"
@@ -561,7 +591,7 @@
   about: "Producer"
   year: "2021"
   with: ["Sogang University", "Smilegate", "Ministry of Education"]
-  image: /resources/works/x-art-technology-10th-anniversary-film.avif
+  image: /resources/works/x-art-technology-10th-anniversary-film/01.avif
 
 - name: "Art & Technology Conference 2021"
   about: "Creative director of the 10th anniversary conference of Korea’s first transdisciplinary undergraduate program"
@@ -574,21 +604,21 @@
   year: "2021"
   with: ["ETRI", "Sogang Future Lab Lifestyle Media Group"]
   keywords: [Futures, Interface, Research, Senses]
-  image: /resources/works/cube.avif
+  image: /resources/works/cube/01.avif
 
 - name: "human.inthe.loop"
   about: "Media artwork on how AI will change labour and society"
   year: "2020"
   with: ["Art Center Nabi"]
   keywords: [Human-AI Interaction, Society, Humanism, Media Art]
-  image: /resources/works/human-inthe-loop.avif
+  image: /resources/works/human-inthe-loop/01.avif
   more:
-    - /resources/works/human-inthe-loop-2.avif
-    - /resources/works/human-inthe-loop-3.avif
-    - /resources/works/human-inthe-loop-4.avif
-    - /resources/works/human-inthe-loop-5.avif
-    - /resources/works/human-inthe-loop-6.avif
-    - /resources/works/human-inthe-loop-7.avif
+    - /resources/works/human-inthe-loop/02.avif
+    - /resources/works/human-inthe-loop/03.avif
+    - /resources/works/human-inthe-loop/04.avif
+    - /resources/works/human-inthe-loop/05.avif
+    - /resources/works/human-inthe-loop/06.avif
+    - /resources/works/human-inthe-loop/07.avif
 
 - name: "Black Light"
   url: "https://100films100posters.com/posters"
@@ -596,7 +626,7 @@
   year: "2020"
   with: ["JIFF 100FILMS100POSTERS"]
   keywords: [Visual Language]
-  image: /resources/works/black-light.avif
+  image: /resources/works/black-light/01.avif
   inset: true
 
 - name: "Knowledgesmith"
@@ -616,7 +646,7 @@
   with: ["MBC", "Studio Offbeat"]
   by: "Superbloom"
   keywords: [Visual Language]
-  image: /resources/works/when-i-was-the-most-beautiful.avif
+  image: /resources/works/when-i-was-the-most-beautiful/01.avif
   inset: true
 
 - name: "Dept. of Web & Land Property"
@@ -626,16 +656,17 @@
   by: "Placeholders"
   sponsored by: ["Ministry of Science and ICT", "Platform-L Contemporary Art Center"]
   keywords: [Futures, Society, Design Fiction, Speculative Design, Media Art, Exhibition, Creative Coding]
-  image: /resources/works/dept-of-web-land-property.avif
+  image: /resources/works/dept-of-web-land-property/01.avif
   more:
-    - /resources/works/dept-of-web-land-property-2.avif
-    - /resources/works/dept-of-web-land-property-3.avif
-    - /resources/works/dept-of-web-land-property-4.avif
-    - /resources/works/dept-of-web-land-property-5.avif
-    - /resources/works/dept-of-web-land-property-6.avif
-    - /resources/works/dept-of-web-land-property-7.avif
-    - /resources/works/dept-of-web-land-property-8.avif
-    - /resources/works/dept-of-web-land-property-9.avif
+    - /resources/works/dept-of-web-land-property/02.avif vimeo:681196718 1920x1920
+    - /resources/works/dept-of-web-land-property/03.avif
+    - /resources/works/dept-of-web-land-property/04.avif
+    - /resources/works/dept-of-web-land-property/05.avif
+    - /resources/works/dept-of-web-land-property/06.avif
+    - /resources/works/dept-of-web-land-property/07.avif
+    - /resources/works/dept-of-web-land-property/08.avif
+    - /resources/works/dept-of-web-land-property/09.avif
+    - /resources/works/dept-of-web-land-property/10.avif
 
 - name: "ohgnus"
   url: "https://www.29cm.co.kr/store/brand/13769?brandId=13769"
@@ -644,4 +675,4 @@
   year: "2019"
   with: ["Studio Offbeat"]
   keywords: [Web, Visual Language]
-  image: /resources/works/ohgnus.avif
+  image: /resources/works/ohgnus/01.avif

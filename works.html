@@ -58,10 +58,10 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 {%- if work.more %}
                 <button type="button" class="next" data-pictures="{{ work.image }},{{ work.more | join: "," }}" aria-label="Next picture: {{ work.name | escape }}" hidden><i class="on"></i>{% for picture in work.more %}<i></i>{% endfor %}</button>
                 {%- endif %}
-                {%- comment %} The phone's full list: a featured work's tiny copy from resources/works/small/, or the picture itself if there is none. {% endcomment %}
+                {%- comment %} The phone's full list: a featured work's small.avif, or the picture itself if there is none. {% endcomment %}
                 {%- assign picture = work.image | default: work.logo %}
                 {%- if work.featured and picture %}
-                {%- assign small = picture | replace: "/works/", "/works/small/" %}
+                {%- assign small = picture | replace: "/01.avif", "/small.avif" %}
                 {%- assign found = site.static_files | where: "path", small | first %}
                 <div class="thumb{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}"><img src="{% if found %}{{ small }}{% else %}{{ picture }}{% endif %}" alt="" loading="lazy"></div>
                 {%- endif %}
@@ -277,6 +277,44 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (event.animationName !== 'focus') img.classList.remove('arriving', 'upwards');
             });
         });
+        // A film lies over its still, clear until it plays, and rests while it is
+        // out of the window. Only the still is shown to those who want less motion.
+        const vimeo = 'https://player.vimeo.com';
+        const tell = (frame, method, value) => frame.contentWindow?.postMessage(JSON.stringify({ method, value }), vimeo);
+        const films = new IntersectionObserver(entries => entries.forEach(({ target: film, isIntersecting }) => {
+            if (!film.isConnected) films.unobserve(film);
+            else if (film.localName === 'iframe') tell(film, isIntersecting ? 'play' : 'pause');
+            else if (isIntersecting) film.play().catch(() => {});
+            else film.pause();
+        }));
+        function addFilm(pic, picture) {
+            const [src, id, size] = picture.split(' ');
+            if (calm.matches || !(id || src.endsWith('.mp4'))) return;
+            const film = document.createElement(id ? 'iframe' : 'video');
+            film.className = 'film';
+            film.tabIndex = -1;
+            if (id) {
+                const [w, h] = size.split('x');
+                film.style.setProperty('--shape', w / h);
+                film.allow = 'autoplay';
+                film.title = 'Video';
+                film.src = `${vimeo}/video/${id.replace('vimeo:', '')}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
+            } else {
+                film.muted = film.loop = film.playsInline = true;
+                film.addEventListener('playing', () => film.classList.add('on'), { once: true });
+                film.src = src;
+            }
+            pic.append(film);
+            films.observe(film);
+        }
+        addEventListener('message', ({ origin, source, data }) => {
+            if (origin !== vimeo) return;
+            const film = [...document.querySelectorAll('iframe.film')].find(el => el.contentWindow === source);
+            if (!film) return;
+            const { event } = typeof data === 'string' ? JSON.parse(data) : data;
+            if (event === 'ready') ['play', 'timeupdate'].forEach(name => tell(film, 'addEventListener', name));
+            else if (['play', 'timeupdate', 'playProgress'].includes(event)) film.classList.add('on');
+        });
         // A work with several pictures: pressing the picture shows the next one,
         // and after the last comes the first again. One small
         // square stands for each picture; the one on show is solid.
@@ -285,18 +323,20 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const dots = [...button.children];
             const pictures = button.dataset.pictures.split(',');
             let at = 0;
-            const fetchNext = () => { new Image().src = pictures[(at + 1) % pictures.length]; };
+            const still = i => pictures[i].split(' ')[0].replace('.mp4', '.avif');
+            const fetchNext = () => { new Image().src = still((at + 1) % pictures.length); };
             button.hidden = false;
             button.addEventListener('click', async () => {
                 const turn = at = (at + 1) % pictures.length;
                 const img = new Image();
                 img.alt = '';
-                img.src = pictures[at];
+                img.src = still(at);
                 if (at) img.style.objectPosition = 'center';
                 fetchNext();
                 await img.decode().catch(() => {});
                 if (turn !== at) return;
                 pic.replaceChildren(img);
+                addFilm(pic, pictures[at]);
                 dots.forEach((dot, i) => dot.classList.toggle('on', i === at));
             });
             new IntersectionObserver((entries, seen) => {
