@@ -75,7 +75,7 @@ li[hidden] {
 header {
     min-height: calc(50vh - 1.65em);
     min-height: calc(50svh - 1.65em);
-    padding-bottom: 7em;
+    grid-template-rows: auto 1fr;
     text-transform: uppercase;
 }
 
@@ -107,12 +107,33 @@ header button {
     transition: color 0.4s ease;
 }
 
-/* In the title: the padding must not push the lines apart. */
-#view {
-    margin: -0.1em 0;
+/* Featured or the full list, over the number of works, in the number column.
+   It takes the height of a picture, as if it were one more row of the list. */
+.switch {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto 1fr;
+    align-self: end;
+    margin-bottom: 2.35em;
+}
+
+.switch::after {
+    content: '';
+    grid-column: 9 / span 2;
+    grid-row: 1 / -1;
+    aspect-ratio: 21 / 16;
+}
+
+#view,
+#count {
+    grid-column: 1 / span 2;
+    justify-self: start;
 }
 
 #view {
+    margin-top: -0.2em;
+    padding: 0;
     transition: color 0.4s ease, opacity 0.4s ease;
 }
 
@@ -380,6 +401,7 @@ footer a:focus-visible,
     }
 
     header {
+        grid-template-rows: none;
         min-height: 0;
         padding-bottom: 28px;
     }
@@ -422,8 +444,18 @@ footer a:focus-visible,
         user-select: none;
     }
 
+    .switch {
+        grid-template-rows: none;
+        margin: 28px 0 0;
+    }
+
+    .switch::after {
+        content: none;
+    }
+
     #view {
-        padding: 0.1em 0;
+        margin: 0;
+        padding: 0;
     }
 
     :is(header, footer) :is(button, a):active,
