@@ -469,8 +469,8 @@
   with: ["Sogang University", "Smilegate", "Ministry of Education"]
   image: /resources/works/x-art-technology-10th-anniversary-film.avif
 
-- name: "atc21.space"
-  about: "Director of the art & technology conference and its virtual venue"
+- name: "Art & Technology Conference 2021"
+  about: "10th anniversary conference of Korea’s first transdisciplinary undergraduate program"
   year: "2021"
   with: ["Sogang University", "Smilegate", "Ministry of Education"]
   keywords: [Web]
