@@ -263,23 +263,32 @@ header button[aria-pressed="true"] {
     object-position: center;
 }
 
-/* Several pictures: a button over the picture shows the next one. From the
-   second picture on, its number stands in the middle. */
+/* Several pictures: a button over the picture shows the next one. One small
+   square stands for each picture; the one on show is solid. */
 .next {
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
     grid-column: 9 / span 2;
     grid-row: 1 / -1;
     align-self: start;
     position: relative;
     aspect-ratio: 21 / 16;
     border: 0;
-    padding: 0;
+    padding: 0 0 10px;
     background: none;
-    color: #fff;
-    font: inherit;
-    font-variant-numeric: tabular-nums;
     cursor: pointer;
+}
+
+.next i {
+    width: 4px;
+    height: 4px;
+    background: rgb(255 255 255 / 0.4);
+}
+
+.next .on {
+    background: #fff;
 }
 
 .next[hidden] {
