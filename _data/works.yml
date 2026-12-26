@@ -22,6 +22,9 @@
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
 #   image   the first picture. Each work has its own folder, resources/works/NAME/:
 #             01.avif, 02.avif ...  what the page shows: whole, 1500 to 2400 on the long side
+#                                   (the order is the one below, not the numbers;
+#                                   never give a number to another picture, or browsers
+#                                   that kept the old one show it in the wrong place)
 #             small.avif            optional, about 170 wide: a featured work's tiny
 #                                   picture in the phone's full list
 #             original/             the files they were made from, same numbers
@@ -250,7 +253,6 @@
     - /resources/works/cognitive-bloom/04.avif vimeo:1129472004 1920x1920
     - /resources/works/cognitive-bloom/05.avif
     - /resources/works/cognitive-bloom/06.avif
-    - /resources/works/cognitive-bloom/07.avif
     - /resources/works/cognitive-bloom/08.avif
     - /resources/works/cognitive-bloom/09.avif
     - /resources/works/cognitive-bloom/10.avif

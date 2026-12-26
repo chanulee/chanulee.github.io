@@ -283,8 +283,10 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (event.animationName !== 'focus') img.classList.remove('arriving', 'upwards');
             });
         });
-        // A film lies over its still, clear until it moves. The next one along is
-        // fetched ahead and waits at its first frame, so that it starts at once.
+        // A film lies over its still, clear until it moves. Its neighbours are
+        // fetched ahead and wait at their first frame, so that they start at once,
+        // without the still. If one is not in yet, the still is blurred until it is:
+        // Vimeo's stills are from the middle of the film.
         // Films rest while they are out of the window. Only the still is shown to
         // those who want less motion.
         const vimeo = 'https://player.vimeo.com';
@@ -294,7 +296,11 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const [src, id, size] = picture.split(' ');
             const el = document.createElement(id ? 'iframe' : 'video');
             const film = { el, warm: false, wanted: false };
-            const show = () => { if (film.wanted) el.classList.add('on'); };
+            const show = () => {
+                if (!film.wanted) return;
+                el.classList.toggle('ready', film.warm);
+                el.classList.add('on');
+            };
             el.className = 'film';
             el.tabIndex = -1;
             if (id) {
@@ -331,8 +337,10 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 el.preload = 'auto';
                 el.src = src;
                 el.addEventListener('playing', show);
+                el.addEventListener('loadeddata', () => { film.warm = true; });
                 film.play = () => {
                     film.wanted = true;
+                    if (film.warm) show();
                     el.play().catch(() => {});
                 };
                 film.rest = () => {
@@ -362,14 +370,14 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const still = i => pictures[i].split(' ')[0].replace('.mp4', '.avif');
             let at = 0;
             let inView = false;
-            // The film on show plays; the one after it and the one before are kept ready.
+            // The film on show plays; the one after it and the one before are made ready.
             function setFilms() {
                 if (calm.matches) return;
                 const near = [at, step(1), step(-1)];
                 films.forEach((film, i) => {
                     if (i !== at) {
                         film.rest();
-                        film.el.classList.remove('on');
+                        film.el.classList.remove('on', 'ready');
                         film.rewind();
                     }
                     if (near.includes(i)) return;
@@ -377,7 +385,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     framed.delete(film);
                     films.delete(i);
                 });
-                if (inView) [at, step(1)].forEach(i => {
+                if (inView) near.forEach(i => {
                     if (films.has(i) || !isFilm(pictures[i])) return;
                     const film = makeFilm(pictures[i]);
                     films.set(i, film);
@@ -399,6 +407,10 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (turn !== at) return;
                 pic.querySelector('img').replaceWith(img);
                 setFilms();
+                if (films.get(at)?.warm === false && films.get(at).hear) {
+                    img.classList.add('waiting-film');
+                    setTimeout(() => img.classList.remove('waiting-film'), 5000);
+                }
                 dots.forEach((dot, i) => dot.classList.toggle('on', i === at));
             }
             turns.hidden = false;
