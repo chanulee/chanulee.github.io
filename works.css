@@ -264,7 +264,7 @@ header button[aria-pressed="true"] {
 }
 
 /* Several pictures: a button over the picture shows the next one. One small
-   square stands for each picture; the one on show is solid. */
+   square stands for each picture; the one on show is solid. None on the first. */
 .next {
     display: flex;
     justify-content: center;
@@ -289,6 +289,11 @@ header button[aria-pressed="true"] {
 
 .next .on {
     background: #fff;
+}
+
+.next .on:first-child,
+.next .on:first-child ~ i {
+    display: none;
 }
 
 .next[hidden] {

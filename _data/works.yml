@@ -160,6 +160,13 @@
   with: ["Slanted"]
   keywords: [Futures, Human-AI Interaction, Society, Essay]
   image: /resources/works/whats-next-in-seoul-design.avif
+  more:
+    - /resources/works/whats-next-in-seoul-design-2.avif
+    - /resources/works/whats-next-in-seoul-design-3.avif
+    - /resources/works/whats-next-in-seoul-design-4.avif
+    - /resources/works/whats-next-in-seoul-design-5.avif
+    - /resources/works/whats-next-in-seoul-design-6.avif
+    - /resources/works/whats-next-in-seoul-design-7.avif
 
 - name: "Creative R&D"
   featured: true
@@ -206,6 +213,7 @@
   more:
     - /resources/works/soft-gradient-2.avif
     - /resources/works/soft-gradient-3.avif
+    - /resources/works/soft-gradient-4.avif
 
 - name: "BYOHW"
   about: "Build your own hardware. A ruler made as a printed circuit board"
@@ -213,6 +221,8 @@
   year: "2026"
   keywords: [Hardware, Product]
   image: /resources/works/byohw.avif
+  more:
+    - /resources/works/byohw-2.avif
 
 - name: "Cognitive Bloom"
   featured: true
@@ -227,6 +237,16 @@
   with: ["Map Project Office"]
   keywords: [Personal AI, Human-AI Interaction, Cognition, Hardware, Ritual, Humanism, Product]
   image: /resources/works/cognitive-bloom.avif
+  more:
+    - /resources/works/cognitive-bloom-2.avif
+    - /resources/works/cognitive-bloom-3.avif
+    - /resources/works/cognitive-bloom-4.avif
+    - /resources/works/cognitive-bloom-5.avif
+    - /resources/works/cognitive-bloom-6.avif
+    - /resources/works/cognitive-bloom-7.avif
+    - /resources/works/cognitive-bloom-8.avif
+    - /resources/works/cognitive-bloom-9.avif
+    - /resources/works/cognitive-bloom-10.avif
 
 - name: "Design Engineer & Researcher"
   url: "https://design.co.kr/young-meet/133994/"
@@ -243,6 +263,9 @@
   at: "London Design Festival"
   keywords: [Interface, Hardware, XR, Senses, Exhibition]
   image: /resources/works/tact-ring.avif
+  more:
+    - /resources/works/tact-ring-2.avif
+    - /resources/works/tact-ring-3.avif
 
 - name: "Techno Mythicism"
   featured: true
@@ -252,6 +275,8 @@
   at: "Saatchi Gallery"
   keywords: [Society, XR, Ritual, Senses, Media Art, Exhibition]
   image: /resources/works/techno-mythicism.avif
+  more:
+    - /resources/works/techno-mythicism-2.avif
 
 - name: "Designing Beyond Conversational Interfaces"
   featured: true
@@ -283,6 +308,8 @@
   with: ["Voyage", "Imperial College London", "RCA"]
   keywords: [Personal AI, Interface, Hardware, Neural Interfaces, Senses, Product]
   image: /resources/works/aura.avif
+  more:
+    - /resources/works/aura-2.avif
 
 - name: "Synapse"
   about: "Research on new mental model for the agentic AI age"
@@ -290,6 +317,8 @@
   with: ["Imperial College London", "RCA"]
   keywords: [Personal AI, Human-AI Interaction, Cognition, Research]
   image: /resources/works/synapse.avif
+  more:
+    - /resources/works/synapse-2.avif
 
 - name: "Levels of Digital Doubles"
   featured: true
@@ -340,6 +369,13 @@
   with: ["Pentagram"]
   keywords: [Web, Visual Language]
   image: /resources/works/twelvelabs.avif
+  more:
+    - /resources/works/twelvelabs-2.avif
+    - /resources/works/twelvelabs-3.avif
+    - /resources/works/twelvelabs-4.avif
+    - /resources/works/twelvelabs-5.avif
+    - /resources/works/twelvelabs-6.avif
+    - /resources/works/twelvelabs-7.avif
 
 - name: "Digital Doubles"
   featured: true
@@ -349,6 +385,8 @@
   with: ["MODEM"]
   keywords: [Personal AI, Futures, Society, Research, Humanism, Speculative Design]
   image: /resources/works/digital-double.avif
+  more:
+    - /resources/works/digital-double-2.avif
 
 - name: "Design Framework for Responsible AI"
   about: "Building responsible AI into the product design process"
@@ -393,6 +431,8 @@
   with: ["Huawei HMI Lab", "Imperial College London Dyson School of Design Engineering"]
   keywords: [Human-AI Interaction, Interface, Hardware, Senses, Product]
   image: /resources/works/ai-sphere.avif
+  more:
+    - /resources/works/ai-sphere-2.avif
 
 - name: "LG AI OS"
   featured: true
@@ -404,6 +444,8 @@
   with: ["LG Electronics", "Sogang University"]
   keywords: [Human-AI Interaction, Interface, Product]
   image: /resources/works/lg-ai-os.avif
+  more:
+    - /resources/works/lg-ai-os-2.avif
 
 - name: "Never Tell the Trick"
   featured: true
@@ -428,6 +470,15 @@
   with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
   keywords: [Futures, Design Fiction, Research, XR, Senses, Media Art]
   image: /resources/works/sunny-day.avif
+  more:
+    - /resources/works/sunny-day-2.avif
+    - /resources/works/sunny-day-3.avif
+    - /resources/works/sunny-day-4.avif
+    - /resources/works/sunny-day-5.avif
+    - /resources/works/sunny-day-6.avif
+    - /resources/works/sunny-day-7.avif
+    - /resources/works/sunny-day-8.avif
+    - /resources/works/sunny-day-9.avif
 
 - name: "Virtual Acoustic Datasets"
   url: "https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&dataSetSn=71354"
@@ -461,6 +512,10 @@
   by: "Superbloom"
   keywords: [Interface, Web]
   image: /resources/works/etnah-nft-marketplace.avif
+  more:
+    - /resources/works/etnah-nft-marketplace-2.avif
+    - /resources/works/etnah-nft-marketplace-3.avif
+    - /resources/works/etnah-nft-marketplace-4.avif
 
 - name: "Illogical Love"
   featured: true
@@ -470,6 +525,13 @@
   with: ["British Council", "Art Center Nabi"]
   keywords: [Futures, Society, Research, Speculative Design, Media Art]
   image: /resources/works/illogical-love.avif
+  more:
+    - /resources/works/illogical-love-2.avif
+    - /resources/works/illogical-love-3.avif
+    - /resources/works/illogical-love-4.avif
+    - /resources/works/illogical-love-5.avif
+    - /resources/works/illogical-love-6.avif
+    - /resources/works/illogical-love-7.avif
 
 - name: "NFT Layer Authentication"
   url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113898"
@@ -479,6 +541,9 @@
   with: ["Sogang University BaSE Lab"]
   keywords: [Society, Research]
   image: /resources/works/nft-layer-authentication.avif
+  more:
+    - /resources/works/nft-layer-authentication-2.avif
+    - /resources/works/nft-layer-authentication-3.avif
   inset: true
 
 - name: "Art & Technology 10: 2011–2021"
@@ -517,6 +582,13 @@
   with: ["Art Center Nabi"]
   keywords: [Human-AI Interaction, Society, Humanism, Media Art]
   image: /resources/works/human-inthe-loop.avif
+  more:
+    - /resources/works/human-inthe-loop-2.avif
+    - /resources/works/human-inthe-loop-3.avif
+    - /resources/works/human-inthe-loop-4.avif
+    - /resources/works/human-inthe-loop-5.avif
+    - /resources/works/human-inthe-loop-6.avif
+    - /resources/works/human-inthe-loop-7.avif
 
 - name: "Black Light"
   url: "https://100films100posters.com/posters"
@@ -555,6 +627,15 @@
   sponsored by: ["Ministry of Science and ICT", "Platform-L Contemporary Art Center"]
   keywords: [Futures, Society, Design Fiction, Speculative Design, Media Art, Exhibition, Creative Coding]
   image: /resources/works/dept-of-web-land-property.avif
+  more:
+    - /resources/works/dept-of-web-land-property-2.avif
+    - /resources/works/dept-of-web-land-property-3.avif
+    - /resources/works/dept-of-web-land-property-4.avif
+    - /resources/works/dept-of-web-land-property-5.avif
+    - /resources/works/dept-of-web-land-property-6.avif
+    - /resources/works/dept-of-web-land-property-7.avif
+    - /resources/works/dept-of-web-land-property-8.avif
+    - /resources/works/dept-of-web-land-property-9.avif
 
 - name: "ohgnus"
   url: "https://www.29cm.co.kr/store/brand/13769?brandId=13769"
