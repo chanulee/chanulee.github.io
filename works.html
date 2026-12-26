@@ -34,10 +34,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         {%- assign years = site.data.works | map: "year" | join: "–" | split: "–" | uniq | sort | reverse %}
         {%- assign featured = site.data.works | where: "featured", true %}
         <header>
-            <div class="title">
-                <h1>Chanwoo Lee<br>Works, <button type="button" id="view" aria-label="Showing featured works">featured</button></h1>
-                <p id="count" role="status">[<span>{{ featured.size }}</span><span class="of">/{{ site.data.works.size }}</span>]</p>
-            </div>
+            <h1 class="title">Chanwoo Lee<br>Works, index<br>{{ years.last }}–{{ years.first }}</h1>
             <div class="keywords" role="group" aria-label="Filter by keyword">
                 {%- for keyword in site.data.keywords %}
                 <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
@@ -47,6 +44,10 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 {%- for year in years %}
                 <button type="button" aria-pressed="false">{{ year }}</button>
                 {%- endfor %}
+            </div>
+            <div class="switch">
+                <p id="count" role="status">[<span>{{ featured.size }}</span><span class="of">/{{ site.data.works.size }}</span>]</p>
+                <button type="button" id="view" aria-label="Showing featured works">featured</button>
             </div>
         </header>
         <ol class="featured">
@@ -106,7 +107,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
     <script>
         // One keyword or year at a time; pressing it again shows everything.
         // The page opens on the works marked "featured: true" in
-        // _data/works.yml. The word in the title and the button in the footer
+        // _data/works.yml. The blue word above the list and the button in the footer
         // switch to the full list, and back.
         const list = document.querySelector('ol');
         const rows = [...list.children];
