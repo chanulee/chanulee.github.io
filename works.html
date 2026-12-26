@@ -52,13 +52,14 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         </header>
         <ol class="featured">
             {%- for work in site.data.works %}
-            <li{% if work.featured %} data-featured{% if work.image or work.logo %} data-thumb{% endif %}{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
+            {%- comment %} A video is written after or in place of its still. {% endcomment %}
+            {%- assign still = work.image | split: " " | first | replace: ".mp4", ".avif" %}
+            {%- assign ratio = site.data.ratios[still] %}
+            <li{% if work.featured %} data-featured{% if work.image or work.logo %} data-thumb{% endif %}{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}"{% if ratio and work.inset != true %} style="--ratio: {{ ratio }}"{% endif %}>
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
-                {%- comment %} A video is written after or in place of its still. {% endcomment %}
-                {%- assign still = work.image | split: " " | first | replace: ".mp4", ".avif" %}
                 <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}"{% assign blur = site.data.blurs[still] %}{% if blur or work.crop %} style="{% if blur %}--blur: url({{ blur }});{% endif %}{% if work.crop %}--from-top: {{ work.crop }}{% endif %}"{% endif %}>{% if work.image %}<img src="{{ still }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
                 {%- if work.more %}
-                <div class="turns" data-pictures="{{ work.image }},{{ work.more | join: "," }}" hidden>
+                <div class="turns" data-pictures="{{ work.image }},{{ work.more | join: "," }}" data-ratios="{{ ratio }}{% for picture in work.more %}{% assign file = picture | split: " " | first | replace: ".mp4", ".avif" %},{{ site.data.ratios[file] }}{% endfor %}" hidden>
                     <i class="on"></i>{% for picture in work.more %}<i{% if picture contains ".mp4" or picture contains " vimeo:" %} class="video"{% endif %}></i>{% endfor %}
                     <button type="button" class="next" aria-label="Next picture: {{ work.name | escape }}"></button>
                 </div>
@@ -383,6 +384,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const pic = turns.parentElement.querySelector('.pic');
             const dots = [...turns.querySelectorAll('i')];
             const pictures = turns.dataset.pictures.split(',');
+            const ratios = turns.dataset.ratios.split(',');
             const films = new Map();
             const after = () => (at + 1) % pictures.length;
             const still = i => pictures[i].split(' ')[0].replace('.mp4', '.avif');
@@ -425,6 +427,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 await img.decode().catch(() => {});
                 if (turn !== at) return;
                 pic.querySelector('img').replaceWith(img);
+                turns.parentElement.style.setProperty('--ratio', ratios[at] || 21 / 16);
                 setFilms();
                 if (films.get(at)?.warm === false && films.get(at).hear) {
                     img.classList.add('waiting-film');
