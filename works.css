@@ -263,11 +263,11 @@ header button[aria-pressed="true"] {
     object-position: center;
 }
 
-/* Several pictures: a button over the picture shows the next one, and the
-   number of the one on show stands under it. */
+/* Several pictures: a button over the picture shows the next one. From the
+   second picture on, its number stands in the middle. */
 .next {
-    display: flex;
-    align-items: flex-end;
+    display: grid;
+    place-items: center;
     grid-column: 9 / span 2;
     grid-row: 1 / -1;
     align-self: start;
@@ -276,7 +276,7 @@ header button[aria-pressed="true"] {
     border: 0;
     padding: 0;
     background: none;
-    color: #6b7178;
+    color: #111;
     font: inherit;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
@@ -286,21 +286,10 @@ header button[aria-pressed="true"] {
     display: none;
 }
 
-.next span {
-    transform: translateY(calc(100% + 0.4em));
-}
-
-.pic .over {
-    position: absolute;
-    inset: 0;
-    animation: turn 0.6s ease;
-}
-
-@keyframes turn {
-    from {
-        opacity: 0;
-        filter: blur(8px);
-    }
+/* On the page's own blue, so it reads over any picture. */
+.next span:not(:empty) {
+    padding: 0.2em 0.5em;
+    background: #eef5fd;
 }
 
 /* A whole page or poster, uncropped, with the grey showing around it. */
@@ -608,14 +597,6 @@ footer a:focus-visible,
         grid-column: 1 / -1;
         grid-row: 1;
         margin: 0;
-    }
-
-    .featured li:has(.next) .pic {
-        margin-bottom: 30px;
-    }
-
-    ol:not(.featured) li:has(.next):is(.open, .closing) .pic {
-        margin-bottom: 16px;
     }
 
     ol:not(.featured) li:not(.open, .closing) .next {

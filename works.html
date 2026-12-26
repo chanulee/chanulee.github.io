@@ -56,7 +56,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
                 <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}"{% assign blur = site.data.blurs[work.image] %}{% if blur %} style="--blur: url({{ blur }})"{% endif %}>{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
                 {%- if work.more %}
-                <button type="button" class="next" data-pictures="{{ work.image }},{{ work.more | join: "," }}" aria-label="Next picture: {{ work.name | escape }}" hidden><span>1/{{ work.more.size | plus: 1 }}</span></button>
+                <button type="button" class="next" data-pictures="{{ work.image }},{{ work.more | join: "," }}" aria-label="Next picture: {{ work.name | escape }}" hidden><span></span></button>
                 {%- endif %}
                 {%- comment %} The phone's full list: a featured work's tiny copy from resources/works/small/, or the picture itself if there is none. {% endcomment %}
                 {%- assign picture = work.image | default: work.logo %}
@@ -263,32 +263,26 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (event.animationName !== 'focus') img.classList.remove('arriving');
             });
         });
-        // A work with several pictures: pressing the picture fades to the next
-        // one, and after the last comes the first again.
+        // A work with several pictures: pressing the picture shows the next one,
+        // and after the last comes the first again. From the second on, its
+        // number stands in the middle.
         document.querySelectorAll('.next').forEach(button => {
             const pic = button.parentElement.querySelector('.pic');
+            const number = button.firstElementChild;
             const pictures = button.dataset.pictures.split(',');
             let at = 0;
             const fetchNext = () => { new Image().src = pictures[(at + 1) % pictures.length]; };
             button.hidden = false;
             button.addEventListener('click', async () => {
                 const turn = at = (at + 1) % pictures.length;
-                button.firstElementChild.textContent = `${at + 1}/${pictures.length}`;
                 const img = new Image();
                 img.alt = '';
                 img.src = pictures[at];
                 fetchNext();
                 await img.decode().catch(() => {});
                 if (turn !== at) return;
-                const old = [...pic.querySelectorAll('img')];
-                pic.append(img);
-                img.className = 'over';
-                const done = () => {
-                    old.forEach(el => el.remove());
-                    img.classList.remove('over');
-                };
-                if (calm.matches) done();
-                else img.addEventListener('animationend', done, { once: true });
+                pic.replaceChildren(img);
+                number.textContent = at ? `${at + 1}/${pictures.length}` : '';
             });
             new IntersectionObserver((entries, seen) => {
                 if (!entries.some(entry => entry.isIntersecting)) return;
