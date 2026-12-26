@@ -185,7 +185,7 @@ header button[aria-pressed="true"] {
     content: '';
     position: absolute;
     inset: -16px;
-    background: var(--blur, none) center / cover no-repeat content-box;
+    background: var(--blur, none) center var(--from-top, 50%) / cover no-repeat content-box;
     filter: blur(8px);
 }
 
@@ -260,14 +260,16 @@ header button[aria-pressed="true"] {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center var(--from-top, 50%);
 }
 
-/* Several pictures: a button over the picture shows the next one. From the
-   second picture on, its number stands in the middle. */
+/* Several pictures: a button over the picture shows the next one. One small
+   square stands for each picture; the one on show is solid. */
 .next {
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
     grid-column: 9 / span 2;
     grid-row: 1 / -1;
     align-self: start;
@@ -276,10 +278,17 @@ header button[aria-pressed="true"] {
     border: 0;
     padding: 0;
     background: none;
-    color: #fff;
-    font: inherit;
-    font-variant-numeric: tabular-nums;
     cursor: pointer;
+}
+
+.next i {
+    width: 4px;
+    height: 4px;
+    background: rgb(255 255 255 / 0.4);
+}
+
+.next .on {
+    background: #fff;
 }
 
 .next[hidden] {
