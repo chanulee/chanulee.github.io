@@ -25,6 +25,8 @@
 #           Optional: a copy about 170 wide under the same name in resources/works/small/,
 #           for a featured work's tiny picture in the phone's full list
 #           and a small blurred copy in blurs.yml, shown while the picture loads
+#   crop    which part of the image the frame shows, top to bottom: 0% the top,
+#           50% the middle (left out), 100% the bottom. The file stays whole
 #   more    further pictures, one a line; pressing the picture shows the next
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
@@ -39,6 +41,7 @@
   by: "Lovelace Research"
   keywords: [Hardware, Product, Open Source]
   image: /resources/works/openplayer.avif
+  crop: 58%
   more:
     - /resources/works/openplayer-2.avif
     - /resources/works/openplayer-11.avif
