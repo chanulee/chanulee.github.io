@@ -282,11 +282,13 @@ video.film {
 
 .film.on {
     opacity: 1;
+    transition: opacity 0.25s ease;
 }
 
-/* Several pictures: a button over the picture shows the next one. One small
-   square stands for each picture; the one on show is solid. None on the first. */
-.next {
+/* Several pictures: the right half of the picture is a button to the next one,
+   the left half to the one before. One small square stands for each picture, a
+   triangle for a video; the one on show is solid. None on the first. */
+.turns {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -296,28 +298,44 @@ video.film {
     align-self: start;
     position: relative;
     aspect-ratio: 21 / 16;
+}
+
+.turns button {
+    position: absolute;
+    inset: 0 50% 0 0;
     border: 0;
     padding: 0;
     background: none;
     cursor: pointer;
 }
 
-.next i {
+.turns .next {
+    left: 50%;
+    right: 0;
+}
+
+.turns i {
     width: 4px;
     height: 4px;
     background: rgb(255 255 255 / 0.4);
 }
 
-.next .on {
+.turns .video {
+    width: 5px;
+    height: 6px;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.turns .on {
     background: #fff;
 }
 
-.next .on:first-child,
-.next .on:first-child ~ i {
+.turns .on:first-child,
+.turns .on:first-child ~ i {
     display: none;
 }
 
-.next[hidden] {
+.turns[hidden] {
     display: none;
 }
 
@@ -615,20 +633,20 @@ footer a:focus-visible,
     }
 
     /* Same place as the picture, above the button that opens the row. */
-    .next {
+    .turns {
         grid-column: 2 / -1;
         grid-row: 3;
         z-index: 2;
         margin-top: 14px;
     }
 
-    .featured .next {
+    .featured .turns {
         grid-column: 1 / -1;
         grid-row: 1;
         margin: 0;
     }
 
-    ol:not(.featured) li:not(.open, .closing) .next {
+    ol:not(.featured) li:not(.open, .closing) .turns {
         display: none;
     }
 
