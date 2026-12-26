@@ -11,7 +11,7 @@
 #   about   one line
 #   year    free text, in quotes
 #   with    partners, one or more names
-#   by      own studio, when there is no partner (Lovelace Research, Superbloom)
+#   by      own studio (Lovelace Research, Superbloom)
 #   sponsored by  who paid for it
 #   host    who ran the event
 #   at      event or venue
@@ -430,6 +430,7 @@
   about: "UIUX for NFT marketplace"
   year: "2022"
   with: ["Gallery Hyundai", "Altava"]
+  by: "Superbloom"
   keywords: [Interface, Web]
   image: /resources/works/etnah-nft-marketplace.avif
 
@@ -470,7 +471,7 @@
   image: /resources/works/x-art-technology-10th-anniversary-film.avif
 
 - name: "Art & Technology Conference 2021"
-  about: "10th anniversary conference of Korea’s first transdisciplinary undergraduate program"
+  about: "Creative director of the 10th anniversary conference of Korea’s first transdisciplinary undergraduate program"
   year: "2021"
   with: ["Sogang University", "Smilegate", "Ministry of Education"]
   keywords: [Web]
@@ -499,9 +500,8 @@
   inset: true
 
 - name: "Knowledgesmith"
-  about: "Interactive game for infoworking information"
+  about: "Interactive game for forging information out of related keywords, drawn from Wikipedia through its API"
   year: "2020"
-  at: "Art & Technology Conference 2020"
   keywords: [Creative Coding]
 
 - name: "Generation-Z"
@@ -514,6 +514,7 @@
   about: "Poster design for the MBC drama"
   year: "2020"
   with: ["MBC", "Studio Offbeat"]
+  by: "Superbloom"
   keywords: [Visual Language]
   image: /resources/works/when-i-was-the-most-beautiful.avif
   inset: true
