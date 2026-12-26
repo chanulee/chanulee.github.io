@@ -291,9 +291,9 @@
   more:
     - /resources/works/techno-mythicism/02.avif
 
-- name: "Designing Beyond Conversational Interfaces"
+- name: "Conversational Interfaces"
   featured: true
-  about: "Post-conversational AI interfaces"
+  about: "Post-chat AI interfaces"
   year: "2025"
   with: ["OpenAI", "Imperial College London", "RCA"]
   keywords: [Futures, Human-AI Interaction, Interface, Research]
