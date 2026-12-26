@@ -22,6 +22,12 @@
     box-sizing: border-box;
 }
 
+/* The blur of a loading picture may reach past the window's edge. */
+html,
+body {
+    overflow-x: clip;
+}
+
 /* A paler version of the landing page's blue (--bg in main.css). */
 html {
     background: #eef5fd;
@@ -175,23 +181,31 @@ header button[aria-pressed="true"] {
     grid-row: 1 / -1;
     align-self: start;
     position: relative;
-    overflow: hidden;
     aspect-ratio: 21 / 16;
     container-type: size;
     background: rgb(0 0 0 / 0.05);
 }
 
-/* Until the picture has loaded: its small blurred copy, from _data/blurs.yml. */
+.pic:not(.inset, .logo):has(img) {
+    background: none;
+}
+
+/* Until the picture has loaded: its small blurred copy, from _data/blurs.yml,
+   blurred past its own edges. */
 .pic::before {
     content: '';
     position: absolute;
-    inset: -16px;
+    inset: 0;
     background: var(--blur, none) center var(--from-top, 50%) / cover no-repeat content-box;
-    filter: blur(8px);
+    filter: blur(14px);
+}
+
+/* Its edges close up as the picture arrives. */
+.pic:has(.arriving)::before {
+    animation: focus 1.3s cubic-bezier(0.35, 0.1, 0.65, 0.9) both;
 }
 
 .pic.inset::before {
-    inset: 0;
     padding: 6%;
     background-size: contain;
 }
@@ -218,6 +232,13 @@ header button[aria-pressed="true"] {
     animation: focus 0.9s cubic-bezier(0.25, 0, 0.3, 1), sweep 1.3s cubic-bezier(0.35, 0.1, 0.65, 0.9);
 }
 
+/* Room for the blur outside the edges, which the mask would cut off. */
+.pic:not(.inset, .logo) .arriving {
+    box-sizing: content-box;
+    margin: -32px;
+    padding: 32px;
+}
+
 .arriving.upwards {
     --focus: linear-gradient(to top, #000 33%, rgb(0 0 0 / 0.5) 50%, transparent 67%) 0 100% / 100% 300% no-repeat;
     animation-name: focus, sweep-up;
@@ -230,7 +251,7 @@ header button[aria-pressed="true"] {
 }
 
 @keyframes focus {
-    from { filter: blur(12px); }
+    from { filter: blur(14px); }
     to { filter: blur(0); }
 }
 
@@ -271,6 +292,7 @@ header button[aria-pressed="true"] {
     height: max(100%, 100cqw / var(--shape));
     border: 0;
     transform: translate(-50%, -50%);
+    clip-path: inset(calc((100% - 100cqh) / 2) calc((100% - 100cqw) / 2));
     opacity: 0;
 }
 
@@ -289,9 +311,12 @@ video.film {
     transition: none;
 }
 
-.waiting-film {
+.pic img:not(.arriving) {
+    transition: filter 0.4s ease;
+}
+
+.pic .waiting-film {
     filter: blur(14px);
-    transform: scale(1.15);
 }
 
 /* Several pictures: a button over the picture shows the next one. One small
@@ -322,6 +347,11 @@ video.film {
     width: 4px;
     height: 4px;
     background: rgb(255 255 255 / 0.4);
+}
+
+.turns.quiet i {
+    opacity: 0;
+    transition: opacity 0.6s ease;
 }
 
 .turns .video {
@@ -634,6 +664,11 @@ footer a:focus-visible,
         grid-column: 2 / -1;
         grid-row: 3;
         margin-top: 14px;
+    }
+
+    /* Pressing the picture of an open row does not close it. */
+    .open .pic {
+        z-index: 2;
     }
 
     /* Same place as the picture, above the button that opens the row. */
