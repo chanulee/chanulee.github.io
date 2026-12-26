@@ -60,7 +60,6 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 {%- if work.more %}
                 <div class="turns" data-pictures="{{ work.image }},{{ work.more | join: "," }}" hidden>
                     <i class="on"></i>{% for picture in work.more %}<i{% if picture contains ".mp4" or picture contains " vimeo:" %} class="video"{% endif %}></i>{% endfor %}
-                    <button type="button" class="prev" aria-label="Previous picture: {{ work.name | escape }}"></button>
                     <button type="button" class="next" aria-label="Next picture: {{ work.name | escape }}"></button>
                 </div>
                 {%- endif %}
@@ -283,9 +282,9 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (event.animationName !== 'focus') img.classList.remove('arriving', 'upwards');
             });
         });
-        // A film lies over its still, clear until it moves. Its neighbours are
-        // fetched ahead and wait at their first frame, so that they start at once,
-        // without the still. If one is not in yet, the still is blurred until it is:
+        // A film lies over its still, clear until it moves. The next one is
+        // fetched ahead and waits at its first frame, so that it starts at once,
+        // without the still. If it is not in yet, the still is blurred until it is:
         // Vimeo's stills are from the middle of the film.
         // Films rest while they are out of the window. Only the still is shown to
         // those who want less motion.
@@ -357,8 +356,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const film = [...framed].find(({ el }) => el.contentWindow === source);
             if (film) film.hear((typeof data === 'string' ? JSON.parse(data) : data).event);
         });
-        // A work with several pictures: pressing the right half of the picture
-        // shows the next one, the left half the one before; the two ends meet.
+        // A work with several pictures: pressing the picture shows the next
+        // one, and after the last comes the first again.
         // One small square stands for each picture, a triangle for a video; the
         // one on show is solid.
         document.querySelectorAll('.turns').forEach(turns => {
@@ -366,14 +365,14 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const dots = [...turns.querySelectorAll('i')];
             const pictures = turns.dataset.pictures.split(',');
             const films = new Map();
-            const step = by => (at + by + pictures.length) % pictures.length;
+            const after = () => (at + 1) % pictures.length;
             const still = i => pictures[i].split(' ')[0].replace('.mp4', '.avif');
             let at = 0;
             let inView = false;
-            // The film on show plays; the one after it and the one before are made ready.
+            // The film on show plays; the one after it is made ready.
             function setFilms() {
                 if (calm.matches) return;
-                const near = [at, step(1), step(-1)];
+                const near = [at, after()];
                 films.forEach((film, i) => {
                     if (i !== at) {
                         film.rest();
@@ -396,13 +395,13 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (film && inView) film.play();
                 else film?.rest();
             }
-            async function go(by) {
-                const turn = at = step(by);
+            async function go() {
+                const turn = at = after();
                 const img = new Image();
                 img.alt = '';
                 img.src = still(at);
                 if (at) img.style.objectPosition = 'center';
-                new Image().src = still(step(by));
+                new Image().src = still(after());
                 await img.decode().catch(() => {});
                 if (turn !== at) return;
                 pic.querySelector('img').replaceWith(img);
@@ -414,11 +413,10 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 dots.forEach((dot, i) => dot.classList.toggle('on', i === at));
             }
             turns.hidden = false;
-            turns.querySelector('.prev').addEventListener('click', () => go(-1));
-            turns.querySelector('.next').addEventListener('click', () => go(1));
+            turns.querySelector('.next').addEventListener('click', go);
             new IntersectionObserver(entries => {
                 inView = entries.at(-1).isIntersecting;
-                if (inView) new Image().src = still(step(1));
+                if (inView) new Image().src = still(after());
                 setFilms();
             }).observe(turns);
         });

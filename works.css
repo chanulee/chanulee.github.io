@@ -294,9 +294,9 @@ video.film {
     transform: scale(1.15);
 }
 
-/* Several pictures: the right half of the picture is a button to the next one,
-   the left half to the one before. One small square stands for each picture, a
-   triangle for a video; the one on show is solid. None on the first. */
+/* Several pictures: a button over the picture shows the next one. One small
+   square stands for each picture, a triangle for a video; the one on show is
+   solid. None on the first. */
 .turns {
     display: flex;
     justify-content: center;
@@ -311,16 +311,11 @@ video.film {
 
 .turns button {
     position: absolute;
-    inset: 0 50% 0 0;
+    inset: 0;
     border: 0;
     padding: 0;
     background: none;
     cursor: pointer;
-}
-
-.turns .next {
-    left: 50%;
-    right: 0;
 }
 
 .turns i {
