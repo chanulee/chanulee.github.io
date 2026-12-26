@@ -46,8 +46,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 {%- endfor %}
             </div>
             <div class="switch">
-                <p id="count" role="status">[<span>{{ featured.size }}</span><span class="of">/{{ site.data.works.size }}</span>]</p>
                 <button type="button" id="view" aria-label="Showing featured works">featured</button>
+                <p id="count" role="status">[<span>{{ featured.size }}</span><span class="of">/{{ site.data.works.size }}</span>]</p>
             </div>
         </header>
         <ol class="featured">
@@ -107,7 +107,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
     <script>
         // One keyword or year at a time; pressing it again shows everything.
         // The page opens on the works marked "featured: true" in
-        // _data/works.yml. The blue word above the list and the button in the footer
+        // _data/works.yml. The word above the list and the button in the footer
         // switch to the full list, and back.
         const list = document.querySelector('ol');
         const rows = [...list.children];

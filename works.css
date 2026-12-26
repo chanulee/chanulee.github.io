@@ -107,37 +107,33 @@ header button {
     transition: color 0.4s ease;
 }
 
-/* Featured or the full list, laid out as one more row of the list: number
-   1–2, word 3–6, and the height of a picture. Blue, as it can be pressed. */
+/* Featured or the full list, over the number of works, in the number column.
+   It takes the height of a picture, as if it were one more row of the list. */
 .switch {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
+    grid-template-rows: auto 1fr;
     align-self: end;
-    align-items: start;
     margin-bottom: 2.35em;
 }
 
 .switch::after {
     content: '';
     grid-column: 9 / span 2;
-    grid-row: 1;
+    grid-row: 1 / -1;
     aspect-ratio: 21 / 16;
 }
 
-#count,
-#view {
-    grid-row: 1;
-    margin-top: -0.2em;
+#view,
+#count {
+    grid-column: 1 / span 2;
+    justify-self: start;
 }
 
-#count { grid-column: 1 / span 2; }
-
 #view {
-    grid-column: 3 / span 4;
-    justify-self: start;
+    margin-top: -0.2em;
     padding: 0;
-    color: #0050ff;
     transition: color 0.4s ease, opacity 0.4s ease;
 }
 
@@ -171,11 +167,6 @@ header button[aria-pressed="true"] {
 @media (hover: hover) {
     header button:hover {
         color: #111;
-    }
-
-    #view:hover {
-        color: #0050ff;
-        opacity: 0.45;
     }
 }
 
@@ -453,8 +444,8 @@ footer a:focus-visible,
         user-select: none;
     }
 
-    /* On the columns of the rows below: number 1, word 2–5. */
     .switch {
+        grid-template-rows: none;
         margin: 28px 0 0;
     }
 
@@ -462,14 +453,7 @@ footer a:focus-visible,
         content: none;
     }
 
-    #count {
-        grid-column: 1;
-        margin: 0;
-        white-space: nowrap;
-    }
-
     #view {
-        grid-column: 2 / -1;
         margin: 0;
         padding: 0;
     }
