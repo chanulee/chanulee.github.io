@@ -48,7 +48,7 @@
 
 - name: "Neural Aesthetics"
   featured: true
-  about: "Industry–academia project"
+  about: "Industry–academia Project-Based Learning"
   year: "2026"
   with: ["Hanyang University ERICA College of Design"]
   keywords: [Neural Interfaces, Research, Visual Language, Creative Coding]
@@ -384,7 +384,7 @@
   link: "Paper"
   about: "Research on immersive XR system and solarpunk immersive media art"
   year: "2024"
-  with: ["Imperial College London", "Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea", "Brian Impact Foundation", "MODULABS"]
+  with: ["Imperial College London", "Sogang University Lifestyle Media Group", "National Research Foundation of Korea", "Brian Impact Foundation", "MODULABS"]
   keywords: [Futures, Research, XR, Senses, Media Art]
   image: /resources/works/never-tell-the-trick.avif
 
@@ -398,7 +398,7 @@
 - name: "Sunny Day"
   about: "Mixed-reality system for storytelling and a solarpunk artwork made with it"
   year: "2022–2023"
-  with: ["Sogang Future Lab Lifestyle Media Group", "National Research Foundation of Korea"]
+  with: ["Sogang University Lifestyle Media Group", "National Research Foundation of Korea"]
   keywords: [Futures, Design Fiction, Research, XR, Senses, Media Art]
   image: /resources/works/sunny-day.avif
 
@@ -480,7 +480,7 @@
 - name: "CUBE"
   about: "R&D for multi-modal interfaces for self-driving scenarios"
   year: "2021"
-  with: ["ETRI", "Sogang University"]
+  with: ["ETRI", "Sogang University Lifestyle Media Group"]
   keywords: [Futures, Interface, Research, Senses]
   image: /resources/works/cube.avif
 

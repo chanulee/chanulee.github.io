@@ -199,7 +199,8 @@ header button[aria-pressed="true"] {
     display: none;
 }
 
-/* Then the sharp one opens over it from the middle outwards. */
+/* Then the picture comes into focus over it, the middle a little ahead of the
+   edges. The mask fades out over its whole width, so no circle shows. */
 .pic img {
     position: relative;
 }
@@ -209,9 +210,10 @@ header button[aria-pressed="true"] {
 }
 
 .arriving {
-    -webkit-mask: radial-gradient(closest-side, #000 40%, transparent) center / 400% 400% no-repeat;
-    mask: radial-gradient(closest-side, #000 40%, transparent) center / 400% 400% no-repeat;
-    animation: sharpen 1.1s cubic-bezier(0.4, 0, 0.3, 1);
+    --focus: radial-gradient(closest-side, #000 20%, rgb(0 0 0 / 0.74) 40%, rgb(0 0 0 / 0.34) 62%, rgb(0 0 0 / 0.09) 82%, transparent) center / 720% 720% no-repeat;
+    -webkit-mask: var(--focus);
+    mask: var(--focus);
+    animation: focus 1.4s cubic-bezier(0.33, 0, 0.2, 1);
 }
 
 .thumb .arriving {
@@ -220,14 +222,21 @@ header button[aria-pressed="true"] {
     animation: appear 0.5s ease;
 }
 
-@keyframes sharpen {
+@keyframes focus {
     from {
         opacity: 0;
-        -webkit-mask-size: 30% 30%;
-        mask-size: 30% 30%;
+        filter: blur(14px);
+        transform: scale(1.03);
+        -webkit-mask-size: 160% 160%;
+        mask-size: 160% 160%;
     }
 
-    40% { opacity: 1; }
+    60% { opacity: 1; }
+
+    to {
+        filter: blur(0);
+        transform: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
