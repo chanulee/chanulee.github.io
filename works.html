@@ -54,12 +54,18 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             {%- for work in site.data.works %}
             <li{% if work.featured %} data-featured{% if work.image or work.logo %} data-thumb{% endif %}{% else %} hidden{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}">
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
-                <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}"{% assign blur = site.data.blurs[work.image] %}{% if blur or work.crop %} style="{% if blur %}--blur: url({{ blur }});{% endif %}{% if work.crop %}--from-top: {{ work.crop }}{% endif %}"{% endif %}>{% if work.image %}<img src="{{ work.image }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
+                {%- comment %} A video is written after or in place of its still. {% endcomment %}
+                {%- assign still = work.image | split: " " | first | replace: ".mp4", ".avif" %}
+                <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}"{% assign blur = site.data.blurs[still] %}{% if blur or work.crop %} style="{% if blur %}--blur: url({{ blur }});{% endif %}{% if work.crop %}--from-top: {{ work.crop }}{% endif %}"{% endif %}>{% if work.image %}<img src="{{ still }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
                 {%- if work.more %}
-                <button type="button" class="next" data-pictures="{{ work.image }},{{ work.more | join: "," }}" aria-label="Next picture: {{ work.name | escape }}" hidden><i class="on"></i>{% for picture in work.more %}<i></i>{% endfor %}</button>
+                <div class="turns" data-pictures="{{ work.image }},{{ work.more | join: "," }}" hidden>
+                    <i class="on"></i>{% for picture in work.more %}<i{% if picture contains ".mp4" or picture contains " vimeo:" %} class="video"{% endif %}></i>{% endfor %}
+                    <button type="button" class="prev" aria-label="Previous picture: {{ work.name | escape }}"></button>
+                    <button type="button" class="next" aria-label="Next picture: {{ work.name | escape }}"></button>
+                </div>
                 {%- endif %}
                 {%- comment %} The phone's full list: a featured work's small.avif, or the picture itself if there is none. {% endcomment %}
-                {%- assign picture = work.image | default: work.logo %}
+                {%- assign picture = still | default: work.logo %}
                 {%- if work.featured and picture %}
                 {%- assign small = picture | replace: "/01.avif", "/small.avif" %}
                 {%- assign found = site.static_files | where: "path", small | first %}
@@ -180,7 +186,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
         const slide = { duration: 520, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' };
         const parts = [document.querySelector('header'), ...rows, document.querySelector('footer')];
-        const details = row => [...row.querySelectorAll('.about, .with, .links, .pic, .next')].filter(el => el.offsetParent);
+        const details = row => [...row.querySelectorAll('.about, .with, .links, .pic, .turns')].filter(el => el.offsetParent);
         const heightOf = el => el.getBoundingClientRect().height;
         let moves = [];
         let settle = () => {};
@@ -277,73 +283,132 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (event.animationName !== 'focus') img.classList.remove('arriving', 'upwards');
             });
         });
-        // A film lies over its still, clear until it plays, and rests while it is
-        // out of the window. Only the still is shown to those who want less motion.
+        // A film lies over its still, clear until it moves. The next one along is
+        // fetched ahead and waits at its first frame, so that it starts at once.
+        // Films rest while they are out of the window. Only the still is shown to
+        // those who want less motion.
         const vimeo = 'https://player.vimeo.com';
         const tell = (frame, method, value) => frame.contentWindow?.postMessage(JSON.stringify({ method, value }), vimeo);
-        const films = new IntersectionObserver(entries => entries.forEach(({ target: film, isIntersecting }) => {
-            if (!film.isConnected) films.unobserve(film);
-            else if (film.localName === 'iframe') tell(film, isIntersecting ? 'play' : 'pause');
-            else if (isIntersecting) film.play().catch(() => {});
-            else film.pause();
-        }));
-        function addFilm(pic, picture) {
+        const isFilm = picture => / vimeo:|\.mp4$/.test(picture);
+        function makeFilm(picture) {
             const [src, id, size] = picture.split(' ');
-            if (calm.matches || !(id || src.endsWith('.mp4'))) return;
-            const film = document.createElement(id ? 'iframe' : 'video');
-            film.className = 'film';
-            film.tabIndex = -1;
+            const el = document.createElement(id ? 'iframe' : 'video');
+            const film = { el, warm: false, wanted: false };
+            const show = () => { if (film.wanted) el.classList.add('on'); };
+            el.className = 'film';
+            el.tabIndex = -1;
             if (id) {
                 const [w, h] = size.split('x');
-                film.style.setProperty('--shape', w / h);
-                film.allow = 'autoplay';
-                film.title = 'Video';
-                film.src = `${vimeo}/video/${id.replace('vimeo:', '')}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
+                el.style.setProperty('--shape', w / h);
+                el.allow = 'autoplay';
+                el.title = 'Video';
+                el.src = `${vimeo}/video/${id.replace('vimeo:', '')}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
+                // It plays until its first frames are in, on show or not.
+                film.play = () => {
+                    film.wanted = true;
+                    if (film.warm) {
+                        tell(el, 'play');
+                        show();
+                    }
+                };
+                film.rest = () => {
+                    film.wanted = false;
+                    if (film.warm) tell(el, 'pause');
+                };
+                film.rewind = () => { if (film.warm) tell(el, 'setCurrentTime', 0); };
+                film.hear = event => {
+                    if (event === 'ready') tell(el, 'addEventListener', 'timeupdate');
+                    if (event !== 'timeupdate' && event !== 'playProgress') return;
+                    if (film.wanted) show();
+                    else if (!film.warm) {
+                        tell(el, 'pause');
+                        tell(el, 'setCurrentTime', 0);
+                    }
+                    film.warm = true;
+                };
             } else {
-                film.muted = film.loop = film.playsInline = true;
-                film.addEventListener('playing', () => film.classList.add('on'), { once: true });
-                film.src = src;
+                el.muted = el.loop = el.playsInline = true;
+                el.preload = 'auto';
+                el.src = src;
+                el.addEventListener('playing', show);
+                film.play = () => {
+                    film.wanted = true;
+                    el.play().catch(() => {});
+                };
+                film.rest = () => {
+                    film.wanted = false;
+                    el.pause();
+                };
+                film.rewind = () => { el.currentTime = 0; };
             }
-            pic.append(film);
-            films.observe(film);
+            return film;
         }
+        const framed = new Set();
         addEventListener('message', ({ origin, source, data }) => {
             if (origin !== vimeo) return;
-            const film = [...document.querySelectorAll('iframe.film')].find(el => el.contentWindow === source);
-            if (!film) return;
-            const { event } = typeof data === 'string' ? JSON.parse(data) : data;
-            if (event === 'ready') ['play', 'timeupdate'].forEach(name => tell(film, 'addEventListener', name));
-            else if (['play', 'timeupdate', 'playProgress'].includes(event)) film.classList.add('on');
+            const film = [...framed].find(({ el }) => el.contentWindow === source);
+            if (film) film.hear((typeof data === 'string' ? JSON.parse(data) : data).event);
         });
-        // A work with several pictures: pressing the picture shows the next one,
-        // and after the last comes the first again. One small
-        // square stands for each picture; the one on show is solid.
-        document.querySelectorAll('.next').forEach(button => {
-            const pic = button.parentElement.querySelector('.pic');
-            const dots = [...button.children];
-            const pictures = button.dataset.pictures.split(',');
-            let at = 0;
+        // A work with several pictures: pressing the right half of the picture
+        // shows the next one, the left half the one before; the two ends meet.
+        // One small square stands for each picture, a triangle for a video; the
+        // one on show is solid.
+        document.querySelectorAll('.turns').forEach(turns => {
+            const pic = turns.parentElement.querySelector('.pic');
+            const dots = [...turns.querySelectorAll('i')];
+            const pictures = turns.dataset.pictures.split(',');
+            const films = new Map();
+            const step = by => (at + by + pictures.length) % pictures.length;
             const still = i => pictures[i].split(' ')[0].replace('.mp4', '.avif');
-            const fetchNext = () => { new Image().src = still((at + 1) % pictures.length); };
-            button.hidden = false;
-            button.addEventListener('click', async () => {
-                const turn = at = (at + 1) % pictures.length;
+            let at = 0;
+            let inView = false;
+            // The film on show plays; the one after it and the one before are kept ready.
+            function setFilms() {
+                if (calm.matches) return;
+                const near = [at, step(1), step(-1)];
+                films.forEach((film, i) => {
+                    if (i !== at) {
+                        film.rest();
+                        film.el.classList.remove('on');
+                        film.rewind();
+                    }
+                    if (near.includes(i)) return;
+                    film.el.remove();
+                    framed.delete(film);
+                    films.delete(i);
+                });
+                if (inView) [at, step(1)].forEach(i => {
+                    if (films.has(i) || !isFilm(pictures[i])) return;
+                    const film = makeFilm(pictures[i]);
+                    films.set(i, film);
+                    if (film.hear) framed.add(film);
+                    pic.append(film.el);
+                });
+                const film = films.get(at);
+                if (film && inView) film.play();
+                else film?.rest();
+            }
+            async function go(by) {
+                const turn = at = step(by);
                 const img = new Image();
                 img.alt = '';
                 img.src = still(at);
                 if (at) img.style.objectPosition = 'center';
-                fetchNext();
+                new Image().src = still(step(by));
                 await img.decode().catch(() => {});
                 if (turn !== at) return;
-                pic.replaceChildren(img);
-                addFilm(pic, pictures[at]);
+                pic.querySelector('img').replaceWith(img);
+                setFilms();
                 dots.forEach((dot, i) => dot.classList.toggle('on', i === at));
-            });
-            new IntersectionObserver((entries, seen) => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                seen.disconnect();
-                fetchNext();
-            }).observe(button);
+            }
+            turns.hidden = false;
+            turns.querySelector('.prev').addEventListener('click', () => go(-1));
+            turns.querySelector('.next').addEventListener('click', () => go(1));
+            new IntersectionObserver(entries => {
+                inView = entries.at(-1).isIntersecting;
+                if (inView) new Image().src = still(step(1));
+                setFilms();
+            }).observe(turns);
         });
         // Phones only: titles are plain text; the links are under them.
         const titles = [...document.querySelectorAll('h2 a')].map(a => [a, a.getAttribute('href')]);

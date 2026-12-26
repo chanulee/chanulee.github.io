@@ -31,7 +31,9 @@
 #   more    further pictures, one a line; pressing the picture shows the next.
 #           Video without sound, over and over:
 #             /resources/works/NAME/03.mp4, with its first frame beside it as 03.avif
-#             /resources/works/NAME/04.avif vimeo:123456789 1920x1080 (still, number, size)
+#             /resources/works/NAME/04.avif vimeo:123456789 1920x1080 (still, number, size;
+#             the still must have the video's shape)
+#           The first picture can be a video too.
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
 #   logo    a black (#111) SVG logo, for a work without a picture
@@ -241,14 +243,14 @@
   year: "2025"
   with: ["Map Project Office"]
   keywords: [Personal AI, Human-AI Interaction, Cognition, Hardware, Ritual, Humanism, Product]
-  image: /resources/works/cognitive-bloom/01.avif
+  image: /resources/works/cognitive-bloom/01.mp4
   more:
     - /resources/works/cognitive-bloom/02.avif
-    - /resources/works/cognitive-bloom/03.avif vimeo:1129472004 1920x1920
-    - /resources/works/cognitive-bloom/04.avif
+    - /resources/works/cognitive-bloom/03.avif
+    - /resources/works/cognitive-bloom/04.avif vimeo:1129472004 1920x1920
     - /resources/works/cognitive-bloom/05.avif
     - /resources/works/cognitive-bloom/06.avif
-    - /resources/works/cognitive-bloom/07.mp4
+    - /resources/works/cognitive-bloom/07.avif
     - /resources/works/cognitive-bloom/08.avif
     - /resources/works/cognitive-bloom/09.avif
     - /resources/works/cognitive-bloom/10.avif
@@ -377,26 +379,25 @@
   year: "2024"
   with: ["Pentagram"]
   keywords: [Web, Visual Language]
-  image: /resources/works/twelvelabs/01.avif
+  image: /resources/works/twelvelabs/01.avif vimeo:1075631649 1920x1080
   more:
-    - /resources/works/twelvelabs/02.avif vimeo:1075631649 1920x1080
-    - /resources/works/twelvelabs/03.avif
-    - /resources/works/twelvelabs/04.avif vimeo:1075632202 1920x1081
-    - /resources/works/twelvelabs/05.avif vimeo:1075679311 1920x1920
-    - /resources/works/twelvelabs/06.avif vimeo:1075631697 1920x1081
-    - /resources/works/twelvelabs/07.avif vimeo:1075632033 1920x1080
-    - /resources/works/twelvelabs/08.avif vimeo:1075632115 1920x1080
-    - /resources/works/twelvelabs/09.avif vimeo:1075629984 1920x1080
+    - /resources/works/twelvelabs/02.avif
+    - /resources/works/twelvelabs/03.avif vimeo:1075632202 1920x1081
+    - /resources/works/twelvelabs/04.avif vimeo:1075679311 1920x1920
+    - /resources/works/twelvelabs/05.avif vimeo:1075631697 1920x1081
+    - /resources/works/twelvelabs/06.avif vimeo:1075632033 1920x1080
+    - /resources/works/twelvelabs/07.avif vimeo:1075632115 1920x1080
+    - /resources/works/twelvelabs/08.avif vimeo:1075629984 1920x1080
+    - /resources/works/twelvelabs/09.avif
     - /resources/works/twelvelabs/10.avif
-    - /resources/works/twelvelabs/11.avif
-    - /resources/works/twelvelabs/12.avif vimeo:1075632327 1920x1080
-    - /resources/works/twelvelabs/13.avif
-    - /resources/works/twelvelabs/14.avif vimeo:1075632644 1920x1920
-    - /resources/works/twelvelabs/15.avif vimeo:1075632817 1920x2565
-    - /resources/works/twelvelabs/16.avif vimeo:1075632870 1920x1081
-    - /resources/works/twelvelabs/17.avif vimeo:1075633352 1920x1080
+    - /resources/works/twelvelabs/11.avif vimeo:1075632327 1920x1080
+    - /resources/works/twelvelabs/12.avif
+    - /resources/works/twelvelabs/13.avif vimeo:1075632644 1920x1920
+    - /resources/works/twelvelabs/14.avif vimeo:1075632817 1920x2565
+    - /resources/works/twelvelabs/15.avif vimeo:1075632870 1920x1081
+    - /resources/works/twelvelabs/16.avif vimeo:1075633352 1920x1080
+    - /resources/works/twelvelabs/17.avif
     - /resources/works/twelvelabs/18.avif
-    - /resources/works/twelvelabs/19.avif
 
 - name: "Digital Doubles"
   featured: true
