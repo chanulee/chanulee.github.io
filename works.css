@@ -276,7 +276,7 @@ header button[aria-pressed="true"] {
     border: 0;
     padding: 0;
     background: none;
-    color: #111;
+    color: #fff;
     font: inherit;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
@@ -284,12 +284,6 @@ header button[aria-pressed="true"] {
 
 .next[hidden] {
     display: none;
-}
-
-/* On the page's own blue, so it reads over any picture. */
-.next span:not(:empty) {
-    padding: 0.2em 0.5em;
-    background: #eef5fd;
 }
 
 /* A whole page or poster, uncropped, with the grey showing around it. */
