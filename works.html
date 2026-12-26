@@ -251,16 +251,30 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         }
         rows.forEach(row => row.querySelector('.more').addEventListener('click', () => toggle(row)));
 
-        // A picture that arrives late sharpens over its blurred copy.
+        // A picture that arrives late sharpens over its blurred copy once it is
+        // loaded and in the window, from the edge that came in first.
+        let lastY = scrollY;
+        let goingUp = false;
+        addEventListener('scroll', () => {
+            if (scrollY !== lastY) goingUp = scrollY < lastY;
+            lastY = scrollY;
+        }, { passive: true });
+        const arrivals = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target: img, boundingClientRect: box }) => {
+            if (!isIntersecting) return;
+            arrivals.unobserve(img);
+            const upwards = box.top < 0 || (goingUp && box.bottom <= innerHeight);
+            img.classList.toggle('upwards', upwards);
+            img.classList.replace('unseen', 'arriving');
+        }), { threshold: 0.1 });
         document.querySelectorAll('.pic img, .thumb img').forEach(img => {
             if (img.complete && img.naturalWidth) return;
             img.classList.add('unseen');
             img.addEventListener('load', async () => {
                 await img.decode().catch(() => {});
-                img.classList.replace('unseen', 'arriving');
+                arrivals.observe(img);
             }, { once: true });
             img.addEventListener('animationend', event => {
-                if (event.animationName !== 'focus') img.classList.remove('arriving');
+                if (event.animationName !== 'focus') img.classList.remove('arriving', 'upwards');
             });
         });
         // A work with several pictures: pressing the picture shows the next one,

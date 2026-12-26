@@ -199,8 +199,9 @@ header button[aria-pressed="true"] {
     display: none;
 }
 
-/* Then the picture comes into focus over it, the middle ahead of the
-   edges. The mask fades out over its whole width, so no circle shows. */
+/* Then the picture comes into focus over it, from the edge that scrolled into
+   the window first: the top on the way down, the bottom on the way back up.
+   The mask is three times as tall as the picture: solid, fading, clear. */
 .pic img {
     position: relative;
 }
@@ -210,10 +211,15 @@ header button[aria-pressed="true"] {
 }
 
 .arriving {
-    --focus: radial-gradient(closest-side, #000 20%, rgb(0 0 0 / 0.74) 40%, rgb(0 0 0 / 0.34) 62%, rgb(0 0 0 / 0.09) 82%, transparent) center / 720% 720% no-repeat;
+    --focus: linear-gradient(to bottom, #000 33%, rgb(0 0 0 / 0.5) 50%, transparent 67%) 0 0 / 100% 300% no-repeat;
     -webkit-mask: var(--focus);
     mask: var(--focus);
-    animation: focus 0.75s cubic-bezier(0.25, 0, 0.3, 1), spread 1.6s linear;
+    animation: focus 0.9s cubic-bezier(0.25, 0, 0.3, 1), sweep 1.3s cubic-bezier(0.35, 0.1, 0.65, 0.9);
+}
+
+.arriving.upwards {
+    --focus: linear-gradient(to top, #000 33%, rgb(0 0 0 / 0.5) 50%, transparent 67%) 0 100% / 100% 300% no-repeat;
+    animation-name: focus, sweep-up;
 }
 
 .thumb .arriving {
@@ -223,29 +229,21 @@ header button[aria-pressed="true"] {
 }
 
 @keyframes focus {
+    from { filter: blur(12px); }
+    to { filter: blur(0); }
+}
+
+@keyframes sweep {
     from {
-        opacity: 0;
-        filter: blur(14px);
-        transform: scale(1.03);
-    }
-
-    60% { opacity: 1; }
-
-    to {
-        filter: blur(0);
-        transform: none;
+        -webkit-mask-position: 0 100%;
+        mask-position: 0 100%;
     }
 }
 
-@keyframes spread {
+@keyframes sweep-up {
     from {
-        -webkit-mask-size: 70% 70%;
-        mask-size: 70% 70%;
-    }
-
-    65% {
-        -webkit-mask-size: 260% 260%;
-        mask-size: 260% 260%;
+        -webkit-mask-position: 0 0;
+        mask-position: 0 0;
     }
 }
 
