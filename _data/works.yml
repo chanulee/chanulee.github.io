@@ -41,6 +41,8 @@
   image: /resources/works/openplayer.avif
   more:
     - /resources/works/openplayer-2.avif
+    - /resources/works/openplayer-11.avif
+    - /resources/works/openplayer-12.avif
     - /resources/works/openplayer-3.avif
     - /resources/works/openplayer-4.avif
     - /resources/works/openplayer-5.avif
@@ -63,6 +65,14 @@
   year: "2026"
   with: ["Hanyang University ERICA College of Design"]
   keywords: [Neural Interfaces, Research, Visual Language, Creative Coding]
+  image: /resources/works/neural-aesthetics.avif
+  more:
+    - /resources/works/neural-aesthetics-2.avif
+    - /resources/works/neural-aesthetics-3.avif
+    - /resources/works/neural-aesthetics-4.avif
+    - /resources/works/neural-aesthetics-5.avif
+    - /resources/works/neural-aesthetics-6.avif
+    - /resources/works/neural-aesthetics-7.avif
 
 - name: "AI Event Horizon 2027"
   url: /thoughts/ai-event-horizon-2027/
@@ -190,6 +200,9 @@
   year: "2026"
   keywords: [Web, Product, Visual Language, Creative Coding]
   image: /resources/works/soft-gradient.avif
+  more:
+    - /resources/works/soft-gradient-2.avif
+    - /resources/works/soft-gradient-3.avif
 
 - name: "BYOHW"
   about: "Build your own hardware. A ruler made as a printed circuit board"
