@@ -25,8 +25,8 @@
 #                                   (the order is the one below, not the numbers;
 #                                   never give a number to another picture, or browsers
 #                                   that kept the old one show it in the wrong place)
-#             small.avif            optional, about 170 wide: a featured work's tiny
-#                                   picture in the phone's full list
+#             small.avif            optional, about 170 wide: the tiny picture in
+#                                   the phone's full list
 #             original/             the files they were made from, same numbers
 #           Optional: a small blurred copy in blurs.yml, shown while the picture loads
 #   crop    which part of the image the frame shows, top to bottom: 0% the top,
@@ -58,11 +58,9 @@
     - /resources/works/openplayer/02.avif
     - /resources/works/openplayer/03.avif
     - /resources/works/openplayer/04.avif
-    - /resources/works/openplayer/05.avif
     - /resources/works/openplayer/06.avif
     - /resources/works/openplayer/07.avif
-    - /resources/works/openplayer/08.avif
-    - /resources/works/openplayer/09.avif
+    - /resources/works/openplayer/13.avif
     - /resources/works/openplayer/10.avif
     - /resources/works/openplayer/11.avif
     - /resources/works/openplayer/12.avif
@@ -188,7 +186,6 @@
   image: /resources/works/creative-rnd/01.avif
 
 - name: "Open Studio / Prototype"
-  featured: true
   about: "Two-day open studio and work-in-progress show"
   year: "2026"
   with: ["Layer/Ply", "Studio Edul"]
