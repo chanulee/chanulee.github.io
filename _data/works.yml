@@ -39,6 +39,7 @@
 #           The first picture can be a video too.
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
+#   grey    true keeps the grey behind a picture with a see-through background
 #   logo    a black (#111) SVG logo, for a work without a picture; with "more", it comes
 #           before those pictures
 
@@ -232,6 +233,7 @@
   year: "2026"
   keywords: [Hardware, Product]
   image: /resources/works/byohw/01.avif
+  grey: true
   more:
     - /resources/works/byohw/02.avif
 
@@ -576,6 +578,7 @@
   by: "Superbloom"
   keywords: [Web]
   image: /resources/works/yeemock-gallery/01.avif
+  inset: true
 
 - name: "ETNAH NFT marketplace"
   press:
