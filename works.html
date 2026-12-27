@@ -203,7 +203,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
         const slide = { duration: 520, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' };
         const parts = [document.querySelector('header'), ...rows, document.querySelector('footer')];
-        const details = row => [...row.querySelectorAll('.about, .with, .links, .pic, .turns')].filter(el => el.offsetParent);
+        const details = row => [...row.querySelectorAll('.about, .with, .links, .pic, .turns, .strip')].filter(el => el.offsetParent);
         const heightOf = el => el.getBoundingClientRect().height;
         let moves = [];
         let settle = () => {};
@@ -231,12 +231,81 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             return seenAs(at, { x: part('x'), y: part('y'), width: part('width'), height: part('height') });
         });
 
+        // Larger screens: an open row's pictures stand side by side, from the
+        // title's column on. They are scrolled sideways; pressing one goes on to
+        // the next. The row's own picture grows into the place of the first.
+        const strips = new Map();
+        function layOut(row) {
+            const pic = row.querySelector('.pic');
+            const first = pic.querySelector('img');
+            if (!first || phone.matches) return;
+            const { pictures, ratios } = row.querySelector('.turns')?.dataset ?? { pictures: first.getAttribute('src'), ratios: '' };
+            const kind = ['inset', 'logo', 'grey'].find(name => pic.classList.contains(name));
+            const shapes = ratios.split(',');
+            const films = [];
+            const strip = document.createElement('div');
+            strip.className = 'strip';
+            const near = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+                const item = films.find(({ frame }) => frame === target);
+                if (isIntersecting && !item.film) {
+                    item.film = makeFilm(item.picture);
+                    if (item.film.hear) {
+                        framed.add(item.film);
+                        const img = target.querySelector('img');
+                        img.classList.add('waiting-film');
+                        setTimeout(() => img.classList.remove('waiting-film'), 5000);
+                    }
+                    target.append(item.film.el);
+                }
+                if (isIntersecting) item.film.play();
+                else item.film?.rest();
+            }));
+            pictures.split(',').forEach((picture, i) => {
+                const frame = document.createElement('div');
+                const img = new Image();
+                const film = isFilm(picture);
+                const type = picture.endsWith('.svg') ? 'logo' : film || kind === 'logo' ? '' : kind ?? '';
+                frame.className = `frame ${type}`;
+                const shape = type === 'inset' || type === 'logo' ? '' : shapes[i] || row.style.getPropertyValue('--ratio');
+                if (shape) frame.style.setProperty('--ratio', shape);
+                img.alt = '';
+                img.src = picture.split(' ')[0].replace('.mp4', '.avif');
+                if (i) {
+                    frame.classList.add('empty');
+                    img.decode().catch(() => {}).then(() => frame.classList.remove('empty'));
+                }
+                frame.append(img);
+                strip.append(frame);
+                if (film && !calm.matches) {
+                    films.push({ frame, picture });
+                    near.observe(frame);
+                }
+            });
+            strip.addEventListener('click', () => {
+                const start = parseFloat(getComputedStyle(strip).paddingLeft);
+                const stops = [...strip.children].map(frame => frame.offsetLeft - start);
+                const end = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2;
+                const to = end ? 0 : stops.find(x => x > strip.scrollLeft + 2) ?? 0;
+                strip.scrollTo({ left: to, behavior: calm.matches ? 'auto' : 'smooth' });
+            });
+            strips.set(row, { strip, clear: () => {
+                near.disconnect();
+                films.forEach(({ film }) => framed.delete(film));
+                strip.remove();
+                strips.delete(row);
+            } });
+            row.append(strip);
+        }
+
         function toggle(row) {
             const more = row.querySelector('.more');
             const open = more.getAttribute('aria-expanded') !== 'true';
             more.setAttribute('aria-expanded', open);
             if (calm.matches) {
+                strips.get(row)?.clear();
+                if (open) layOut(row);
                 row.classList.toggle('open', open);
+                strips.get(row)?.strip.classList.add('ready');
                 return;
             }
 
@@ -250,6 +319,13 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             moves.forEach(move => move.cancel());
             moves = [];
             settle();
+            if (open) {
+                strips.get(row)?.clear();
+                layOut(row);
+            }
+            const strip = strips.get(row)?.strip;
+            const away = !open && strip?.scrollLeft > 4;
+            if (!away) strip?.classList.remove('ready');
 
             row.classList.toggle('open', open);
             const after = details(row);
@@ -274,13 +350,19 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 play(el, [{ transform: `translateY(${top - now}px)` }, { transform: 'none' }], slide);
             });
             const main = play(row, [
-                { clipPath: `inset(0px 0px ${full - seen}px 0px)` },
-                { clipPath: `inset(0px 0px ${full - end}px 0px)` },
+                { clipPath: `inset(0px -100px ${full - seen}px -100px)` },
+                { clipPath: `inset(0px -100px ${full - end}px -100px)` },
             ], { ...slide, fill: 'forwards' });
             if (from) {
                 const now = boxIn(row);
-                play(pic, grow(now, from, small || now), { ...slide, fill: 'forwards' });
+                if (away) {
+                    // Its first picture is out of sight: the tiny one fades in.
+                    const there = { ...seenAs(now, small), visibility: 'visible' };
+                    play(pic, [{ ...there, opacity: 0 }, { ...there, opacity: 1 }], { ...slide, easing: 'ease', fill: 'forwards' });
+                } else play(pic, grow(now, from, small || now), { ...slide, fill: 'forwards' });
             }
+            if (open) [...strip?.children ?? []].slice(1, 8).forEach((frame, i) =>
+                play(frame, [{ transform: `translateX(${60 + 40 * i}px)` }, { transform: 'none' }], { ...slide, duration: 800 }));
             const shown = new Map(before);
             if (open) {
                 after.forEach(el => {
@@ -294,12 +376,17 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             settle = () => {
                 row.classList.remove('closing');
                 row.style.marginBottom = '';
+                if (!open) strips.get(row)?.clear();
                 settle = () => {};
             };
             main.onfinish = () => {
                 settle();
-                moves.forEach(move => move.cancel());
-                moves = [];
+                moves.filter(move => !strip?.contains(move.effect.target)).forEach(move => move.cancel());
+                moves = moves.filter(move => move.playState === 'running');
+                if (!open || !strip) return;
+                strip.querySelector('img').decode().catch(() => {}).then(() => {
+                    if (row.classList.contains('open')) strip.classList.add('ready');
+                });
             };
         }
         rows.forEach(row => row.querySelector('.more').addEventListener('click', () => toggle(row)));
@@ -354,6 +441,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             moves.forEach(move => move.cancel());
             moves = [];
             settle();
+            strips.forEach(({ clear }) => clear());
             rows.forEach(row => {
                 row.classList.remove('open');
                 row.querySelector('.more').setAttribute('aria-expanded', 'false');
@@ -516,7 +604,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (turn !== at) return;
                 pic.classList.toggle('logo', pictures[at].endsWith('.svg'));
                 pic.querySelector('img').replaceWith(img);
-                turns.parentElement.style.setProperty('--ratio', ratios[at] || 21 / 16);
+                turns.parentElement.style.setProperty('--ratio', (at || !pic.classList.contains('inset')) && ratios[at] || 21 / 16);
                 setFilms();
                 if (films.get(at)?.warm === false && films.get(at).hear) {
                     img.classList.add('waiting-film');
@@ -576,7 +664,10 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             featured = !featured;
             fresh = true;
             gliding = !phone.matches && !calm.matches;
-            if (gliding) firsts.forEach(first => first());
+            if (gliding) {
+                firsts.forEach(first => first());
+                strips.forEach(({ strip }) => strip.classList.remove('ready'));
+            }
             view.classList.add('changing');
             change();
         }
