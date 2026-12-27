@@ -554,7 +554,6 @@ video.film {
     }
 
     ol:not(.featured) .pic {
-        --soft: 3px;
         grid-row: 1;
         justify-self: start;
         width: calc(28px * var(--ratio, 1.3125));
@@ -588,7 +587,8 @@ video.film {
         grid-row: 2;
         margin: 20px -1.65em 0;
         padding: 0 1.65em 0 calc(1.65em + (100% - 12.6em) / 5 + 2.8em);
-        overflow-x: auto;
+        overflow: auto hidden;
+        will-change: scroll-position;
         overscroll-behavior-x: contain;
         scrollbar-width: none;
         -webkit-user-select: none;
@@ -645,6 +645,20 @@ video.film {
 
     .frame .coming {
         opacity: 0;
+    }
+
+    /* The tiny ones only fade in: a blur for each would slow the scrolling. */
+    ol:not(.featured) .pic::before {
+        filter: none;
+        animation: none;
+    }
+
+    ol:not(.featured) .pic .arriving {
+        margin: 0;
+        padding: 0;
+        -webkit-mask: none;
+        mask: none;
+        animation: appear 0.4s ease;
     }
 
     /* The tiny picture makes way for the large ones. */

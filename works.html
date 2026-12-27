@@ -248,21 +248,25 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const films = [];
             const strip = document.createElement('div');
             strip.className = 'strip';
+            // Films are made one by one once the row has opened, not while the
+            // pictures are being scrolled; only those in the window play.
             const near = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
                 const item = films.find(({ frame }) => frame === target);
-                if (isIntersecting && !item.film) {
-                    item.film = makeFilm(item.picture);
-                    if (item.film.hear) {
-                        framed.add(item.film);
-                        const img = target.querySelector('img');
-                        img.classList.add('waiting-film');
-                        setTimeout(() => img.classList.remove('waiting-film'), 5000);
-                    }
-                    target.append(item.film.el);
-                }
-                if (isIntersecting) item.film.play();
+                item.seen = isIntersecting;
+                if (isIntersecting) item.film?.play();
                 else item.film?.rest();
             }));
+            const ready = item => {
+                item.film = makeFilm(item.picture);
+                if (item.film.hear) {
+                    framed.add(item.film);
+                    const img = item.frame.querySelector('img');
+                    img.classList.add('waiting-film');
+                    setTimeout(() => img.classList.remove('waiting-film'), 5000);
+                }
+                item.frame.append(item.film.el);
+                if (item.seen) item.film.play();
+            };
             pictures.forEach((picture, i) => {
                 const frame = document.createElement('div');
                 const img = new Image();
@@ -286,61 +290,59 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 }
             });
 
-            let run;
-            const stop = () => cancelAnimationFrame(run);
+            const timers = films.map((item, i) => setTimeout(ready, 700 + 200 * i, item));
             const most = () => strip.scrollWidth - strip.clientWidth;
             const stops = () => {
                 const start = parseFloat(getComputedStyle(strip).paddingLeft);
                 return [...strip.children].map(frame => Math.min(frame.offsetLeft - start, most()));
             };
-            function slideTo(to) {
-                const from = strip.scrollLeft;
-                let began;
-                stop();
-                if (calm.matches) strip.scrollLeft = to;
-                else run = requestAnimationFrame(function step(now) {
-                    began ??= now;
-                    const part = Math.min((now - began) / 750, 1);
-                    strip.scrollLeft = from + (to - from) * (1 - (1 - part) ** 4);
-                    if (part < 1) run = requestAnimationFrame(step);
-                });
-            }
+            const slideTo = left => strip.scrollTo({ left, behavior: calm.matches ? 'auto' : 'smooth' });
             function next(step = 1, at = strip.scrollLeft) {
                 const all = stops();
                 const to = step > 0 ? all.find(x => x > at + 2) : all.findLast(x => x < at - 2);
                 slideTo(to ?? (step > 0 ? 0 : at));
             }
 
-            // A mouse drags it; let go, it runs on a little to the nearest picture.
+            // A mouse drags it. Let go, it runs on at the speed of the hand and
+            // slows down by itself, wherever that is.
             let held;
+            let run;
+            const stop = () => cancelAnimationFrame(run);
             strip.addEventListener('wheel', stop, { passive: true });
             strip.addEventListener('pointerdown', event => {
                 stop();
                 held = null;
-                if (event.pointerType === 'mouse' && event.button === 0 && most() > 1)
-                    held = { x: event.clientX, left: strip.scrollLeft, last: event.clientX, time: event.timeStamp, speed: 0 };
+                if (event.pointerType === 'mouse' && event.button === 0 && most() > 1) held = { x: event.clientX };
             });
             strip.addEventListener('pointermove', event => {
                 if (!held || !event.buttons) return;
-                if (!held.moved && Math.abs(event.clientX - held.x) < 5) return;
                 if (!held.moved) {
-                    held.moved = true;
+                    if (Math.abs(event.clientX - held.x) < 4) return;
+                    // From here on, so that it does not start with a leap.
+                    Object.assign(held, { moved: true, x: event.clientX, left: strip.scrollLeft, trail: [] });
                     strip.setPointerCapture(event.pointerId);
                     strip.classList.add('held');
                 }
-                const time = Math.max(event.timeStamp - held.time, 1);
-                held.speed = 0.7 * (held.last - event.clientX) / time + 0.3 * held.speed;
-                held.last = event.clientX;
-                held.time = event.timeStamp;
+                held.trail = [...held.trail, { x: event.clientX, time: event.timeStamp }].filter(({ time }) => event.timeStamp - time < 100);
                 strip.scrollLeft = held.left + held.x - event.clientX;
             });
             const letGo = event => {
                 strip.classList.remove('held');
-                if (!held?.moved) return;
-                const speed = event.timeStamp - held.time > 80 ? 0 : held.speed;
-                const aim = strip.scrollLeft + speed * 260;
-                const all = stops();
-                slideTo(all.reduce((best, x) => Math.abs(x - aim) < Math.abs(best - aim) ? x : best));
+                if (!held?.moved || calm.matches) return;
+                const recent = held.trail.filter(({ time }) => event.timeStamp - time < 100);
+                const first = recent[0];
+                const last = recent.at(-1);
+                if (!first || last.time - first.time < 8) return;
+                const speed = Math.max(-4, Math.min(4, (first.x - last.x) / (last.time - first.time)));
+                const from = strip.scrollLeft;
+                let began;
+                run = requestAnimationFrame(function step(now) {
+                    began ??= now - 16;
+                    const past = now - began;
+                    const at = from + speed * 325 * (1 - Math.exp(-past / 325));
+                    strip.scrollLeft = at;
+                    if (past < 2000 && at > 0 && at < most()) run = requestAnimationFrame(step);
+                });
             };
             strip.addEventListener('pointerup', letGo);
             strip.addEventListener('pointercancel', letGo);
@@ -358,6 +360,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             });
             strips.set(row, { strip, next, clear: () => {
                 stop();
+                timers.forEach(clearTimeout);
                 near.disconnect();
                 films.forEach(({ film }) => framed.delete(film));
                 strip.remove();
@@ -415,7 +418,11 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const strip = open && strips.get(row)?.strip;
             const top = row.getBoundingClientRect().top;
             const foot = strip ? strip.getBoundingClientRect().bottom + 48 : 0;
+            // The page scrolls at once; the moves below start from the old places,
+            // so that it all slides over as one.
             const away = !strip ? 0 : top < 24 ? top - 24 : Math.max(0, Math.min(foot - innerHeight, top - 24));
+
+            if (away) scrollBy({ top: away, behavior: 'instant' });
 
             const play = (el, frames, options) => {
                 const move = el.animate(frames, options);
@@ -454,18 +461,6 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             if (strip) [...strip.children].slice(0, 8).forEach((frame, i) => play(frame,
                 [{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }],
                 { duration: 700, delay: 80 + 60 * i, easing: ease, fill: 'backwards' }));
-            if (Math.abs(away) > 1) {
-                const start = scrollY;
-                let mine = true;
-                const quit = () => { mine = false; };
-                ['wheel', 'touchstart', 'keydown'].forEach(name => addEventListener(name, quit, { once: true, passive: true }));
-                requestAnimationFrame(function step() {
-                    if (!mine || main.playState === 'idle') return;
-                    const { progress } = main.effect.getComputedTiming();
-                    scrollTo({ top: start + away * (progress ?? 1), behavior: 'instant' });
-                    if (main.playState === 'running') requestAnimationFrame(step);
-                });
-            }
             settle = () => {
                 shutting.forEach(one => {
                     one.classList.remove('closing');
