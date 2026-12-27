@@ -47,6 +47,7 @@ h2 {
 }
 
 ol {
+    position: relative;
     display: grid;
     gap: 2.35em;
     list-style: none;
@@ -75,6 +76,14 @@ li {
 
 li[hidden] {
     display: none;
+}
+
+/* Not in the list any more, but still on its way out. */
+li.leaving {
+    display: grid;
+    position: absolute !important;
+    margin: 0 !important;
+    pointer-events: none;
 }
 
 /* The top of the page, on the same columns: title, keywords, years. It fills
