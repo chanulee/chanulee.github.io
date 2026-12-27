@@ -51,6 +51,7 @@ ol {
     gap: 2.35em;
     list-style: none;
     transition: opacity 0.4s ease;
+    overflow-anchor: none;
 }
 
 ol.changing {
@@ -197,7 +198,7 @@ header button[aria-pressed="true"] {
     position: absolute;
     inset: 0;
     background: var(--blur, none) center var(--from-top, 50%) / cover no-repeat content-box;
-    filter: blur(14px);
+    filter: blur(var(--soft, 14px));
 }
 
 /* Its edges close up as the picture arrives. */
@@ -251,7 +252,7 @@ header button[aria-pressed="true"] {
 }
 
 @keyframes focus {
-    from { filter: blur(14px); }
+    from { filter: blur(var(--soft, 14px)); }
     to { filter: blur(0); }
 }
 
@@ -418,14 +419,16 @@ video.film {
     text-wrap: balance;
 }
 
-/* Phones only, see below. */
+/* Only where rows open, and on phones: see below. */
 .more,
+.brief,
 .thumb {
     display: none;
 }
 
 /* Title and names are black, the rest of the text grey. */
 .about,
+.brief,
 .with span,
 .links {
     color: #6b7178;
@@ -465,6 +468,140 @@ video.film {
         grid-column: 3 / span 4;
         grid-row: 2;
         margin-top: 1.2em;
+    }
+}
+
+/* ---------- The full list on larger screens ----------
+   Two lines a work with room around them, and a picture as tall as the two,
+   in its own shape. Pressing a row opens the rest under it, with the picture
+   four columns wide. Between years, the room of one more row and a half. */
+
+@media (min-width: 768px) {
+    ol:not(.featured) {
+        gap: 0;
+        margin-top: -14px;
+    }
+
+    ol:not(.featured) li {
+        position: relative;
+        grid-template-rows: minmax(28px, auto) auto;
+        padding: 14px 0;
+    }
+
+    ol:not(.featured) .new-year {
+        margin-top: 84px;
+    }
+
+    ol:not(.featured) li:is(.open, .closing) {
+        grid-template-rows: auto auto;
+        padding-bottom: 98px;
+    }
+
+    /* Covers the row; the links and picture of an open row lie above it. */
+    ol:not(.featured) .more {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
+
+    ol:not(.featured) .open :is(a[href], .pic, .turns) {
+        z-index: 2;
+    }
+
+    ol:not(.featured) .open a[href] {
+        position: relative;
+    }
+
+    ol:not(.featured) .brief {
+        display: block;
+        overflow: hidden;
+        max-width: 100%;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        transition: color 0.4s ease, opacity 0.3s ease;
+    }
+
+    ol:not(.featured) .text {
+        position: relative;
+    }
+
+    ol:not(.featured) :is(.open, .closing) .brief {
+        position: absolute;
+    }
+
+    ol:not(.featured) .open .brief {
+        opacity: 0;
+    }
+
+    ol:not(.featured) li:not(.open, .closing) :is(.about, .with, .links, .turns),
+    ol:not(.featured) .pic:empty {
+        display: none;
+    }
+
+    ol:not(.featured) .pic {
+        --soft: 3px;
+        grid-row: 1;
+        justify-self: start;
+        width: calc(28px * var(--ratio, 1.3125));
+        height: 28px;
+        aspect-ratio: auto;
+    }
+
+    ol:not(.featured) .pic.logo img {
+        padding: 12%;
+    }
+
+    .pic.logo img {
+        transition: padding 0.5s ease;
+    }
+
+    ol:not(.featured) :is(.open, .closing) .text {
+        grid-row: 1 / span 2;
+    }
+
+    ol:not(.featured) :is(.open, .closing) .links {
+        display: flex;
+        flex-wrap: wrap;
+        grid-column: 8 / -1;
+        grid-row: 1;
+        column-gap: 1.2em;
+        margin-top: -0.2em;
+    }
+
+    /* In its own shape, whole, and no taller than the window. */
+    ol:not(.featured) :is(.open, .closing) :is(.pic, .turns) {
+        grid-column: 7 / -1;
+        grid-row: 2;
+        justify-self: start;
+        width: min(100%, 84vh * var(--ratio, 1.3125));
+        height: auto;
+        margin-top: 14px;
+        aspect-ratio: var(--ratio, 1.3125);
+    }
+
+    ol:not(.featured) .open .pic {
+        --soft: 14px;
+    }
+
+    ol:not(.featured) .open .pic.logo img {
+        padding: 29% 34%;
+    }
+
+    /* On the way to the other list: what is not in both goes first. */
+    ol.gliding :is(.brief, .about, .with, .links, .turns, .pic:empty),
+    ol.gliding:not(.featured) li:not([data-featured]) {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+}
+
+@media (min-width: 768px) and (hover: hover) {
+    ol:not(.featured) li:hover .brief {
+        color: #111;
     }
 }
 
