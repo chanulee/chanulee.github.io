@@ -474,7 +474,7 @@ video.film {
 /* ---------- The full list on larger screens ----------
    Two lines a work with room around them, and a picture as tall as the two,
    in its own shape. Pressing a row opens the rest under it, with the picture
-   four columns wide. Between years, the room of one more row and a half. */
+   four columns wide. Between years, the room of four rows. */
 
 @media (min-width: 768px) {
     ol:not(.featured) {
@@ -489,7 +489,7 @@ video.film {
     }
 
     ol:not(.featured) .new-year {
-        margin-top: 84px;
+        margin-top: 196px;
     }
 
     ol:not(.featured) li:is(.open, .closing) {
