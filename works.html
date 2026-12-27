@@ -423,6 +423,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 img.alt = '';
                 img.src = still(at);
                 if (at) img.style.objectPosition = 'center';
+                img.classList.toggle('still', isFilm(pictures[at]));
                 new Image().src = still(after());
                 await img.decode().catch(() => {});
                 if (turn !== at) return;
