@@ -75,6 +75,11 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 <p class="num">[{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}]</p>
                 <div class="text">
                     <h2>{% if work.url %}<a href="{{ work.url }}"{% if work.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ work.name | escape }}</a>{% else %}{{ work.name | escape }}{% endif %}</h2>
+                    {%- comment %} The desktop's full list: one line under the title, the first names given, or else the description. {% endcomment %}
+                    {%- assign names = work.with | default: work.by | default: work.host | default: work.at %}
+                    {%- if names or work.about %}
+                    <p class="brief">{% if names %}{{ names | join: ", " | escape }}{% else %}{{ work.about | escape }}{% endif %}</p>
+                    {%- endif %}
                     {%- if work.about %}
                     <p class="about">{{ work.about | escape }}</p>
                     {%- endif %}
@@ -130,6 +135,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         let featured = true;
         let toTop = false;
         let fresh = false;
+        let gliding = false;
         let timer;
         let frame;
 
@@ -155,9 +161,13 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const word = pressed()?.textContent;
             const shown = rows.filter(row => (!featured || 'featured' in row.dataset)
                 && (!word || row.dataset.keywords.split(',').includes(word)));
+            const from = gliding && !toTop && places();
             if (fresh) reset();
-            fresh = false;
+            fresh = gliding = false;
             rows.forEach(row => { row.hidden = !shown.includes(row); });
+            // The desktop's full list leaves room between years.
+            const yearOf = row => row?.querySelector('.year').textContent.slice(-4);
+            shown.forEach((row, i) => row.classList.toggle('new-year', i > 0 && yearOf(row) !== yearOf(shown[i - 1])));
             list.classList.toggle('featured', featured);
             countTo(shown.length);
             if (toTop) scrollTo(0, 0);
@@ -166,12 +176,14 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             view.setAttribute('aria-label', featured ? 'Showing featured works' : 'Showing the full list');
             other.textContent = featured ? `See the full list [${rows.length}]` : `See featured works [${total}]`;
             view.classList.remove('changing');
-            list.classList.remove('changing');
-            enter();
+            list.classList.remove('changing', 'gliding');
+            setTitles();
+            if (from) glide(from);
+            else enter();
         }
 
         function change() {
-            list.classList.add('changing');
+            list.classList.add(gliding && !toTop ? 'gliding' : 'changing');
             clearTimeout(timer);
             timer = setTimeout(show, 200);
         }
@@ -181,7 +193,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             filters.forEach(b => b.setAttribute('aria-pressed', on && b === button));
             change();
         }));
-        // Phones only: a row opens and closes when it is pressed. The page takes
+        // Phones, and the desktop's full list: a row opens and closes when it is
+        // pressed; on the desktop its tiny picture grows large. The page takes
         // its new shape at once; everything on it then slides over from where it
         // was, while the row is uncovered or covered from its foot. Only what is
         // new in the row fades.
@@ -194,6 +207,29 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         const heightOf = el => el.getBoundingClientRect().height;
         let moves = [];
         let settle = () => {};
+
+        // Where a picture is within its row, and the frame that shows a picture
+        // laid out in the box "at" as if it were in the box "as", cut to its shape.
+        function boxIn(row) {
+            const pic = row.querySelector('.pic');
+            if (!pic.offsetParent) return null;
+            const box = pic.getBoundingClientRect();
+            const outer = row.getBoundingClientRect();
+            return { x: box.left - outer.left, y: box.top - outer.top, width: box.width, height: box.height };
+        }
+        function seenAs(at, as) {
+            const scale = Math.max(as.width / at.width, as.height / at.height);
+            const x = as.x - at.x + (as.width - at.width * scale) / 2;
+            const y = as.y - at.y + (as.height - at.height * scale) / 2;
+            const down = (at.height - as.height / scale) / 2;
+            const across = (at.width - as.width / scale) / 2;
+            return { transformOrigin: '0 0', transform: `translate(${x}px, ${y}px) scale(${scale})`, clipPath: `inset(${down}px ${across}px)` };
+        }
+        // The way from one box to another, in steps so that the edges run straight.
+        const grow = (at, from, to) => [...Array(21).keys()].map(i => {
+            const part = name => from[name] + (to[name] - from[name]) * i / 20;
+            return seenAs(at, { x: part('x'), y: part('y'), width: part('width'), height: part('height') });
+        });
 
         function toggle(row) {
             const more = row.querySelector('.more');
@@ -209,6 +245,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             const cut = parseFloat(getComputedStyle(row).clipPath.split(' ')[2]) || 0;
             const seen = heightOf(row) - cut;
             const before = details(row).map(el => [el, getComputedStyle(el).opacity]);
+            const pic = row.querySelector('.pic');
+            const from = !phone.matches && boxIn(row);
             moves.forEach(move => move.cancel());
             moves = [];
             settle();
@@ -216,6 +254,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             row.classList.toggle('open', open);
             const after = details(row);
             const shut = heightOf(row);
+            const small = !open && from && boxIn(row);
             if (!open) {
                 // Its details stay for the way shut, but take up no room.
                 row.classList.add('closing');
@@ -238,6 +277,10 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 { clipPath: `inset(0px 0px ${full - seen}px 0px)` },
                 { clipPath: `inset(0px 0px ${full - end}px 0px)` },
             ], { ...slide, fill: 'forwards' });
+            if (from) {
+                const now = boxIn(row);
+                play(pic, grow(now, from, small || now), { ...slide, fill: 'forwards' });
+            }
             const shown = new Map(before);
             if (open) {
                 after.forEach(el => {
@@ -260,6 +303,50 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             };
         }
         rows.forEach(row => row.querySelector('.more').addEventListener('click', () => toggle(row)));
+
+        // Desktop only: from one list to the other, what is in both moves over
+        // from its old place, its picture growing or shrinking on the way; the
+        // rest fades in once there is room.
+        function places() {
+            return new Map([...rows, parts.at(-1)].filter(el => !el.hidden).map(el =>
+                [el, { top: el.getBoundingClientRect().top, box: rows.includes(el) && boxIn(el) }]));
+        }
+        function glide(from) {
+            const long = { duration: 850, easing: slide.easing };
+            const play = (el, frames, options) => {
+                const move = el.animate(frames, options);
+                moves.push(move);
+                return move;
+            };
+            const appear = (el, delay) => play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay, easing: 'ease', fill: 'backwards' });
+            const near = (top, height) => top < innerHeight && top + height > 0;
+            let order = 0;
+            [...places()].map(([el, now]) => [el, now, heightOf(el), from.get(el)]).forEach(([el, now, height, was]) => {
+                if (!was) {
+                    if (near(now.top, height)) appear(el, 400 + 25 * order++);
+                    return;
+                }
+                if (!near(now.top, height) && !near(was.top, height)) return;
+                play(el, [{ transform: `translateY(${was.top - now.top}px)` }, { transform: 'none' }], long);
+                el.querySelectorAll('.brief, .about, .with, .links, .turns').forEach(part => part.offsetParent && appear(part, 400));
+                const pic = el.querySelector('.pic');
+                if (now.box && !was.box) appear(pic, 400);
+                if (!was.box || !now.box) return;
+                if (was.box.width <= now.box.width) {
+                    play(pic, grow(now.box, was.box, now.box), long);
+                    return;
+                }
+                // It keeps its large size on the way down, so that it stays sharp.
+                const { x, y, width, height: tall } = was.box;
+                Object.assign(pic.style, { position: 'absolute', gridArea: 'auto', left: `${x}px`, top: `${y}px`, width: `${width}px`, height: `${tall}px`, margin: 0 });
+                const move = play(pic, grow(was.box, was.box, now.box), { ...long, fill: 'forwards' });
+                move.onfinish = move.oncancel = () => {
+                    ['position', 'grid-area', 'left', 'top', 'width', 'height', 'margin'].forEach(name => pic.style.removeProperty(name));
+                    move.oncancel = null;
+                    move.cancel();
+                };
+            });
+        }
 
         // The other list starts afresh: every row closed, every first picture.
         const firsts = [];
@@ -449,11 +536,11 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 setFilms();
             }).observe(turns);
         });
-        // Phones only: titles are plain text; the links are under them.
+        // Where rows open, titles are plain text; the links are beside or under them.
         const titles = [...document.querySelectorAll('h2 a')].map(a => [a, a.getAttribute('href')]);
         function setTitles() {
             titles.forEach(([a, href]) => {
-                if (phone.matches) a.removeAttribute('href');
+                if (phone.matches || !featured) a.removeAttribute('href');
                 else a.setAttribute('href', href);
             });
         }
@@ -488,6 +575,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         function turn() {
             featured = !featured;
             fresh = true;
+            gliding = !phone.matches && !calm.matches;
+            if (gliding) firsts.forEach(first => first());
             view.classList.add('changing');
             change();
         }
