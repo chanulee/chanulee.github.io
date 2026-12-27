@@ -186,7 +186,7 @@ header button[aria-pressed="true"] {
     background: rgb(0 0 0 / 0.05);
 }
 
-.pic:not(.inset, .logo):has(img) {
+.pic:not(.inset, .logo, .grey):has(img) {
     background: none;
 }
 
