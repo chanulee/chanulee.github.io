@@ -157,19 +157,24 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             });
         }
 
-        function show() {
+        // Leaves only the works that go with the list and the keyword.
+        function sort() {
             const word = pressed()?.textContent;
             const shown = rows.filter(row => (!featured || 'featured' in row.dataset)
                 && (!word || row.dataset.keywords.split(',').includes(word)));
-            const from = gliding && !toTop && places();
-            if (fresh) reset();
-            fresh = gliding = false;
             rows.forEach(row => { row.hidden = !shown.includes(row); });
             // The desktop's full list leaves room between years.
             const yearOf = row => row?.querySelector('.year').textContent.slice(-4);
             shown.forEach((row, i) => row.classList.toggle('new-year', i > 0 && yearOf(row) !== yearOf(shown[i - 1])));
             list.classList.toggle('featured', featured);
             countTo(shown.length);
+        }
+
+        function show() {
+            const from = gliding && !toTop && places();
+            if (fresh) reset();
+            fresh = gliding = false;
+            sort();
             if (toTop) scrollTo(0, 0);
             toTop = false;
             view.textContent = featured ? 'featured' : 'full list';
@@ -191,7 +196,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         filters.forEach(button => button.addEventListener('click', () => {
             const on = button !== pressed();
             filters.forEach(b => b.setAttribute('aria-pressed', on && b === button));
-            change();
+            if (fresh || calm.matches) change();
+            else sift();
         }));
         // Phones, and the desktop's full list: a row opens and closes when it is
         // pressed. The page takes
@@ -537,6 +543,99 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     move.oncancel = null;
                     move.cancel();
                 };
+            });
+        }
+
+        // A keyword or a year: works that go fade where they are, those that
+        // stay slide to their new places, and new ones fade in between them.
+        function sift() {
+            const foot = parts.at(-1);
+            const was = new Map([...rows, foot].filter(el => el.offsetParent).map(el => {
+                const { top, left, width, height } = el.getBoundingClientRect();
+                return [el, { top, left, width, height, opacity: +getComputedStyle(el).opacity }];
+            }));
+            moves.forEach(move => move.cancel());
+            moves = [];
+            settle();
+            rows.forEach(row => row.getAnimations().forEach(move => move.cancel()));
+            sort();
+
+            const inside = ({ top, height }) => top < innerHeight && top + height > 0;
+            const origin = list.getBoundingClientRect();
+            const now = new Map([...rows, foot].filter(el => !el.hidden).map(el => {
+                const { top, height } = el.getBoundingClientRect();
+                return [el, { top, height }];
+            }));
+            const play = (el, frames, options) => {
+                const move = el.animate(frames, options);
+                moves.push(move);
+                return move;
+            };
+
+            const gone = rows.filter(row => row.hidden && was.has(row));
+            const going = gone.filter(row => inside(was.get(row)) && was.get(row).opacity);
+            going.forEach(row => {
+                const { top, left, width, opacity } = was.get(row);
+                row.classList.add('leaving');
+                Object.assign(row.style, { top: `${top - origin.top}px`, left: `${left - origin.left}px`, width: `${width}px` });
+                play(row, [{ opacity }, { opacity: 0 }], { duration: 220, easing: 'ease', fill: 'forwards' });
+            });
+            settle = () => {
+                going.forEach(row => {
+                    row.classList.remove('leaving');
+                    ['top', 'left', 'width'].forEach(name => row.style.removeProperty(name));
+                });
+                gone.forEach(row => {
+                    strips.get(row)?.clear();
+                    row.classList.remove('open');
+                    row.querySelector('.more').setAttribute('aria-expanded', 'false');
+                });
+                settle = () => {};
+            };
+
+            // What comes from below the window, or leaves it there, keeps its
+            // distances and starts or ends just outside.
+            const wait = going.length ? 100 : 0;
+            const edge = places => {
+                const all = [...now.keys()].filter(el => was.has(el)).map(places);
+                const i = all.findIndex(({ top }) => top >= innerHeight);
+                if (i < 0) return 0;
+                const before = i ? all[i - 1].top + all[i - 1].height + 24 : 0;
+                return Math.max(0, all[i].top - Math.max(innerHeight, before));
+            };
+            const above = edge(el => was.get(el));
+            const below = edge(el => now.get(el));
+            let order = 0;
+            now.forEach((to, el) => {
+                const from = was.get(el);
+                const late = el.classList.contains('waiting');
+                if (late && inside(to)) {
+                    watch.unobserve(el);
+                    el.classList.remove('waiting');
+                }
+                if (!from) {
+                    if (inside(to)) play(el, [{ opacity: 0 }, { opacity: 1 }],
+                        { duration: 450, delay: wait + 400 + 15 * Math.min(order++, 10), easing: 'ease', fill: 'backwards' });
+                    else if (phone.matches && featured && to.top >= innerHeight && el !== foot) {
+                        el.classList.add('waiting');
+                        watch.observe(el);
+                    }
+                    return;
+                }
+                if (!inside(from) && !inside(to)) return;
+                const start = from.top >= innerHeight ? from.top - above : from.top;
+                const end = to.top >= innerHeight ? to.top - below : to.top;
+                if (Math.abs(start - end) > 0.5) play(el,
+                    [{ transform: `translateY(${start - to.top}px)` }, { transform: `translateY(${end - to.top}px)` }],
+                    { duration: inside(to) ? 700 : 450, delay: wait, easing: slide.easing, fill: 'backwards' });
+                if (!late && from.opacity < 1) play(el, [{ opacity: from.opacity }, { opacity: 1 }], { duration: 300, easing: 'ease' });
+            });
+            const mine = moves;
+            Promise.allSettled(mine.map(move => move.finished)).then(() => {
+                if (moves !== mine) return;
+                settle();
+                moves.forEach(move => move.cancel());
+                moves = [];
             });
         }
 
