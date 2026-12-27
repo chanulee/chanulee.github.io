@@ -235,6 +235,11 @@
   more:
     - /resources/works/byohw/02.avif
 
+- name: "RCA x KHU School of Design Winter School"
+  about: "Teaching associate"
+  year: "2026"
+  keywords: [Teaching]
+
 - name: "Cognitive Bloom"
   featured: true
   url: "https://mapprojectoffice.com/work/cognitive-bloom/"
