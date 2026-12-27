@@ -380,6 +380,12 @@ video.film {
     object-fit: contain;
 }
 
+/* A video fills the frame, and so does its still. */
+.pic.inset img.still {
+    padding: 0;
+    object-fit: cover;
+}
+
 /* A logo in place of a picture, on the same grey as an empty one. */
 .pic.logo img {
     box-sizing: border-box;

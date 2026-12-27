@@ -38,7 +38,8 @@
 #             the still must have the video's shape)
 #           The first picture can be a video too.
 #   featured  true keeps the work in the page's "featured" view
-#   inset   true shows the whole image with grey around it, for papers and posters
+#   inset   true shows the whole image with grey around it, for papers and posters.
+#           A video in "more" still fills the frame
 #   grey    true keeps the grey behind a picture with a see-through background
 #   logo    a black (#111) SVG logo, for a work without a picture; with "more", it comes
 #           before those pictures
@@ -578,6 +579,8 @@
   by: "Superbloom"
   keywords: [Web]
   image: /resources/works/yeemock-gallery/01.avif
+  more:
+    - /resources/works/yeemock-gallery/02.mp4
   inset: true
 
 - name: "ETNAH NFT marketplace"
