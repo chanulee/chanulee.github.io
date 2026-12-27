@@ -509,7 +509,16 @@ video.film {
         cursor: pointer;
     }
 
-    ol:not(.featured) .open :is(a[href], .pic, .strip) {
+    ol:not(.featured) .more:focus-visible {
+        outline: none;
+    }
+
+    ol:not(.featured) li:has(.more:focus-visible) h2 {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    ol:not(.featured) .open :is(a[href], .strip) {
         z-index: 2;
     }
 
@@ -523,7 +532,7 @@ video.film {
         max-width: 100%;
         white-space: nowrap;
         text-overflow: ellipsis;
-        transition: color 0.4s ease, opacity 0.3s ease;
+        transition: color 0.4s ease, opacity 0.15s ease;
     }
 
     ol:not(.featured) .text {
@@ -570,17 +579,10 @@ video.film {
         margin-top: -0.2em;
     }
 
-    ol:not(.featured) :is(.open, .closing) .pic {
-        grid-column: 3 / -1;
-        grid-row: 2;
-        width: calc(var(--tall) * var(--ratio, 1.3125));
-        height: var(--tall);
-        margin-top: 20px;
-    }
-
     /* Edge to edge, so that pictures scroll out past the number too. */
     .strip {
         display: flex;
+        position: relative;
         gap: 8px;
         grid-column: 1 / -1;
         grid-row: 2;
@@ -589,7 +591,20 @@ video.film {
         overflow-x: auto;
         overscroll-behavior-x: contain;
         scrollbar-width: none;
-        cursor: pointer;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .strip.long {
+        cursor: grab;
+    }
+
+    .strip.held {
+        cursor: grabbing;
+    }
+
+    .strip .film {
+        pointer-events: none;
     }
 
     .strip::-webkit-scrollbar {
@@ -605,7 +620,7 @@ video.film {
         container-type: size;
     }
 
-    .frame:is(.inset, .logo, .grey, .empty) {
+    .frame:is(.inset, .logo, .grey) {
         background: rgb(0 0 0 / 0.05);
     }
 
@@ -628,23 +643,17 @@ video.film {
         object-fit: contain;
     }
 
-    .frame.empty img {
+    .frame .coming {
         opacity: 0;
     }
 
-    /* The row's own picture stands in for the first until it has grown. */
-    .strip:not(.ready) .frame:first-child,
-    ol:not(.featured) li:has(.strip.ready) .pic {
-        visibility: hidden;
+    /* The tiny picture makes way for the large ones. */
+    ol:not(.featured) .pic {
+        transition: opacity 0.25s ease;
     }
 
-    ol:not(.featured) li.open .pic {
-        --soft: 14px;
-        z-index: 3;
-    }
-
-    ol:not(.featured) .open .pic.logo img {
-        padding: 29% 34%;
+    ol:not(.featured) .open .pic {
+        opacity: 0;
     }
 
     /* On the way to the other list: what is not in both goes first. */

@@ -194,7 +194,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             change();
         }));
         // Phones, and the desktop's full list: a row opens and closes when it is
-        // pressed; on the desktop its tiny picture grows large. The page takes
+        // pressed. The page takes
         // its new shape at once; everything on it then slides over from where it
         // was, while the row is uncovered or covered from its foot. Only what is
         // new in the row fades.
@@ -232,16 +232,19 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         });
 
         // Larger screens: an open row's pictures stand side by side, from the
-        // title's column on. They are scrolled sideways; pressing one goes on to
-        // the next. The row's own picture grows into the place of the first.
+        // title's column on. They are dragged or scrolled sideways; pressing one
+        // brings it to the front, or, if it is there already, the next one.
         const strips = new Map();
+        const stillOf = picture => picture.split(' ')[0].replace('.mp4', '.avif');
+        const picturesOf = row => row.querySelector('.turns')?.dataset.pictures.split(',')
+            ?? [...row.querySelectorAll('.pic img')].map(img => img.getAttribute('src'));
+
         function layOut(row) {
             const pic = row.querySelector('.pic');
-            const first = pic.querySelector('img');
-            if (!first || phone.matches) return;
-            const { pictures, ratios } = row.querySelector('.turns')?.dataset ?? { pictures: first.getAttribute('src'), ratios: '' };
+            const pictures = picturesOf(row);
+            if (!pictures.length || phone.matches) return;
+            const shapes = row.querySelector('.turns')?.dataset.ratios.split(',') ?? [];
             const kind = ['inset', 'logo', 'grey'].find(name => pic.classList.contains(name));
-            const shapes = ratios.split(',');
             const films = [];
             const strip = document.createElement('div');
             strip.className = 'strip';
@@ -260,19 +263,20 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (isIntersecting) item.film.play();
                 else item.film?.rest();
             }));
-            pictures.split(',').forEach((picture, i) => {
+            pictures.forEach((picture, i) => {
                 const frame = document.createElement('div');
                 const img = new Image();
                 const film = isFilm(picture);
                 const type = picture.endsWith('.svg') ? 'logo' : film || kind === 'logo' ? '' : kind ?? '';
-                frame.className = `frame ${type}`;
                 const shape = type === 'inset' || type === 'logo' ? '' : shapes[i] || row.style.getPropertyValue('--ratio');
+                frame.className = `frame ${type}`;
                 if (shape) frame.style.setProperty('--ratio', shape);
                 img.alt = '';
-                img.src = picture.split(' ')[0].replace('.mp4', '.avif');
-                if (i) {
-                    frame.classList.add('empty');
-                    img.decode().catch(() => {}).then(() => frame.classList.remove('empty'));
+                img.draggable = false;
+                img.src = stillOf(picture);
+                if (!img.complete) {
+                    img.classList.add('coming');
+                    img.decode().catch(() => {}).then(() => img.classList.remove('coming'));
                 }
                 frame.append(img);
                 strip.append(frame);
@@ -281,115 +285,221 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     near.observe(frame);
                 }
             });
-            strip.addEventListener('click', () => {
+
+            let run;
+            const stop = () => cancelAnimationFrame(run);
+            const most = () => strip.scrollWidth - strip.clientWidth;
+            const stops = () => {
                 const start = parseFloat(getComputedStyle(strip).paddingLeft);
-                const stops = [...strip.children].map(frame => frame.offsetLeft - start);
-                const end = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2;
-                const to = end ? 0 : stops.find(x => x > strip.scrollLeft + 2) ?? 0;
-                strip.scrollTo({ left: to, behavior: calm.matches ? 'auto' : 'smooth' });
+                return [...strip.children].map(frame => Math.min(frame.offsetLeft - start, most()));
+            };
+            function slideTo(to) {
+                const from = strip.scrollLeft;
+                let began;
+                stop();
+                if (calm.matches) strip.scrollLeft = to;
+                else run = requestAnimationFrame(function step(now) {
+                    began ??= now;
+                    const part = Math.min((now - began) / 750, 1);
+                    strip.scrollLeft = from + (to - from) * (1 - (1 - part) ** 4);
+                    if (part < 1) run = requestAnimationFrame(step);
+                });
+            }
+            function next(step = 1, at = strip.scrollLeft) {
+                const all = stops();
+                const to = step > 0 ? all.find(x => x > at + 2) : all.findLast(x => x < at - 2);
+                slideTo(to ?? (step > 0 ? 0 : at));
+            }
+
+            // A mouse drags it; let go, it runs on a little to the nearest picture.
+            let held;
+            strip.addEventListener('wheel', stop, { passive: true });
+            strip.addEventListener('pointerdown', event => {
+                stop();
+                held = null;
+                if (event.pointerType === 'mouse' && event.button === 0 && most() > 1)
+                    held = { x: event.clientX, left: strip.scrollLeft, last: event.clientX, time: event.timeStamp, speed: 0 };
             });
-            strips.set(row, { strip, clear: () => {
+            strip.addEventListener('pointermove', event => {
+                if (!held || !event.buttons) return;
+                if (!held.moved && Math.abs(event.clientX - held.x) < 5) return;
+                if (!held.moved) {
+                    held.moved = true;
+                    strip.setPointerCapture(event.pointerId);
+                    strip.classList.add('held');
+                }
+                const time = Math.max(event.timeStamp - held.time, 1);
+                held.speed = 0.7 * (held.last - event.clientX) / time + 0.3 * held.speed;
+                held.last = event.clientX;
+                held.time = event.timeStamp;
+                strip.scrollLeft = held.left + held.x - event.clientX;
+            });
+            const letGo = event => {
+                strip.classList.remove('held');
+                if (!held?.moved) return;
+                const speed = event.timeStamp - held.time > 80 ? 0 : held.speed;
+                const aim = strip.scrollLeft + speed * 260;
+                const all = stops();
+                slideTo(all.reduce((best, x) => Math.abs(x - aim) < Math.abs(best - aim) ? x : best));
+            };
+            strip.addEventListener('pointerup', letGo);
+            strip.addEventListener('pointercancel', letGo);
+            strip.addEventListener('click', event => {
+                if (held?.moved) return;
+                const i = [...strip.children].findIndex(frame => {
+                    const box = frame.getBoundingClientRect();
+                    return event.clientX >= box.left && event.clientX <= box.right;
+                });
+                if (i < 0) return;
+                const to = stops()[i];
+                if (strip.scrollLeft >= most() - 2) slideTo(0);
+                else if (Math.abs(to - strip.scrollLeft) > 2) slideTo(to);
+                else next();
+            });
+            strips.set(row, { strip, next, clear: () => {
+                stop();
                 near.disconnect();
                 films.forEach(({ film }) => framed.delete(film));
                 strip.remove();
                 strips.delete(row);
             } });
             row.append(strip);
+            strip.classList.toggle('long', most() > 1);
         }
 
+        // On larger screens one row is open at a time. The one pressed stays
+        // where it is unless its pictures would be out of the window.
         function toggle(row) {
-            const more = row.querySelector('.more');
-            const open = more.getAttribute('aria-expanded') !== 'true';
-            more.setAttribute('aria-expanded', open);
+            const open = !row.classList.contains('open');
+            const large = !phone.matches;
+            const shutting = open ? large ? rows.filter(other => other.classList.contains('open')) : [] : [row];
+            const turned = open ? [row, ...shutting] : shutting;
+            const say = () => turned.forEach(one =>
+                one.querySelector('.more').setAttribute('aria-expanded', one === row && open));
+            const swap = () => {
+                shutting.forEach(one => one.classList.remove('open'));
+                if (open) {
+                    strips.get(row)?.clear();
+                    row.classList.add('open');
+                    layOut(row);
+                }
+            };
+            say();
             if (calm.matches) {
-                strips.get(row)?.clear();
-                if (open) layOut(row);
-                row.classList.toggle('open', open);
-                strips.get(row)?.strip.classList.add('ready');
+                swap();
+                shutting.forEach(one => strips.get(one)?.clear());
                 return;
             }
 
             // Where everything is now, mid-move or not.
+            const pace = large ? { ...slide, duration: 640 } : slide;
             const places = parts.filter(el => !el.hidden).map(el => [el, el.getBoundingClientRect().top]);
-            const cut = parseFloat(getComputedStyle(row).clipPath.split(' ')[2]) || 0;
-            const seen = heightOf(row) - cut;
-            const before = details(row).map(el => [el, getComputedStyle(el).opacity]);
-            const pic = row.querySelector('.pic');
-            const from = !phone.matches && boxIn(row);
+            const held = row.getBoundingClientRect().top;
+            const were = new Map(turned.map(one => {
+                const cut = parseFloat(getComputedStyle(one).clipPath.split(' ')[2]) || 0;
+                return [one, { seen: heightOf(one) - cut, before: details(one).map(el => [el, getComputedStyle(el).opacity]) }];
+            }));
             moves.forEach(move => move.cancel());
             moves = [];
             settle();
-            if (open) {
-                strips.get(row)?.clear();
-                layOut(row);
-            }
-            const strip = strips.get(row)?.strip;
-            const away = !open && strip?.scrollLeft > 4;
-            if (!away) strip?.classList.remove('ready');
 
-            row.classList.toggle('open', open);
-            const after = details(row);
-            const shut = heightOf(row);
-            const small = !open && from && boxIn(row);
-            if (!open) {
+            swap();
+            const ends = new Map(turned.map(one => [one, { after: details(one), end: heightOf(one) }]));
+            shutting.forEach(one => {
                 // Its details stay for the way shut, but take up no room.
-                row.classList.add('closing');
-                row.style.marginBottom = shut - heightOf(row) + 'px';
-            }
-            const full = heightOf(row);
-            const end = open ? full : shut;
+                one.classList.add('closing');
+                one.style.marginBottom = ends.get(one).end - heightOf(one) + 'px';
+            });
+            if (large) scrollBy({ top: row.getBoundingClientRect().top - held, behavior: 'instant' });
+
+            const strip = open && strips.get(row)?.strip;
+            const top = row.getBoundingClientRect().top;
+            const foot = strip ? strip.getBoundingClientRect().bottom + 48 : 0;
+            const away = !strip ? 0 : top < 24 ? top - 24 : Math.max(0, Math.min(foot - innerHeight, top - 24));
 
             const play = (el, frames, options) => {
                 const move = el.animate(frames, options);
                 moves.push(move);
                 return move;
             };
-            places.forEach(([el, top]) => {
-                const now = el.getBoundingClientRect().top;
-                if (Math.abs(top - now) < 0.01 || (Math.min(top, now) > innerHeight && el !== row)) return;
-                play(el, [{ transform: `translateY(${top - now}px)` }, { transform: 'none' }], slide);
+            const now = new Map(places.map(([el]) => [el, el.getBoundingClientRect().top]));
+            places.forEach(([el, was]) => {
+                const is = now.get(el);
+                if (Math.abs(was - is) < 0.01 || (Math.min(was, is) > innerHeight * 2 && !turned.includes(el))) return;
+                play(el, [{ transform: `translateY(${was - is}px)` }, { transform: 'none' }], pace);
             });
-            const main = play(row, [
-                { clipPath: `inset(0px -100px ${full - seen}px -100px)` },
-                { clipPath: `inset(0px -100px ${full - end}px -100px)` },
-            ], { ...slide, fill: 'forwards' });
-            if (from) {
-                const now = boxIn(row);
-                if (away) {
-                    // Its first picture is out of sight: the tiny one fades in.
-                    const there = { ...seenAs(now, small), visibility: 'visible' };
-                    play(pic, [{ ...there, opacity: 0 }, { ...there, opacity: 1 }], { ...slide, easing: 'ease', fill: 'forwards' });
-                } else play(pic, grow(now, from, small || now), { ...slide, fill: 'forwards' });
-            }
-            if (open) [...strip?.children ?? []].slice(1, 8).forEach((frame, i) =>
-                play(frame, [{ transform: `translateX(${60 + 40 * i}px)` }, { transform: 'none' }], { ...slide, duration: 800 }));
-            const shown = new Map(before);
-            if (open) {
-                after.forEach(el => {
-                    const from = shown.get(el) ?? 0;
-                    if (from < 1) play(el, [{ opacity: from }, { opacity: 1 }], { duration: 420, easing: 'ease' });
+            let main;
+            turned.forEach(one => {
+                const { seen, before } = were.get(one);
+                const { after, end } = ends.get(one);
+                const full = heightOf(one);
+                const move = play(one, [
+                    { clipPath: `inset(0px -100px ${full - seen}px -100px)` },
+                    { clipPath: `inset(0px -100px ${full - end}px -100px)` },
+                ], { ...pace, fill: 'forwards' });
+                if (one === row) main = move;
+                if (one === row && open) {
+                    const shown = new Map(before);
+                    after.filter(el => el !== strip).forEach(el => {
+                        const from = shown.get(el) ?? 0;
+                        if (from < 1) play(el, [{ opacity: from }, { opacity: 1 }],
+                            { duration: 420, delay: large ? 100 : 0, easing: 'ease', fill: 'backwards' });
+                    });
+                } else {
+                    before.filter(([el]) => !after.includes(el)).forEach(([el, from]) =>
+                        play(el, [{ opacity: from }, { opacity: 0 }], { duration: 240, easing: 'ease', fill: 'forwards' }));
+                }
+            });
+            // The pictures come up one after another, left to right.
+            if (strip) [...strip.children].slice(0, 8).forEach((frame, i) => play(frame,
+                [{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }],
+                { duration: 700, delay: 80 + 60 * i, easing: ease, fill: 'backwards' }));
+            if (Math.abs(away) > 1) {
+                const start = scrollY;
+                let mine = true;
+                const quit = () => { mine = false; };
+                ['wheel', 'touchstart', 'keydown'].forEach(name => addEventListener(name, quit, { once: true, passive: true }));
+                requestAnimationFrame(function step() {
+                    if (!mine || main.playState === 'idle') return;
+                    const { progress } = main.effect.getComputedTiming();
+                    scrollTo({ top: start + away * (progress ?? 1), behavior: 'instant' });
+                    if (main.playState === 'running') requestAnimationFrame(step);
                 });
-            } else {
-                before.filter(([el]) => !after.includes(el)).forEach(([el, from]) =>
-                    play(el, [{ opacity: from }, { opacity: 0 }], { duration: 240, easing: 'ease', fill: 'forwards' }));
             }
             settle = () => {
-                row.classList.remove('closing');
-                row.style.marginBottom = '';
-                if (!open) strips.get(row)?.clear();
+                shutting.forEach(one => {
+                    one.classList.remove('closing');
+                    one.style.marginBottom = '';
+                    strips.get(one)?.clear();
+                });
                 settle = () => {};
             };
             main.onfinish = () => {
                 settle();
-                moves.filter(move => !strip?.contains(move.effect.target)).forEach(move => move.cancel());
-                moves = moves.filter(move => move.playState === 'running');
-                if (!open || !strip) return;
-                strip.querySelector('img').decode().catch(() => {}).then(() => {
-                    if (row.classList.contains('open')) strip.classList.add('ready');
-                });
+                // The last pictures may still be on their way in.
+                const late = move => strip && strip.contains(move.effect.target) && move.playState === 'running';
+                moves.filter(move => !late(move)).forEach(move => move.cancel());
+                moves = moves.filter(late);
             };
         }
-        rows.forEach(row => row.querySelector('.more').addEventListener('click', () => toggle(row)));
+        rows.forEach(row => {
+            row.querySelector('.more').addEventListener('click', () => toggle(row));
+            // Its pictures are fetched as soon as the mouse is over the row.
+            row.addEventListener('pointerenter', event => {
+                if (event.pointerType !== 'mouse' || phone.matches || featured) return;
+                picturesOf(row).slice(0, 5).forEach(picture => { new Image().src = stillOf(picture); });
+            }, { once: true });
+        });
+        addEventListener('keydown', event => {
+            const row = !phone.matches && rows.find(one => one.classList.contains('open'));
+            if (!row) return;
+            const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+            if (event.key === 'Escape') toggle(row);
+            else if (step && strips.has(row)) {
+                event.preventDefault();
+                strips.get(row).next(step);
+            }
+        });
 
         // Desktop only: from one list to the other, what is in both moves over
         // from its old place, its picture growing or shrinking on the way; the
@@ -664,10 +774,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             featured = !featured;
             fresh = true;
             gliding = !phone.matches && !calm.matches;
-            if (gliding) {
-                firsts.forEach(first => first());
-                strips.forEach(({ strip }) => strip.classList.remove('ready'));
-            }
+            if (gliding) firsts.forEach(first => first());
             view.classList.add('changing');
             change();
         }
