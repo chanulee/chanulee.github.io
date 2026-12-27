@@ -316,7 +316,7 @@ video.film {
     transition: filter 0.4s ease;
 }
 
-.pic .waiting-film {
+:is(.pic, .frame) .waiting-film {
     filter: blur(14px);
 }
 
@@ -473,11 +473,12 @@ video.film {
 
 /* ---------- The full list on larger screens ----------
    Two lines a work with room around them, and a picture as tall as the two,
-   in its own shape. Pressing a row opens the rest under it, with the picture
-   four columns wide. Between years, the room of four rows. */
+   in its own shape. Pressing a row opens the rest under it, and all its
+   pictures side by side, from the title's column to the window's edge. Between years, the room of four rows. */
 
 @media (min-width: 768px) {
     ol:not(.featured) {
+        --tall: min(29vw, 72vh);
         gap: 0;
         margin-top: -14px;
     }
@@ -508,7 +509,7 @@ video.film {
         cursor: pointer;
     }
 
-    ol:not(.featured) .open :is(a[href], .pic, .turns) {
+    ol:not(.featured) .open :is(a[href], .pic, .strip) {
         z-index: 2;
     }
 
@@ -537,7 +538,8 @@ video.film {
         opacity: 0;
     }
 
-    ol:not(.featured) li:not(.open, .closing) :is(.about, .with, .links, .turns),
+    ol:not(.featured) li:not(.open, .closing) :is(.about, .with, .links, .strip),
+    ol:not(.featured) .turns,
     ol:not(.featured) .pic:empty {
         display: none;
     }
@@ -559,10 +561,6 @@ video.film {
         transition: padding 0.5s ease;
     }
 
-    ol:not(.featured) :is(.open, .closing) .text {
-        grid-row: 1 / span 2;
-    }
-
     ol:not(.featured) :is(.open, .closing) .links {
         display: flex;
         flex-wrap: wrap;
@@ -572,19 +570,77 @@ video.film {
         margin-top: -0.2em;
     }
 
-    /* In its own shape, whole, and no taller than the window. */
-    ol:not(.featured) :is(.open, .closing) :is(.pic, .turns) {
-        grid-column: 7 / -1;
+    ol:not(.featured) :is(.open, .closing) .pic {
+        grid-column: 3 / -1;
         grid-row: 2;
-        justify-self: start;
-        width: min(100%, 84vh * var(--ratio, 1.3125));
-        height: auto;
-        margin-top: 14px;
-        aspect-ratio: var(--ratio, 1.3125);
+        width: calc(var(--tall) * var(--ratio, 1.3125));
+        height: var(--tall);
+        margin-top: 20px;
     }
 
-    ol:not(.featured) .open .pic {
+    /* Edge to edge, so that pictures scroll out past the number too. */
+    .strip {
+        display: flex;
+        gap: 8px;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin: 20px -1.65em 0;
+        padding: 0 1.65em 0 calc(1.65em + (100% - 12.6em) / 5 + 2.8em);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        cursor: pointer;
+    }
+
+    .strip::-webkit-scrollbar {
+        display: none;
+    }
+
+    .frame {
+        flex: none;
+        position: relative;
+        width: calc(var(--tall) * var(--ratio, 1.3125));
+        height: var(--tall);
+        overflow: clip;
+        container-type: size;
+    }
+
+    .frame:is(.inset, .logo, .grey, .empty) {
+        background: rgb(0 0 0 / 0.05);
+    }
+
+    .frame img {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.4s ease, filter 0.4s ease;
+    }
+
+    .frame.inset img {
+        padding: calc(var(--tall) * 0.0788);
+        object-fit: contain;
+    }
+
+    .frame.logo img {
+        padding: 29% 34%;
+        object-fit: contain;
+    }
+
+    .frame.empty img {
+        opacity: 0;
+    }
+
+    /* The row's own picture stands in for the first until it has grown. */
+    .strip:not(.ready) .frame:first-child,
+    ol:not(.featured) li:has(.strip.ready) .pic {
+        visibility: hidden;
+    }
+
+    ol:not(.featured) li.open .pic {
         --soft: 14px;
+        z-index: 3;
     }
 
     ol:not(.featured) .open .pic.logo img {
@@ -592,10 +648,16 @@ video.film {
     }
 
     /* On the way to the other list: what is not in both goes first. */
-    ol.gliding :is(.brief, .about, .with, .links, .turns, .pic:empty),
+    ol.gliding :is(.brief, .about, .with, .links, .turns, .strip, .pic:empty),
     ol.gliding:not(.featured) li:not([data-featured]) {
         opacity: 0;
         transition: opacity 0.2s ease;
+    }
+}
+
+@media (max-width: 767px) {
+    .strip {
+        display: none;
     }
 }
 
