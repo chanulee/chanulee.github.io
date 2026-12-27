@@ -39,7 +39,8 @@
 #           The first picture can be a video too.
 #   featured  true keeps the work in the page's "featured" view
 #   inset   true shows the whole image with grey around it, for papers and posters
-#   logo    a black (#111) SVG logo, for a work without a picture
+#   logo    a black (#111) SVG logo, for a work without a picture; with "more", it comes
+#           before those pictures
 
 - name: "OpenPlayer"
   featured: true
@@ -413,6 +414,7 @@
     - /resources/works/digital-double/01.avif
     - /resources/works/digital-double/03.mp4
     - /resources/works/digital-double/04.mp4
+    - /resources/works/digital-double/06.avif
 
 - name: "Design Framework for Responsible AI"
   about: "Building responsible AI into the product design process"
@@ -434,6 +436,8 @@
   with: ["Snap Inc."]
   keywords: [Cognition, XR, Senses]
   logo: /resources/works/sensory-misalignment/logo.svg
+  more:
+    - /resources/works/sensory-misalignment/01.avif
 
 - name: "OPPO Centre"
   about: "Personal AI cloud enabling privacy and re-use of old phones"
