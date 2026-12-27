@@ -931,7 +931,7 @@ footer a:focus-visible,
         display: none;
     }
 
-    /* The full list: featured works have a tiny picture, half the last column
+    /* The full list: works with a picture have a tiny one, half the last column
        wide, over their year. Opening the row fades from one to the other. */
     [data-thumb] :is(.year, .thumb) {
         transition: opacity 0.3s ease;
