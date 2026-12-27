@@ -59,7 +59,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
                 <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% endif %}"{% assign blur = site.data.blurs[still] %}{% if blur or work.crop %} style="{% if blur %}--blur: url({{ blur }});{% endif %}{% if work.crop %}--from-top: {{ work.crop }}{% endif %}"{% endif %}>{% if work.image %}<img src="{{ still }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
                 {%- if work.more %}
-                <div class="turns" data-pictures="{{ work.image }},{{ work.more | join: "," }}" data-ratios="{{ ratio }}{% for picture in work.more %}{% assign file = picture | split: " " | first | replace: ".mp4", ".avif" %},{{ site.data.ratios[file] }}{% endfor %}" hidden>
+                <div class="turns" data-pictures="{{ work.image | default: work.logo }},{{ work.more | join: "," }}" data-ratios="{{ ratio }}{% for picture in work.more %}{% assign file = picture | split: " " | first | replace: ".mp4", ".avif" %},{{ site.data.ratios[file] }}{% endfor %}" hidden>
                     <i class="on"></i>{% for picture in work.more %}<i{% if picture contains ".mp4" or picture contains " vimeo:" %} class="video"{% endif %}></i>{% endfor %}
                     <button type="button" class="next" aria-label="Next picture: {{ work.name | escape }}"></button>
                 </div>
@@ -426,6 +426,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 new Image().src = still(after());
                 await img.decode().catch(() => {});
                 if (turn !== at) return;
+                pic.classList.toggle('logo', pictures[at].endsWith('.svg'));
                 pic.querySelector('img').replaceWith(img);
                 turns.parentElement.style.setProperty('--ratio', ratios[at] || 21 / 16);
                 setFilms();
