@@ -371,6 +371,20 @@
   at: ["Myongji College"]
   keywords: [Teaching]
 
+- name: "Design Thinking & Innovation in Practice"
+  url: "https://www.rca.ac.uk/study/programme-finder/design-thinking-innovation-in-practice/"
+  about: "Teaching assistant"
+  year: "2025"
+  at: "RCA Executive Education"
+  keywords: [Teaching]
+
+- name: "Design Thinking & Innovation in Practice"
+  url: "https://www.rca.ac.uk/study/programme-finder/design-thinking-innovation-in-practice/"
+  about: "Teaching assistant"
+  year: "2024"
+  at: "RCA Executive Education"
+  keywords: [Teaching]
+
 - name: "TwelveLabs"
   featured: true
   url: "https://www.pentagram.com/work/twelvelabs"
@@ -401,6 +415,16 @@
     - /resources/works/twelvelabs/16.avif vimeo:1075633352 1920x1080
     - /resources/works/twelvelabs/17.avif
     - /resources/works/twelvelabs/18.avif
+
+- name: "Technology-Integrated Design"
+  url: "https://www.rca.ac.uk/business/case-studies/systemic-design-approach-to-low-carbon-homes/"
+  about: "Teaching assistant"
+  year: "2024"
+  at: "RCA Executive Education"
+  keywords: [Teaching]
+  image: /resources/works/technology-integrated-design/01.avif
+  more:
+    - /resources/works/technology-integrated-design/02.avif
 
 - name: "Digital Doubles"
   featured: true
@@ -453,6 +477,14 @@
   year: "2024"
   with: ["Imperial College London", "RCA"]
   keywords: [Society, Essay, Humanism]
+
+- name: "Cyber-Physical Systems (Gizmo)"
+  url: "https://www.youtube.com/watch?v=F8J6L_X2jtA"
+  link: "YouTube"
+  about: "Teaching assistant"
+  year: "2024"
+  at: "Imperial College London"
+  keywords: [Teaching, Hardware]
 
 - name: "AI Sphere"
   featured: true
