@@ -376,8 +376,16 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             strip.classList.toggle('long', most() > 1);
         }
 
-        // On larger screens one row is open at a time. The one pressed stays
-        // where it is unless its pictures would be out of the window.
+        // How far the page moves up to bring an open row to the middle of the
+        // window. It never moves down, unless the row's top is cut off.
+        function toMiddle(row) {
+            const { top } = row.getBoundingClientRect();
+            const foot = Math.max(...[row.querySelector('.text'), ...details(row)].map(el => el.getBoundingClientRect().bottom));
+            if (top < 0) return top - 24;
+            return Math.max(0, Math.min((top + foot - innerHeight) / 2, top - 24));
+        }
+
+        // On larger screens one row is open at a time.
         function toggle(row) {
             const open = !row.classList.contains('open');
             const large = !phone.matches;
@@ -397,6 +405,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             if (calm.matches) {
                 swap();
                 shutting.forEach(one => strips.get(one)?.clear());
+                if (open) scrollBy({ top: toMiddle(row), behavior: 'instant' });
                 return;
             }
 
@@ -422,12 +431,9 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             if (large) scrollBy({ top: row.getBoundingClientRect().top - held, behavior: 'instant' });
 
             const strip = open && strips.get(row)?.strip;
-            const top = row.getBoundingClientRect().top;
-            const foot = strip ? strip.getBoundingClientRect().bottom + 48 : 0;
             // The page scrolls at once; the moves below start from the old places,
             // so that it all slides over as one.
-            const away = !strip ? 0 : top < 24 ? top - 24 : Math.max(0, Math.min(foot - innerHeight, top - 24));
-
+            const away = open ? toMiddle(row) : 0;
             if (away) scrollBy({ top: away, behavior: 'instant' });
 
             const play = (el, frames, options) => {
