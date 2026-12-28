@@ -35,11 +35,8 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         {%- assign featured = site.data.works | where: "featured", true %}
         <header>
             <h1 class="title">Chanwoo Lee<br>Works, index<br>{{ years.last }}–{{ years.first }}</h1>
-            <div class="keywords" role="group" aria-label="Filter by keyword">
-                {%- for keyword in site.data.keywords %}
-                <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
-                {%- endfor %}
-            </div>
+            {%- comment %} Pressing one of these words shows the works with that word under "fields:" in works.yml. {% endcomment %}
+            <p class="intro">Design engineer between Seoul and London. Researches the <span><button type="button" aria-pressed="false" data-field="future">future</button>.</span> Designs <span><button type="button" aria-pressed="false" data-field="interfaces">interfaces</button>,</span> <button type="button" aria-pressed="false" data-field="products">products</button> and <span><button type="button" aria-pressed="false" data-field="visual">visual identities</button>.</span> Shares <span><button type="button" aria-pressed="false" data-field="words" aria-label="ideas: writing, talks and teaching">ideas</button>.</span></p>
             <div class="switch">
                 <button type="button" id="view">See full list</button>
                 <p id="count" role="status">[<span>{{ featured.size }}</span><span class="of">/{{ site.data.works.size }}</span>]</p>
@@ -50,7 +47,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             {%- comment %} A video is written after or in place of its still. {% endcomment %}
             {%- assign still = work.image | split: " " | first | replace: ".mp4", ".avif" %}
             {%- assign ratio = site.data.ratios[still] %}
-            <li{% if work.featured %} data-featured{% else %} hidden{% endif %}{% if work.image or work.logo %} data-thumb{% endif %} data-keywords="{{ work.keywords | join: "," | escape }}"{% if ratio and work.inset != true %} style="--ratio: {{ ratio }}"{% endif %}>
+            <li{% if work.featured %} data-featured{% else %} hidden{% endif %}{% if work.image or work.logo %} data-thumb{% endif %} data-fields="{{ work.fields | join: "," }}"{% if ratio and work.inset != true %} style="--ratio: {{ ratio }}"{% endif %}>
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
                 <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% elsif work.grey %} grey{% endif %}"{% assign blur = site.data.blurs[still] %}{% if blur or work.crop %} style="{% if blur %}--blur: url({{ blur }});{% endif %}{% if work.crop %}--from-top: {{ work.crop }}{% endif %}"{% endif %}>{% if work.image %}<img src="{{ still }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
                 {%- assign film = false %}{% if work.image contains ".mp4" or work.image contains " vimeo:" %}{% assign film = true %}{% endif %}
@@ -88,6 +85,9 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                     <p class="with"><span>{{ label | capitalize }}</span><br>{% for name in names %}{% assign site_url = site.data.partners[name] %}{% if site_url %}<a href="{{ site_url }}" target="_blank" rel="noopener">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
 {%- endif -%}
 {%- endfor %}
+                    {%- if work.keywords %}
+                    <p class="with topics"><span>Topics</span><br>{{ work.keywords | join: ", " | escape }}</p>
+                    {%- endif %}
                 </div>
                 <p class="year">{{ work.year | default: work.status | escape }}</p>
                 {%- assign has_link = false %}
@@ -118,13 +118,13 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         </p>
     </footer>
     <script>
-        // One keyword or year at a time; pressing it again shows everything.
+        // One word at a time; pressing it again shows everything.
         // The page opens on the works marked "featured: true" in
         // _data/works.yml. The word above the list and the button in the footer
         // switch to the full list, and back.
         const list = document.querySelector('ol');
         const rows = [...list.children];
-        const filters = [...document.querySelectorAll('.keywords button')];
+        const filters = [...document.querySelectorAll('.intro button')];
         const view = document.getElementById('view');
         const other = document.getElementById('other');
         const total = rows.filter(row => 'featured' in row.dataset).length;
@@ -155,11 +155,11 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             });
         }
 
-        // Leaves only the works that go with the list and the keyword.
+        // Leaves only the works that go with the list and the word pressed.
         function sort() {
-            const word = pressed()?.textContent;
+            const field = pressed()?.dataset.field;
             const shown = rows.filter(row => (!featured || 'featured' in row.dataset)
-                && (!word || row.dataset.keywords.split(',').includes(word)));
+                && (!field || row.dataset.fields.split(',').includes(field)));
             rows.forEach(row => { row.hidden = !shown.includes(row); });
             // The desktop's full list leaves room between years.
             const yearOf = row => row?.querySelector('.year').textContent.slice(-4);
@@ -549,7 +549,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             });
         }
 
-        // A keyword or a year: works that go fade where they are, those that
+        // A word at the top: works that go fade where they are, those that
         // stay slide to their new places, and new ones fade in between them.
         function sift() {
             const foot = parts.at(-1);
