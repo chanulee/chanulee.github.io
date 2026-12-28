@@ -41,7 +41,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 {%- endfor %}
             </div>
             <div class="switch">
-                <button type="button" id="view" aria-label="Showing featured works">featured</button>
+                <button type="button" id="view">See full list</button>
                 <p id="count" role="status">[<span>{{ featured.size }}</span><span class="of">/{{ site.data.works.size }}</span>]</p>
             </div>
         </header>
@@ -175,8 +175,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             sort();
             if (toTop) scrollTo(0, 0);
             toTop = false;
-            view.textContent = featured ? 'featured' : 'full list';
-            view.setAttribute('aria-label', featured ? 'Showing featured works' : 'Showing the full list');
+            view.textContent = featured ? 'See full list' : 'See featured';
             other.textContent = featured ? `See the full list [${rows.length}]` : `See featured works [${total}]`;
             view.classList.remove('changing');
             list.classList.remove('changing', 'gliding');
