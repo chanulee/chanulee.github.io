@@ -384,6 +384,13 @@
   year: "2025"
   at: "RCA Executive Education"
   keywords: [Teaching]
+  image: /resources/works/design-thinking-innovation-2025/01.avif
+  more:
+    - /resources/works/design-thinking-innovation-2025/02.avif
+    - /resources/works/design-thinking-innovation-2025/03.avif
+    - /resources/works/design-thinking-innovation-2025/04.avif
+    - /resources/works/design-thinking-innovation-2025/05.avif
+    - /resources/works/design-thinking-innovation-2025/06.avif
 
 - name: "TwelveLabs"
   featured: true
@@ -436,6 +443,13 @@
   year: "2024"
   at: "RCA Executive Education"
   keywords: [Teaching]
+  image: /resources/works/design-thinking-innovation-2024/01.avif
+  more:
+    - /resources/works/design-thinking-innovation-2024/02.avif
+    - /resources/works/design-thinking-innovation-2024/03.avif
+    - /resources/works/design-thinking-innovation-2024/04.avif
+    - /resources/works/design-thinking-innovation-2024/05.avif
+    - /resources/works/design-thinking-innovation-2024/06.avif
 
 - name: "Technology-Integrated Design"
   url: "https://www.rca.ac.uk/business/case-studies/systemic-design-approach-to-low-carbon-homes/"
