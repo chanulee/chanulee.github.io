@@ -45,7 +45,7 @@
 #           before those pictures
 
 - name: "AIDA"
-  about: "Always-on personal agent"
+  about: "Your personal computer, now a personal agent"
   year: "2026"
   keywords: [Personal AI, Human-AI Interaction, Agency, Product]
 
@@ -74,6 +74,14 @@
     - /resources/works/openplayer/10.avif
     - /resources/works/openplayer/11.avif
     - /resources/works/openplayer/12.avif
+
+- name: "New Normal, New Reality, New Designer"
+  url: "https://frdjournal.com/articles/new-normal-new-reality-new-designer"
+  link: "Interview"
+  about: "Interview on AI and what designers become"
+  year: "2026"
+  with: ["FRD Journal"]
+  keywords: [Futures, Human-AI Interaction, Talk]
 
 - name: "ONSO AI Community Lead"
   featured: true
