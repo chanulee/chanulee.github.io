@@ -134,6 +134,8 @@
   fields: [words]
   keywords: [Futures, Human-AI Interaction, Society, Humanism, Agency, Exhibition, Talk]
   image: /resources/works/lllounge-seoul-human-in-the-making/01.avif
+  more:
+    - /resources/works/lllounge-seoul-human-in-the-making/02.mp4
 
 - name: "Microsoft Korea Agenthon"
   featured: true
