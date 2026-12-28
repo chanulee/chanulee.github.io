@@ -934,9 +934,25 @@ footer a:focus-visible,
         display: none;
     }
 
-    /* An open row's frame has its picture's own shape, no taller than 3:4. */
+    /* An open row's frame has its picture's own shape, no taller than 3:4. The
+       row itself keeps room for its tallest picture, so that it stays the same
+       size from one to the next; pressing anywhere in there shows the next. */
     ol:not(.featured) :is(.pic, .turns) {
         aspect-ratio: max(0.75, var(--ratio, 1.3125));
+    }
+
+    ol:not(.featured) li:is(.open, .closing):has(.next)::after {
+        content: '';
+        grid-column: 2 / -1;
+        grid-row: 3;
+        aspect-ratio: max(0.75, var(--room, 1.3125));
+        margin-top: 14px;
+    }
+
+    ol:not(.featured) .next {
+        inset: 0 0 auto;
+        width: 100%;
+        aspect-ratio: max(0.75, var(--room, 1.3125));
     }
 
     li:is(.open, .closing) {
