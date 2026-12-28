@@ -44,6 +44,16 @@
 #   logo    a black (#111) SVG logo, for a work without a picture; with "more", it comes
 #           before those pictures
 
+- name: "AIDA"
+  about: "Always-on personal agent"
+  year: "2026"
+  keywords: [Personal AI, Human-AI Interaction, Agency, Product]
+
+- name: "Paku Voice"
+  about: "On-device bilingual dictation"
+  year: "2026"
+  keywords: [Human-AI Interaction, Interface, Product]
+
 - name: "OpenPlayer"
   featured: true
   url: "https://github.com/chanulee/openplayer"
@@ -435,6 +445,7 @@
     - /resources/works/digital-double/01.avif
     - /resources/works/digital-double/03.mp4
     - /resources/works/digital-double/04.mp4
+    - /resources/works/digital-double/07.avif
     - /resources/works/digital-double/06.avif
 
 - name: "Design Thinking & Innovation in Practice"
@@ -460,6 +471,9 @@
   image: /resources/works/technology-integrated-design/01.avif
   more:
     - /resources/works/technology-integrated-design/02.avif
+    - /resources/works/technology-integrated-design/03.avif
+    - /resources/works/technology-integrated-design/04.avif
+    - /resources/works/technology-integrated-design/05.avif
 
 - name: "Design Framework for Responsible AI"
   about: "Building responsible AI into the product design process"
@@ -482,6 +496,7 @@
   keywords: [Cognition, XR, Senses]
   logo: /resources/works/sensory-misalignment/logo.svg
   more:
+    - /resources/works/sensory-misalignment/02.avif vimeo:1079153272 1920x1080
     - /resources/works/sensory-misalignment/01.avif
 
 - name: "OPPO Centre"
