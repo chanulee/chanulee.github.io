@@ -40,11 +40,6 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 <button type="button" aria-pressed="false">{{ keyword | escape }}</button>
                 {%- endfor %}
             </div>
-            <div class="years" role="group" aria-label="Filter by year">
-                {%- for year in years %}
-                <button type="button" aria-pressed="false">{{ year }}</button>
-                {%- endfor %}
-            </div>
             <div class="switch">
                 <button type="button" id="view" aria-label="Showing featured works">featured</button>
                 <p id="count" role="status">[<span>{{ featured.size }}</span><span class="of">/{{ site.data.works.size }}</span>]</p>
@@ -55,7 +50,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
             {%- comment %} A video is written after or in place of its still. {% endcomment %}
             {%- assign still = work.image | split: " " | first | replace: ".mp4", ".avif" %}
             {%- assign ratio = site.data.ratios[still] %}
-            <li{% if work.featured %} data-featured{% else %} hidden{% endif %}{% if work.image or work.logo %} data-thumb{% endif %} data-keywords="{{ work.keywords | join: "," | escape }},{{ work.year | replace: "–", "," }}"{% if ratio and work.inset != true %} style="--ratio: {{ ratio }}"{% endif %}>
+            <li{% if work.featured %} data-featured{% else %} hidden{% endif %}{% if work.image or work.logo %} data-thumb{% endif %} data-keywords="{{ work.keywords | join: "," | escape }}"{% if ratio and work.inset != true %} style="--ratio: {{ ratio }}"{% endif %}>
                 <button type="button" class="more" aria-expanded="false" aria-label="Details: {{ work.name | escape }}"></button>
                 <div class="pic{% if work.inset %} inset{% elsif work.logo %} logo{% elsif work.grey %} grey{% endif %}"{% assign blur = site.data.blurs[still] %}{% if blur or work.crop %} style="{% if blur %}--blur: url({{ blur }});{% endif %}{% if work.crop %}--from-top: {{ work.crop }}{% endif %}"{% endif %}>{% if work.image %}<img src="{{ still }}" alt=""{% if forloop.index > 6 %} loading="lazy"{% endif %}>{% elsif work.logo %}<img src="{{ work.logo }}" alt="" loading="lazy">{% endif %}</div>
                 {%- assign film = false %}{% if work.image contains ".mp4" or work.image contains " vimeo:" %}{% assign film = true %}{% endif %}
@@ -129,7 +124,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
         // switch to the full list, and back.
         const list = document.querySelector('ol');
         const rows = [...list.children];
-        const filters = [...document.querySelectorAll('.keywords button, .years button')];
+        const filters = [...document.querySelectorAll('.keywords button')];
         const view = document.getElementById('view');
         const other = document.getElementById('other');
         const total = rows.filter(row => 'featured' in row.dataset).length;
