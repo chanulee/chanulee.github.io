@@ -116,8 +116,8 @@ header button {
     transition: color 0.4s ease;
 }
 
-/* The number of works in the number column; featured or the full list beside
-   it, on the same line, in the text column.
+/* The number of works in the number column; the way to the other list
+   beside it, on the same line, in the text column.
    It takes the height of a picture, as if it were one more row of the list. */
 .switch {
     display: grid;
