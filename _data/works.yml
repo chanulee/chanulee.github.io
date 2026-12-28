@@ -77,11 +77,16 @@
 
 - name: "New Normal, New Reality, New Designer"
   url: "https://frdjournal.com/articles/new-normal-new-reality-new-designer"
-  link: "Interview"
-  about: "Interview on AI and what designers become"
+  link: "Article"
+  about: "Journal piece on AI and what designers become"
   year: "2026"
   with: ["FRD Journal"]
-  keywords: [Futures, Human-AI Interaction, Talk]
+  keywords: [Futures, Human-AI Interaction, Essay]
+  image: /resources/works/new-normal-new-reality-new-designer/01.avif
+  more:
+    - /resources/works/new-normal-new-reality-new-designer/02.avif
+    - /resources/works/new-normal-new-reality-new-designer/03.avif
+    - /resources/works/new-normal-new-reality-new-designer/04.avif
 
 - name: "ONSO AI Community Lead"
   featured: true
