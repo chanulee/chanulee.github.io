@@ -236,8 +236,10 @@
     - /resources/works/byohw/02.avif
 
 - name: "RCA x KHU School of Design Winter School"
-  about: "Teaching associate"
+  about: "Teaching associate for a visiting programme of workshops at the RCA"
   year: "2026"
+  with: ["Kyung Hee University School of Design"]
+  at: ["RCA Executive Education", "RCA School of Design"]
   keywords: [Teaching]
 
 - name: "Cognitive Bloom"
@@ -383,13 +385,6 @@
   at: "RCA Executive Education"
   keywords: [Teaching]
 
-- name: "Design Thinking & Innovation in Practice"
-  url: "https://www.rca.ac.uk/study/programme-finder/design-thinking-innovation-in-practice/"
-  about: "Teaching assistant"
-  year: "2024"
-  at: "RCA Executive Education"
-  keywords: [Teaching]
-
 - name: "TwelveLabs"
   featured: true
   url: "https://www.pentagram.com/work/twelvelabs"
@@ -421,16 +416,6 @@
     - /resources/works/twelvelabs/17.avif
     - /resources/works/twelvelabs/18.avif
 
-- name: "Technology-Integrated Design"
-  url: "https://www.rca.ac.uk/business/case-studies/systemic-design-approach-to-low-carbon-homes/"
-  about: "Teaching assistant"
-  year: "2024"
-  at: "RCA Executive Education"
-  keywords: [Teaching]
-  image: /resources/works/technology-integrated-design/01.avif
-  more:
-    - /resources/works/technology-integrated-design/02.avif
-
 - name: "Digital Doubles"
   featured: true
   url: "https://modemworks.com/projects/digital-doubles/"
@@ -444,6 +429,23 @@
     - /resources/works/digital-double/03.mp4
     - /resources/works/digital-double/04.mp4
     - /resources/works/digital-double/06.avif
+
+- name: "Design Thinking & Innovation in Practice"
+  url: "https://www.rca.ac.uk/study/programme-finder/design-thinking-innovation-in-practice/"
+  about: "Teaching assistant"
+  year: "2024"
+  at: "RCA Executive Education"
+  keywords: [Teaching]
+
+- name: "Technology-Integrated Design"
+  url: "https://www.rca.ac.uk/business/case-studies/systemic-design-approach-to-low-carbon-homes/"
+  about: "Teaching assistant"
+  year: "2024"
+  at: "RCA Executive Education"
+  keywords: [Teaching]
+  image: /resources/works/technology-integrated-design/01.avif
+  more:
+    - /resources/works/technology-integrated-design/02.avif
 
 - name: "Design Framework for Responsible AI"
   about: "Building responsible AI into the product design process"
@@ -490,6 +492,13 @@
   year: "2024"
   at: "Imperial College London"
   keywords: [Teaching, Hardware]
+
+- name: "Imagination Seminar"
+  url: "https://creative.sogang.ac.kr/imagination-seminar-%ec%9d%b4%ec%b0%ac-cutting-edge-overviews-in-reality-technology/"
+  about: "Guest talk: Cutting-Edge Overviews in Reality Technology"
+  year: "2024"
+  at: "Sogang University Department of Art & Technology"
+  keywords: [Teaching, XR, Talk]
 
 - name: "AI Sphere"
   featured: true
