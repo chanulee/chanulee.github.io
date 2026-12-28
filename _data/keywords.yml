@@ -1,6 +1,5 @@
-# KEYWORDS — the filter at the top of /works/, in this order: fields, forms and
-# ideas mixed on purpose. A word shows the works that list it under "keywords:"
-# in works.yml (same spelling).
+# KEYWORDS — the topics a work can list under "keywords:" in works.yml (same
+# spelling). They are shown when the work is opened in the full list of /works/.
 
 - Personal AI
 - Futures

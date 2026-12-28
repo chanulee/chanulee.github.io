@@ -86,7 +86,7 @@ li.leaving {
     pointer-events: none;
 }
 
-/* The top of the page, on the same columns: title and keywords. It fills
+/* The top of the page, on the same columns: title and introduction. It fills
    the upper half of the window, so the first work starts halfway down. */
 header {
     min-height: calc(50vh - 1.65em);
@@ -96,13 +96,42 @@ header {
 }
 
 .title { grid-column: 1 / span 2; }
-.keywords { grid-column: 3 / span 4; }
+.intro { grid-column: 3 / span 4; }
 
-.keywords {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: start;
-    column-gap: 1.2em;
+/* A sentence whose underlined words each show the works they stand for. */
+.intro {
+    align-self: start;
+    max-width: 47ch;
+    margin: 0;
+    color: #6b7178;
+    line-height: 1.3;
+}
+
+.intro span {
+    white-space: nowrap;
+}
+
+.intro button {
+    padding: 0;
+    color: #111;
+    white-space: normal;
+    text-align: left;
+    text-decoration: underline 1px rgb(0 0 0 / 0.25);
+    text-underline-offset: 0.2em;
+    transition: color 0.4s ease, text-decoration-color 0.4s ease;
+}
+
+.intro button[aria-pressed="true"] {
+    text-decoration-color: #111;
+}
+
+/* While one is pressed, the others step back. */
+.intro:has([aria-pressed="true"]) button[aria-pressed="false"] {
+    color: #6b7178;
+}
+
+.featured .topics {
+    display: none;
 }
 
 header button {
@@ -774,20 +803,13 @@ footer a:focus-visible,
         margin-bottom: 20px;
     }
 
-    /* The keywords: one line, scrolled sideways to the edge. */
-    .keywords {
-        display: flex;
-        flex-wrap: nowrap;
+    .intro {
         grid-column: 1 / -1;
-        column-gap: 1.2em;
-        margin: 0 -12px;
-        padding: 0 12px;
-        overflow-x: auto;
-        scrollbar-width: none;
+        margin: 6px 0;
     }
 
-    .keywords::-webkit-scrollbar {
-        display: none;
+    .intro button {
+        padding: 0;
     }
 
     /* No grey box flashes around what is pressed: the words themselves react. */
