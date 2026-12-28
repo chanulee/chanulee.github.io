@@ -86,7 +86,7 @@ li.leaving {
     pointer-events: none;
 }
 
-/* The top of the page, on the same columns: title, keywords, years. It fills
+/* The top of the page, on the same columns: title and keywords. It fills
    the upper half of the window, so the first work starts halfway down. */
 header {
     min-height: calc(50vh - 1.65em);
@@ -97,19 +97,12 @@ header {
 
 .title { grid-column: 1 / span 2; }
 .keywords { grid-column: 3 / span 4; }
-.years { grid-column: 7; }
 
 .keywords {
     display: flex;
     flex-wrap: wrap;
     align-content: start;
     column-gap: 1.2em;
-}
-
-.years {
-    display: grid;
-    align-content: start;
-    justify-items: start;
 }
 
 header button {
@@ -781,9 +774,8 @@ footer a:focus-visible,
         margin-bottom: 20px;
     }
 
-    /* Keywords and years: one line each, scrolled sideways to the edge. */
-    .keywords,
-    .years {
+    /* The keywords: one line, scrolled sideways to the edge. */
+    .keywords {
         display: flex;
         flex-wrap: nowrap;
         grid-column: 1 / -1;
@@ -794,8 +786,7 @@ footer a:focus-visible,
         scrollbar-width: none;
     }
 
-    .keywords::-webkit-scrollbar,
-    .years::-webkit-scrollbar {
+    .keywords::-webkit-scrollbar {
         display: none;
     }
 
