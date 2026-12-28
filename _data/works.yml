@@ -19,8 +19,8 @@
 #           A school and its department are one name, without a comma: "Sogang University BaSE Lab"
 #   fields  which words at the top of the page show the work, one or more:
 #             interfaces, products, visual, future, words
-#   keywords  its topics, shown when the work is opened in the full list. The
-#             words are in _data/keywords.yml; use only those
+#   keywords  its topics, kept here but not shown on the page. The words are in
+#             _data/keywords.yml; use only those
 #   status  "Ongoing" is black; anything else is grey. Left out: Archived
 #   image   the first picture. Each work has its own folder, resources/works/NAME/:
 #             01.avif, 02.avif ...  what the page shows: whole, 1500 to 2400 on the long side
