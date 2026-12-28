@@ -614,10 +614,7 @@
   year: "2022"
   by: "Superbloom"
   keywords: [Web]
-  image: /resources/works/yeemock-gallery/01.avif
-  more:
-    - /resources/works/yeemock-gallery/02.mp4
-  inset: true
+  image: /resources/works/yeemock-gallery/02.mp4
 
 - name: "ETNAH NFT marketplace"
   press:
