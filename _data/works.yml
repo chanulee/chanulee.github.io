@@ -103,7 +103,6 @@
   image: /resources/works/onso-ai-community-lead/01.avif
 
 - name: "Neural Aesthetics"
-  featured: true
   about: "Industry–academia Project-Based Learning"
   year: "2026"
   with: ["Hanyang University ERICA College of Design"]
@@ -402,7 +401,6 @@
     - /resources/works/synapse/02.avif
 
 - name: "Levels of Digital Doubles"
-  featured: true
   url: "https://www.researchgate.net/publication/390336358_Levels_of_Digital_Doubles_Technological_Capabilities_and_Human_Implications"
   link: "Paper"
   about: "Conference presentation on technological capabilities and human implications"
