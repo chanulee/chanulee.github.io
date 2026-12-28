@@ -1,5 +1,5 @@
 # KEYWORDS — the topics a work can list under "keywords:" in works.yml (same
-# spelling). They are shown when the work is opened in the full list of /works/.
+# spelling). They are not shown on the page.
 
 - Personal AI
 - Futures
