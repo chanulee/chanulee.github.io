@@ -267,6 +267,12 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 item.frame.append(item.film.el);
                 if (item.seen) item.film.play();
             };
+            const fetches = new Map();
+            const ahead = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+                if (!isIntersecting) return;
+                ahead.unobserve(target);
+                fetches.get(target)();
+            }), { root: strip, rootMargin: '0px 1600px' });
             pictures.forEach((picture, i) => {
                 const frame = document.createElement('div');
                 const img = new Image();
@@ -277,10 +283,17 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 if (shape) frame.style.setProperty('--ratio', shape);
                 img.alt = '';
                 img.draggable = false;
-                img.src = stillOf(picture);
-                if (!img.complete) {
+                // Only the first few are fetched at once, the others as they come near.
+                const fetchIt = () => {
+                    img.src = stillOf(picture);
+                    if (img.complete) return;
                     img.classList.add('coming');
                     img.decode().catch(() => {}).then(() => img.classList.remove('coming'));
+                };
+                if (i < 4) fetchIt();
+                else {
+                    fetches.set(frame, fetchIt);
+                    ahead.observe(frame);
                 }
                 frame.append(img);
                 strip.append(frame);
@@ -362,6 +375,7 @@ description: "Works by Chanwoo Lee (이찬우), design engineer: projects in hum
                 stop();
                 timers.forEach(clearTimeout);
                 near.disconnect();
+                ahead.disconnect();
                 films.forEach(({ film }) => framed.delete(film));
                 strip.remove();
                 strips.delete(row);
